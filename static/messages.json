@@ -1486,5 +1486,701 @@
   "Browser storage is full. Export your report or reset the demo before continuing.": {
     "zh-Hans": "浏览器存储空间已满。请先导出报告或重置演示。",
     "zh-Hant": "瀏覽器儲存空間已滿。請先匯出報告或重置示範。"
+  },
+  "Read an academic paper, test your interpretation with peers, and trace how your thinking changes.": {
+    "zh-Hans": "阅读真实学术论文，与同伴检验你的解读，并记录理解如何变化。",
+    "zh-Hant": "閱讀真實學術論文，與同伴檢驗你的解讀，並記錄理解如何變化。"
+  },
+  "Choose how to begin": {
+    "zh-Hans": "选择开始方式",
+    "zh-Hant": "選擇開始方式"
+  },
+  "Student": {
+    "zh-Hans": "学生",
+    "zh-Hant": "學生"
+  },
+  "Experience as a Student": {
+    "zh-Hans": "以学生身份体验",
+    "zh-Hant": "以學生身份體驗"
+  },
+  "Choose a paper and begin with a guided reading plan and two simulated peers.": {
+    "zh-Hans": "选择论文，与两位模拟同伴一起按阅读计划开始学习。",
+    "zh-Hant": "選擇論文，與兩位模擬同伴一起按閱讀計劃開始學習。"
+  },
+  "Start student experience": {
+    "zh-Hans": "开始学生体验",
+    "zh-Hant": "開始學生體驗"
+  },
+  "Manage a Reading Group": {
+    "zh-Hans": "管理阅读小组",
+    "zh-Hant": "管理閱讀小組"
+  },
+  "Set up a paper, approve a plan, and review submissions and the final report.": {
+    "zh-Hans": "选定论文、审批计划，并审阅学生提交和最终报告。",
+    "zh-Hant": "選定論文、審批計劃，並審閱學生提交和最終報告。"
+  },
+  "Open facilitator setup": {
+    "zh-Hans": "进入指导教师设置",
+    "zh-Hant": "進入指導教師設置"
+  },
+  "Walkthrough": {
+    "zh-Hans": "案例导览",
+    "zh-Hant": "案例導覽"
+  },
+  "Explore a Completed Example": {
+    "zh-Hans": "浏览已完成的案例",
+    "zh-Hant": "瀏覽已完成的案例"
+  },
+  "Inspect a fictional campus case with versioned reflections, feedback and an approved report.": {
+    "zh-Hans": "查看虚构校园案例的反思版本、反馈与已批准报告。",
+    "zh-Hant": "查看虛構校園案例的反思版本、回饋與已批准報告。"
+  },
+  "Browser rehearsal": {
+    "zh-Hans": "浏览器演示",
+    "zh-Hant": "瀏覽器示範"
+  },
+  "Local workspace": {
+    "zh-Hans": "本地工作区",
+    "zh-Hant": "本地工作區"
+  },
+  "AI prompts are simulated. Activity stays in this browser and does not sync across devices.": {
+    "zh-Hans": "AI 引导内容由规则模拟。活动记录保存在当前浏览器，不会跨设备同步。",
+    "zh-Hant": "AI 引導內容由規則模擬。活動記錄保存在當前瀏覽器，不會跨設備同步。"
+  },
+  "The top bar shows whether new AI requests use templates or the configured model.": {
+    "zh-Hans": "顶部状态栏会显示新的 AI 请求使用模拟模板还是已配置的模型。",
+    "zh-Hant": "頂部狀態欄會顯示新的 AI 請求使用模擬模板還是已配置的模型。"
+  },
+  "Your reading groups": {
+    "zh-Hans": "你的阅读小组",
+    "zh-Hant": "你的閱讀小組"
+  },
+  "Open access · original PDFs": {
+    "zh-Hans": "开放获取 · 原版 PDF",
+    "zh-Hant": "開放獲取 · 原版 PDF"
+  },
+  "Academic Reading Library": {
+    "zh-Hans": "学术阅读库",
+    "zh-Hant": "學術閱讀庫"
+  },
+  "Start with a recommended section, or open your own PDF on this device.": {
+    "zh-Hans": "从建议章节开始，或在此设备上打开自己的 PDF。",
+    "zh-Hant": "從建議章節開始，或在此設備上打開自己的 PDF。"
+  },
+  "Open local PDF": {
+    "zh-Hans": "打开本地 PDF",
+    "zh-Hant": "打開本地 PDF"
+  },
+  "Use a short text": {
+    "zh-Hans": "使用短篇文本",
+    "zh-Hant": "使用短篇文本"
+  },
+  "Create a classic text-only reading group.": {
+    "zh-Hans": "创建原有的纯文本阅读小组。",
+    "zh-Hant": "創建原有的純文本閱讀小組。"
+  },
+  "Reading difficulty": {
+    "zh-Hans": "阅读难度",
+    "zh-Hant": "閱讀難度"
+  },
+  "Recommended background": {
+    "zh-Hans": "建议先备知识",
+    "zh-Hant": "建議先備知識"
+  },
+  "Suggested sections": {
+    "zh-Hans": "建议阅读章节",
+    "zh-Hant": "建議閱讀章節"
+  },
+  "Discussion prompt": {
+    "zh-Hans": "讨论问题",
+    "zh-Hant": "討論問題"
+  },
+  "Open PDF": {
+    "zh-Hans": "打开 PDF",
+    "zh-Hant": "打開 PDF"
+  },
+  "Read as a student": {
+    "zh-Hans": "以学生身份阅读",
+    "zh-Hant": "以學生身份閱讀"
+  },
+  "Publisher": {
+    "zh-Hans": "出版来源",
+    "zh-Hant": "出版來源"
+  },
+  "Download PDF": {
+    "zh-Hans": "下载 PDF",
+    "zh-Hant": "下載 PDF"
+  },
+  "Choose a paper": {
+    "zh-Hans": "选择论文",
+    "zh-Hant": "選擇論文"
+  },
+  "Reader identity": {
+    "zh-Hans": "读者身份",
+    "zh-Hant": "讀者身份"
+  },
+  "Enter a rehearsal name": {
+    "zh-Hans": "输入演示姓名",
+    "zh-Hant": "輸入示範姓名"
+  },
+  "Use a fictional name. Two simulated peers will join this rehearsal.": {
+    "zh-Hans": "请使用虚构姓名。两位模拟同伴会加入本次演示。",
+    "zh-Hant": "請使用虛構姓名。兩位模擬同伴會加入本次示範。"
+  },
+  "Begin reading": {
+    "zh-Hans": "开始阅读",
+    "zh-Hant": "開始閱讀"
+  },
+  "Import a local PDF": {
+    "zh-Hans": "导入本地 PDF",
+    "zh-Hant": "導入本地 PDF"
+  },
+  "Add at least two readers and collect their goals before generating the plan.": {
+    "zh-Hans": "请至少添加两位读者并填写各自的目标，再生成阅读计划。",
+    "zh-Hant": "請至少添加兩位讀者並填寫各自的目標，再生成閱讀計劃。"
+  },
+  "Create academic group": {
+    "zh-Hans": "创建论文阅读小组",
+    "zh-Hant": "創建論文閱讀小組"
+  },
+  "Working with the source": {
+    "zh-Hans": "围绕原文阅读",
+    "zh-Hant": "圍繞原文閱讀"
+  },
+  "AI Reading Assistant": {
+    "zh-Hans": "AI 阅读助手",
+    "zh-Hant": "AI 閱讀助手"
+  },
+  "Select text in the PDF to enable the tools below.": {
+    "zh-Hans": "在 PDF 中选中文字，即可使用下方工具。",
+    "zh-Hant": "在 PDF 中選中文字，即可使用下方工具。"
+  },
+  "Highlight color": {
+    "zh-Hans": "高亮颜色",
+    "zh-Hant": "高亮顏色"
+  },
+  "Amber": {
+    "zh-Hans": "琥珀色",
+    "zh-Hant": "琥珀色"
+  },
+  "Mint": {
+    "zh-Hans": "薄荷绿",
+    "zh-Hant": "薄荷綠"
+  },
+  "Lavender": {
+    "zh-Hans": "浅紫色",
+    "zh-Hant": "淺紫色"
+  },
+  "Highlight": {
+    "zh-Hans": "高亮",
+    "zh-Hant": "高亮"
+  },
+  "Add Note": {
+    "zh-Hans": "添加批注",
+    "zh-Hant": "添加批註"
+  },
+  "Save Evidence": {
+    "zh-Hans": "保存证据",
+    "zh-Hant": "保存證據"
+  },
+  "Discuss": {
+    "zh-Hans": "讨论",
+    "zh-Hant": "討論"
+  },
+  "Ask AI": {
+    "zh-Hans": "询问 AI",
+    "zh-Hant": "詢問 AI"
+  },
+  "Open cited page": {
+    "zh-Hans": "打开引用页",
+    "zh-Hant": "打開引用頁"
+  },
+  "Personal annotations": {
+    "zh-Hans": "个人标注",
+    "zh-Hant": "個人標註"
+  },
+  "Highlights, notes, bookmarks and evidence will appear here.": {
+    "zh-Hans": "高亮、批注、书签及保存的依据将在此显示。",
+    "zh-Hant": "高亮、批註、書籤及保存的依據將在此顯示。"
+  },
+  "Personal note": {
+    "zh-Hans": "个人批注",
+    "zh-Hant": "個人批註"
+  },
+  "Bookmark": {
+    "zh-Hans": "书签",
+    "zh-Hant": "書籤"
+  },
+  "Bookmark page": {
+    "zh-Hans": "为本页添加书签",
+    "zh-Hant": "為本頁添加書籤"
+  },
+  "Saved evidence": {
+    "zh-Hans": "已保存的证据",
+    "zh-Hant": "已保存的證據"
+  },
+  "Shared PDF discussion": {
+    "zh-Hans": "论文段落讨论",
+    "zh-Hant": "論文段落討論"
+  },
+  "Edit note": {
+    "zh-Hans": "编辑批注",
+    "zh-Hant": "編輯批註"
+  },
+  "Reply to annotation": {
+    "zh-Hans": "回复此标注",
+    "zh-Hant": "回覆此標註"
+  },
+  "Use Discuss on a PDF selection to start a thread tied to that passage.": {
+    "zh-Hans": "选中 PDF 文字后点击「讨论」，即可围绕该段落发起讨论。",
+    "zh-Hant": "選中 PDF 文字後點擊「討論」，即可圍繞該段落髮起討論。"
+  },
+  "Teaching strategy": {
+    "zh-Hans": "引导策略",
+    "zh-Hant": "引導策略"
+  },
+  "Your reading question": {
+    "zh-Hans": "你的阅读问题",
+    "zh-Hant": "你的閱讀問題"
+  },
+  "Send this excerpt and relevant reading records to the configured model.": {
+    "zh-Hans": "将这段原文及相关阅读记录发送给已配置的模型。",
+    "zh-Hant": "將這段原文及相關閱讀記錄發送給已配置的模型。"
+  },
+  "Demo Mode uses a template based on your selection and question.": {
+    "zh-Hans": "演示模式根据你的选文和问题填充引导模板。",
+    "zh-Hant": "示範模式根據你的選文和問題填充引導模板。"
+  },
+  "Request reading guidance": {
+    "zh-Hans": "获取阅读引导",
+    "zh-Hant": "獲取閱讀引導"
+  },
+  "Show walkthrough": {
+    "zh-Hans": "显示新手引导",
+    "zh-Hant": "顯示新手引導"
+  },
+  "Skip walkthrough": {
+    "zh-Hans": "跳过新手引导",
+    "zh-Hant": "跳過新手引導"
+  },
+  "Review the paper and reader intake": {
+    "zh-Hans": "查看论文和读者目标",
+    "zh-Hant": "查看論文和讀者目標"
+  },
+  "Approve the reading plan": {
+    "zh-Hans": "批准阅读计划",
+    "zh-Hant": "批准閱讀計劃"
+  },
+  "Review checkpoints and submissions": {
+    "zh-Hans": "查看阶段与提交进度",
+    "zh-Hant": "查看階段與提交進度"
+  },
+  "Review and export the report": {
+    "zh-Hans": "审核并导出报告",
+    "zh-Hant": "審核並導出報告"
+  },
+  "Review the shared plan": {
+    "zh-Hans": "查看小组计划",
+    "zh-Hant": "查看小組計劃"
+  },
+  "Select text, save evidence or ask AI": {
+    "zh-Hans": "选文、保存证据或询问 AI",
+    "zh-Hant": "選文、保存證據或詢問 AI"
+  },
+  "Submit your reflection": {
+    "zh-Hans": "提交你的反思",
+    "zh-Hant": "提交你的反思"
+  },
+  "Compare interpretations in discussion": {
+    "zh-Hans": "在讨论中比较不同解读",
+    "zh-Hant": "在討論中比較不同解讀"
+  },
+  "Open the reading report": {
+    "zh-Hans": "打开阅读报告",
+    "zh-Hant": "打開閱讀報告"
+  },
+  "Facilitator walkthrough": {
+    "zh-Hans": "指导教师新手引导",
+    "zh-Hant": "指導教師新手引導"
+  },
+  "Student walkthrough": {
+    "zh-Hans": "学生新手引导",
+    "zh-Hant": "學生新手引導"
+  },
+  "A two-checkpoint cycle with facilitator approval.": {
+    "zh-Hans": "查看两个阅读阶段及其审批要求。",
+    "zh-Hant": "查看兩個閱讀階段及其審批要求。"
+  },
+  "Follow the source from first reading to a revised interpretation.": {
+    "zh-Hans": "沿着同一篇论文，从初步阅读到修订解读。",
+    "zh-Hant": "沿著同一篇論文，從初步閱讀到修訂解讀。"
+  },
+  "Local PDF preview": {
+    "zh-Hans": "本地 PDF 预览",
+    "zh-Hant": "本地 PDF 預覽"
+  },
+  "Simulated peers": {
+    "zh-Hans": "模拟同伴",
+    "zh-Hant": "模擬同伴"
+  },
+  "Reply to a peer or post a passage discussion after your reflection to continue.": {
+    "zh-Hans": "提交反思后，回复一位同伴或发起段落讨论，即可继续。",
+    "zh-Hant": "提交反思後，回覆一位同伴或發起段落討論，即可繼續。"
+  },
+  "Save your post-discussion reflection to close the cycle.": {
+    "zh-Hans": "保存讨论后反思，即可结束本轮阅读。",
+    "zh-Hant": "保存討論後反思，即可結束本輪閱讀。"
+  },
+  "AI interaction log": {
+    "zh-Hans": "AI 交互记录",
+    "zh-Hant": "AI 交互記錄"
+  },
+  "Your rehearsal report": {
+    "zh-Hans": "你的演示报告",
+    "zh-Hant": "你的示範報告"
+  },
+  "Annotation saved.": {
+    "zh-Hans": "标注已保存。",
+    "zh-Hant": "標註已保存。"
+  },
+  "Set your goals and join a guided reading circle.": {
+    "zh-Hans": "填写目标，加入带引导的阅读小组。",
+    "zh-Hant": "填寫目標，加入帶引導的閱讀小組。"
+  },
+  "Choose a paper, add readers and define the activity.": {
+    "zh-Hans": "选择论文、添加读者并设置活动。",
+    "zh-Hant": "選擇論文、添加讀者並設置活動。"
+  },
+  "Note": {
+    "zh-Hans": "批注",
+    "zh-Hant": "批註"
+  },
+  "This note is private to your rehearsal identity.": {
+    "zh-Hans": "只有当前演示身份可以查看这条个人批注。",
+    "zh-Hant": "只有當前示範身份可以查看這條個人批註。"
+  },
+  "Your group can see this comment and the selected text.": {
+    "zh-Hans": "小组成员可以看到你的评论和选中的文字。",
+    "zh-Hant": "小組成員可以看到你的評論和選中的文字。"
+  },
+  "Save annotation": {
+    "zh-Hans": "保存标注",
+    "zh-Hant": "保存標註"
+  },
+  "A group source needs selectable text on the first page. You can still preview this PDF.": {
+    "zh-Hans": "用作小组材料的 PDF 首页须含可选文字。你仍可预览此 PDF。",
+    "zh-Hant": "用作小組材料的 PDF 首頁須含可選文字。你仍可預覽此 PDF。"
+  },
+  "Choose a PDF no larger than 30 MB.": {
+    "zh-Hans": "请选择不超过 30 MB 的 PDF。",
+    "zh-Hant": "請選擇不超過 30 MB 的 PDF。"
+  },
+  "Choose a PDF with at most 1,000 pages.": {
+    "zh-Hans": "请选择不超过 1,000 页的 PDF。",
+    "zh-Hant": "請選擇不超過 1,000 頁的 PDF。"
+  },
+  "This file is not a valid PDF.": {
+    "zh-Hans": "此文件不是有效的 PDF。",
+    "zh-Hant": "此文件不是有效的 PDF。"
+  },
+  "Password-protected PDFs are unavailable in this demo.": {
+    "zh-Hans": "此演示暂无法打开加密 PDF。",
+    "zh-Hant": "此示範暫無法打開加密 PDF。"
+  },
+  "Previous page": {
+    "zh-Hans": "上一页",
+    "zh-Hant": "上一頁"
+  },
+  "Next page": {
+    "zh-Hans": "下一页",
+    "zh-Hant": "下一頁"
+  },
+  "PDF page": {
+    "zh-Hans": "PDF 页码",
+    "zh-Hant": "PDF 頁碼"
+  },
+  "Zoom out": {
+    "zh-Hans": "缩小",
+    "zh-Hant": "縮小"
+  },
+  "Zoom in": {
+    "zh-Hans": "放大",
+    "zh-Hant": "放大"
+  },
+  "Search PDF": {
+    "zh-Hans": "搜索 PDF",
+    "zh-Hant": "搜索 PDF"
+  },
+  "Search": {
+    "zh-Hans": "搜索",
+    "zh-Hant": "搜索"
+  },
+  "Paper sections": {
+    "zh-Hans": "论文章节",
+    "zh-Hant": "論文章節"
+  },
+  "Opening PDF…": {
+    "zh-Hans": "正在打开 PDF…",
+    "zh-Hant": "正在打開 PDF…"
+  },
+  "Rendering page…": {
+    "zh-Hans": "正在渲染页面…",
+    "zh-Hant": "正在渲染頁面…"
+  },
+  "Select text on the page to work with evidence.": {
+    "zh-Hans": "选中页面上的文字以处理原文证据。",
+    "zh-Hant": "選中頁面上的文字以處理原文證據。"
+  },
+  "No extractable text on this page. You can still read the image and bookmark the page.": {
+    "zh-Hans": "此页没有可提取文字。仍可阅读页面图像和保存书签。",
+    "zh-Hant": "此頁沒有可提取文字。仍可閱讀頁面圖像和保存書籤。"
+  },
+  "This PDF page could not be rendered.": {
+    "zh-Hans": "无法渲染此 PDF 页面。",
+    "zh-Hant": "無法渲染此 PDF 頁面。"
+  },
+  "Enter a search term.": {
+    "zh-Hans": "请输入搜索词。",
+    "zh-Hant": "請輸入搜索詞。"
+  },
+  "Searching all PDF pages…": {
+    "zh-Hans": "正在搜索 PDF 全文…",
+    "zh-Hant": "正在搜索 PDF 全文…"
+  },
+  "No matching extractable text.": {
+    "zh-Hans": "没有找到匹配的可提取文字。",
+    "zh-Hant": "沒有找到匹配的可提取文字。"
+  },
+  "PDF text search could not finish.": {
+    "zh-Hans": "无法完成 PDF 文字搜索。",
+    "zh-Hant": "無法完成 PDF 文字搜索。"
+  },
+  "Import this PDF again to open it in this browser.": {
+    "zh-Hans": "请在当前浏览器重新导入此 PDF。",
+    "zh-Hant": "請在當前瀏覽器重新導入此 PDF。"
+  },
+  "The PDF could not be opened. Try the original source or import it again.": {
+    "zh-Hans": "无法打开此 PDF。请访问原始来源或重新导入。",
+    "zh-Hant": "無法打開此 PDF。請訪問原始來源或重新導入。"
+  },
+  "Choose a library paper or import a PDF.": {
+    "zh-Hans": "请选择馆藏论文或导入 PDF。",
+    "zh-Hant": "請選擇館藏論文或導入 PDF。"
+  },
+  "Invalid PDF metadata.": {
+    "zh-Hans": "PDF 元数据无效。",
+    "zh-Hant": "PDF 元數據無效。"
+  },
+  "Select text within a single page.": {
+    "zh-Hans": "请选择同一页内的文字。",
+    "zh-Hant": "請選擇同一頁內的文字。"
+  },
+  "This workspace reached its annotation or question limit.": {
+    "zh-Hans": "此工作区的标注或提问数量已达到演示上限。",
+    "zh-Hant": "此工作區的標註或提問數量已達到示範上限。"
+  },
+  "Confirm sending this excerpt to the configured model.": {
+    "zh-Hans": "请确认将所选原文发送至已配置的模型。",
+    "zh-Hant": "請確認將所選原文發送至已配置的模型。"
+  },
+  "Save your own reflection before advancing.": {
+    "zh-Hans": "进入下一阶段前，请先保存自己的反思。",
+    "zh-Hant": "進入下一階段前，請先保存自己的反思。"
+  },
+  "The assistant returned a response in the wrong format.": {
+    "zh-Hans": "阅读助手返回的内容格式无效。",
+    "zh-Hant": "閱讀助手返回的內容格式無效。"
+  },
+  "The assistant cited a page outside the supplied excerpt.": {
+    "zh-Hans": "阅读助手引用了所提供选文以外的页码。",
+    "zh-Hant": "閱讀助手引用了所提供選文以外的頁碼。"
+  },
+  "Trace what supports the central claim.": {
+    "zh-Hans": "追踪支持核心主张的依据。",
+    "zh-Hant": "追蹤支持核心主張的依據。"
+  },
+  "Reading research methods": {
+    "zh-Hans": "阅读研究方法",
+    "zh-Hant": "閱讀研究方法"
+  },
+  "Check the scope of the evidence.": {
+    "zh-Hans": "确定证据所能支持的范围。",
+    "zh-Hant": "確定證據所能支持的範圍。"
+  },
+  "Look for assumptions and alternative readings.": {
+    "zh-Hans": "查找论证假设和其他可能的解读。",
+    "zh-Hant": "查找論證假設和其他可能的解讀。"
+  },
+  "Comparing arguments": {
+    "zh-Hans": "比较论证",
+    "zh-Hant": "比較論證"
+  },
+  "Identify a limitation to discuss.": {
+    "zh-Hans": "找出值得讨论的一项局限。",
+    "zh-Hant": "找出值得討論的一項侷限。"
+  },
+  "Student reading circle": {
+    "zh-Hans": "学生阅读小组",
+    "zh-Hant": "學生閱讀小組"
+  },
+  "Reading evidence and argument": {
+    "zh-Hans": "阅读证据与论证",
+    "zh-Hant": "閱讀證據與論證"
+  },
+  "Guided rehearsal plan": {
+    "zh-Hans": "引导演示计划",
+    "zh-Hant": "引導示範計劃"
+  },
+  "I want to connect the authors’ claim to the specific evidence they use.": {
+    "zh-Hans": "我想把作者的主张与具体证据联系起来。",
+    "zh-Hant": "我想把作者的主張與具體證據聯繫起來。"
+  },
+  "Which observation would count against this interpretation?": {
+    "zh-Hans": "哪种观察结果会反驳这一解释？",
+    "zh-Hant": "哪種觀察結果會反駁這一解釋？"
+  },
+  "I am distinguishing a supported claim from a possible implication.": {
+    "zh-Hans": "我在区分有证据支持的主张与可能的推论。",
+    "zh-Hant": "我在區分有證據支持的主張與可能的推論。"
+  },
+  "I want to examine how changing an assumption could change the interpretation.": {
+    "zh-Hans": "我想检视改变某项假设会如何改变解读。",
+    "zh-Hant": "我想檢視改變某項假設會如何改變解讀。"
+  },
+  "What alternative explanation would need to be ruled out?": {
+    "zh-Hans": "还有哪种解释需要排除？",
+    "zh-Hant": "還有哪種解釋需要排除？"
+  },
+  "I am looking for the scope of the authors’ argument.": {
+    "zh-Hans": "我在判断作者论证的适用范围。",
+    "zh-Hant": "我在判斷作者論證的適用範圍。"
+  },
+  "The exchange made me separate the strength of the evidence from how broadly it applies.": {
+    "zh-Hans": "讨论让我区分证据的强弱和它能适用的范围。",
+    "zh-Hant": "討論讓我區分證據的強弱和它能適用的範圍。"
+  },
+  "I would now test how the argument changes when the key assumption is relaxed.": {
+    "zh-Hans": "现在我想检验放宽关键假设会怎样改变论证。",
+    "zh-Hant": "現在我想檢驗放寬關鍵假設會怎樣改變論證。"
+  },
+  "Explain": {
+    "zh-Hans": "解释",
+    "zh-Hant": "解釋"
+  },
+  "Guiding Questions": {
+    "zh-Hans": "引导提问",
+    "zh-Hant": "引導提問"
+  },
+  "Challenge the Argument": {
+    "zh-Hans": "质疑论证",
+    "zh-Hant": "質疑論證"
+  },
+  "Connect Ideas": {
+    "zh-Hans": "联系概念",
+    "zh-Hant": "聯繫概念"
+  },
+  "Clarify My Understanding": {
+    "zh-Hans": "澄清我的理解",
+    "zh-Hant": "澄清我的理解"
+  },
+  "Open Question": {
+    "zh-Hans": "开放问题",
+    "zh-Hant": "開放問題"
+  },
+  "Paraphrase the selected sentence in everyday language. Identify one technical term whose meaning you need to verify in the paper.": {
+    "zh-Hans": "先用日常语言改述选中的句子，再找出一个需要回到论文核对含义的术语。",
+    "zh-Hant": "先用日常語言改述選中的句子，再找出一個需要回到論文核對含義的術語。"
+  },
+  "What claim does this passage make, and which words tell you how far that claim extends?": {
+    "zh-Hans": "这段话提出了什么主张？哪些词限制了主张的适用范围？",
+    "zh-Hant": "這段話提出了什麼主張？哪些詞限制了主張的適用範圍？"
+  },
+  "What assumption does this passage rely on? Imagine a case where the assumption fails and state what would follow.": {
+    "zh-Hans": "这段论证依赖什么假设？设想该假设不成立的情况，说明结果会怎样改变。",
+    "zh-Hant": "這段論證依賴什麼假設？設想該假設不成立的情況，說明結果會怎樣改變。"
+  },
+  "Name a concept you already know that could clarify this passage. State one similarity and one difference.": {
+    "zh-Hans": "用一个你已经熟悉的概念帮助理解本段，指出两者的一项相似和一项不同。",
+    "zh-Hant": "用一個你已經熟悉的概念幫助理解本段，指出兩者的一項相似和一項不同。"
+  },
+  "Underline the words that support your interpretation. Mark the part of your interpretation that goes beyond the excerpt.": {
+    "zh-Hans": "划出支持你解读的原文，并标记超出选文范围的那部分推论。",
+    "zh-Hant": "劃出支持你解讀的原文，並標記超出選文範圍的那部分推論。"
+  },
+  "Turn your question into a reading task. Which sentence here helps, and what further material would you need?": {
+    "zh-Hans": "把你的问题变成一个阅读任务。本段哪句话有帮助？还需要看什么材料？",
+    "zh-Hant": "把你的問題變成一個閱讀任務。本段哪句話有幫助？還需要看什麼材料？"
+  },
+  "For your goal, “{goal}”, reread “{quote}” on page {page}.": {
+    "zh-Hans": "围绕你的目标「{goal}」，请重读第 {page} 页的「{quote}」。",
+    "zh-Hant": "圍繞你的目標「{goal}」，請重讀第 {page} 頁的「{quote}」。"
+  },
+  "Use this prompt to investigate your question: “{question}”": {
+    "zh-Hans": "用这一提示探究你的问题「{question}」。",
+    "zh-Hant": "用這一提示探究你的問題「{question}」。"
+  },
+  "Inspect a completed academic reading with annotated evidence, simulated peers and a reviewed report.": {
+    "zh-Hans": "浏览已完成的论文阅读：带原文标注的证据、模拟同伴和已审查的报告。",
+    "zh-Hant": "瀏覽已完成的論文閱讀：帶原文標註的證據、模擬同伴和已審查的報告。"
+  },
+  "Open academic example": {
+    "zh-Hans": "打开论文阅读案例",
+    "zh-Hant": "打開論文閱讀案例"
+  },
+  "Join a local group": {
+    "zh-Hans": "加入本地小组",
+    "zh-Hant": "加入本地小組"
+  },
+  "Join as reader": {
+    "zh-Hans": "以读者身份加入",
+    "zh-Hant": "以讀者身份加入"
+  },
+  "Resume AI question": {
+    "zh-Hans": "继续 AI 提问",
+    "zh-Hant": "繼續 AI 提問"
+  },
+  "Jump to reflection": {
+    "zh-Hans": "跳转到反思",
+    "zh-Hant": "跳轉到反思"
+  },
+  "Spaced study spreads practice over time. Compare it with doing the same amount of work in one session.": {
+    "zh-Hans": "间隔学习把练习分散到不同时间。试着与把同样的学习量集中在一次完成比较。",
+    "zh-Hant": "間隔學習把練習分散到不同時間。試著與把同樣的學習量集中在一次完成比較。"
+  },
+  "Self-testing means trying to retrieve what you know before checking the answer. The reading question is how the study measures its use.": {
+    "zh-Hans": "自我测试是先尝试回忆或作答，再核对答案。阅读时可留意论文如何测量它的使用情况。",
+    "zh-Hant": "自我測試是先嚐試回憶或作答，再核對答案。閱讀時可留意論文如何測量它的使用情況。"
+  },
+  "Intentionality concerns whether a behavior is judged to be deliberate. Check which description of the behavior the authors ask people to evaluate.": {
+    "zh-Hans": "意向性关注某一行为是否被判断为有意为之。请核对作者让受试者判断的是如何描述的行为。",
+    "zh-Hant": "意向性關注某一行為是否被判斷為有意為之。請核對作者讓受試者判斷的是如何描述的行為。"
+  },
+  "A proxy is an observable measure used in place of something harder to measure. A change in the proxy need not reflect the same change in the target.": {
+    "zh-Hans": "代理指标用容易观察的量替代较难测量的目标。指标的变化未必反映目标发生了同样的变化。",
+    "zh-Hant": "代理指標用容易觀察的量替代較難測量的目標。指標的變化未必反映目標發生了同樣的變化。"
+  },
+  "Checked by facilitator": {
+    "zh-Hans": "教师已核对",
+    "zh-Hant": "教師已核對"
+  },
+  "Needs follow-up": {
+    "zh-Hans": "需要跟进",
+    "zh-Hant": "需要跟進"
+  },
+  "Mark checked": {
+    "zh-Hans": "标记为已核对",
+    "zh-Hant": "標記為已核對"
+  },
+  "Flag for follow-up": {
+    "zh-Hans": "标记为需跟进",
+    "zh-Hant": "標記為需跟進"
+  },
+  "Feedback review saved.": {
+    "zh-Hans": "反馈审阅结果已保存。",
+    "zh-Hant": "回饋審閱結果已儲存。"
+  },
+  "PDF controls": {
+    "zh-Hans": "PDF 阅读器控件",
+    "zh-Hant": "PDF 閱讀器控制項"
   }
 }

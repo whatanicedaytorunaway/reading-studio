@@ -1,0 +1,235 @@
+[
+  {
+    "id": "study-strategies",
+    "title": "How do students study in STEM courses? Findings from a light-touch intervention and its relevance for underrepresented students",
+    "authors": "Fernando Rodriguez, Mariela J. Rivas, Lani H. Matsumura, Mark Warschauer, Brian K. Sato",
+    "year": 2018,
+    "pages": 20,
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0200767",
+    "source": "https://doi.org/10.1371/journal.pone.0200767",
+    "publisher": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0200767",
+    "origin_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0200767&type=printable",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "f63bcd33e5542f95227bb6ce74008e5acdbc75279f37d8b920b36fc38804c897",
+    "category": {
+      "en": "Education & cognitive science",
+      "zh-Hans": "教育与认知科学",
+      "zh-Hant": "教育與認知科學"
+    },
+    "description": {
+      "en": "A study of spacing and self-testing in undergraduate biology. Compare what surveys establish with what a course intervention can support.",
+      "zh-Hans": "研究本科生物课程中的间隔学习和自我测试。比较问卷结果和课程干预各自能支持什么结论。",
+      "zh-Hant": "研究本科生物課程中的間隔學習和自我測試。比較問卷結果和課程干預各自能支持什麼結論。"
+    },
+    "difficulty": {
+      "en": "Introductory",
+      "zh-Hans": "入门",
+      "zh-Hant": "入門"
+    },
+    "background": {
+      "en": "Correlation, self-report and control groups",
+      "zh-Hans": "相关、问卷自我报告与对照组",
+      "zh-Hant": "相關、問卷自我報告與對照組"
+    },
+    "sections": [
+      {
+        "page": 1,
+        "name": {
+          "en": "Abstract & introduction",
+          "zh-Hans": "摘要与引言",
+          "zh-Hant": "摘要與引言"
+        }
+      },
+      {
+        "page": 4,
+        "name": {
+          "en": "Study 1 methods",
+          "zh-Hans": "研究一方法",
+          "zh-Hant": "研究一方法"
+        }
+      },
+      {
+        "page": 8,
+        "name": {
+          "en": "Study 2 methods",
+          "zh-Hans": "研究二方法",
+          "zh-Hant": "研究二方法"
+        }
+      },
+      {
+        "page": 14,
+        "name": {
+          "en": "General discussion",
+          "zh-Hans": "总讨论",
+          "zh-Hant": "總討論"
+        }
+      }
+    ],
+    "question": {
+      "en": "How might self-reported study habits differ from observed behavior?",
+      "zh-Hans": "自报学习习惯与实际观察到的行为可能有何不同？",
+      "zh-Hant": "自報學習習慣與實際觀察到的行為可能有何不同？"
+    },
+    "passages": [
+      {
+        "id": "P01",
+        "heading": "Abstract",
+        "page": 1,
+        "text": "In the current study, we examine biology students’ study practices, particularly in the context of these two behaviors.",
+        "origin": "publisher excerpt"
+      }
+    ]
+  },
+  {
+    "id": "intentionality",
+    "title": "Perceptions of Intentionality for Goal-Related Action: Behavioral Description Matters",
+    "authors": "Andrew E. Monroe, Glenn D. Reeder, Lauren James",
+    "year": 2015,
+    "pages": 18,
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0119841",
+    "source": "https://doi.org/10.1371/journal.pone.0119841",
+    "publisher": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0119841",
+    "origin_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0119841&type=printable",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "bc6ce76bd1d8bec33fa24cb057be52900cbd78148904404e4a2deb3b73bf47ff",
+    "category": {
+      "en": "Experimental philosophy & moral psychology",
+      "zh-Hans": "实验哲学与道德心理学",
+      "zh-Hant": "實驗哲學與道德心理學"
+    },
+    "description": {
+      "en": "Five studies test how describing the same behavior at different levels affects judgments about intention.",
+      "zh-Hans": "五项研究探讨如何通过不同层次描述同一行为，以及这如何影响对意图的判断。",
+      "zh-Hant": "五項研究探討如何通過不同層次描述同一行為，以及這如何影響對意圖的判斷。"
+    },
+    "difficulty": {
+      "en": "Intermediate",
+      "zh-Hans": "中等",
+      "zh-Hant": "中等"
+    },
+    "background": {
+      "en": "Intentional action, mental states and experimental vignettes",
+      "zh-Hans": "意向性行动、心理状态与实验情境",
+      "zh-Hant": "意向性行動、心理狀態與實驗情境"
+    },
+    "sections": [
+      {
+        "page": 1,
+        "name": {
+          "en": "Abstract & introduction",
+          "zh-Hans": "摘要与引言",
+          "zh-Hant": "摘要與引言"
+        }
+      },
+      {
+        "page": 5,
+        "name": {
+          "en": "First methods section",
+          "zh-Hans": "首项研究方法",
+          "zh-Hant": "首項研究方法"
+        }
+      },
+      {
+        "page": 14,
+        "name": {
+          "en": "Discussion of findings",
+          "zh-Hans": "研究发现讨论",
+          "zh-Hant": "研究發現討論"
+        }
+      }
+    ],
+    "question": {
+      "en": "When might the description of an action change a judgment of responsibility?",
+      "zh-Hans": "在什么情况下，行为描述的变化可能改变对责任的判断？",
+      "zh-Hant": "在什麼情況下，行為描述的變化可能改變對責任的判斷？"
+    },
+    "passages": [
+      {
+        "id": "P01",
+        "heading": "Abstract",
+        "page": 1,
+        "text": "Perceptions of intentionality critically guide everyday social interactions, though the literature provides diverging portraits of how such judgments are made.",
+        "origin": "publisher excerpt"
+      }
+    ]
+  },
+  {
+    "id": "proxy-learning",
+    "title": "When proxy-driven learning is no better than random: The consequences of representational incompleteness",
+    "authors": "Justin Zobel, Felisa J. Vázquez-Abad, Pauline Lin",
+    "year": 2022,
+    "pages": 32,
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0271268",
+    "source": "https://doi.org/10.1371/journal.pone.0271268",
+    "publisher": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0271268",
+    "origin_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0271268&type=printable",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "2e582b912043e8d040fb5669fcc3ead4fa5a8135daa321c18cbbb5038a46e5bb",
+    "category": {
+      "en": "Machine learning & technology ethics",
+      "zh-Hans": "机器学习与科技伦理",
+      "zh-Hant": "機器學習與科技倫理"
+    },
+    "description": {
+      "en": "Analysis and simulation examine how a learning system can miss the goal when it optimizes an incomplete proxy.",
+      "zh-Hans": "通过数学分析与模拟，探讨学习系统在优化不完整代理指标时为何可能偏离原始目标。",
+      "zh-Hant": "通過數學分析與模擬，探討學習系統在優化不完整代理指標時為何可能偏離原始目標。"
+    },
+    "difficulty": {
+      "en": "Intermediate to advanced",
+      "zh-Hans": "中等至进阶",
+      "zh-Hant": "中等至進階"
+    },
+    "background": {
+      "en": "Optimization, objective functions and proxies. Formal proofs are optional.",
+      "zh-Hans": "优化、目标函数与代理指标。可跳过形式化证明。",
+      "zh-Hant": "優化、目標函數與代理指標。可跳過形式化證明。"
+    },
+    "sections": [
+      {
+        "page": 1,
+        "name": {
+          "en": "Abstract & introduction",
+          "zh-Hans": "摘要与引言",
+          "zh-Hant": "摘要與引言"
+        }
+      },
+      {
+        "page": 3,
+        "name": {
+          "en": "Road map and results",
+          "zh-Hans": "论文结构与结果",
+          "zh-Hant": "論文結構與結果"
+        }
+      },
+      {
+        "page": 31,
+        "name": {
+          "en": "References",
+          "zh-Hans": "参考文献",
+          "zh-Hant": "參考文獻"
+        }
+      }
+    ],
+    "question": {
+      "en": "What can go wrong when a measurable proxy substitutes for the outcome we care about?",
+      "zh-Hans": "用可测的代理指标代替真正关心的结果，可能带来什么问题？",
+      "zh-Hant": "用可測的代理指標代替真正關心的結果，可能帶來什麼問題？"
+    },
+    "passages": [
+      {
+        "id": "P01",
+        "heading": "Abstract",
+        "page": 1,
+        "text": "We use mathematical analysis and simulations of a reinforcement-learning case study to demonstrate that incompleteness of representation can",
+        "origin": "publisher excerpt"
+      }
+    ]
+  }
+]

@@ -1,0 +1,460 @@
+{
+  "name": "Study Strategies Reading Circle",
+  "theme": "Reading evidence and argument",
+  "title": "How do students study in STEM courses? Findings from a light-touch intervention and its relevance for underrepresented students",
+  "rights": "Fernando Rodriguez, Mariela J. Rivas, Lani H. Matsumura, Mark Warschauer, Brian K. Sato (2018). How do students study in STEM courses? Findings from a light-touch intervention and its relevance for underrepresented students. PLOS ONE. https://doi.org/10.1371/journal.pone.0200767 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "passages": [
+    {
+      "id": "P01",
+      "heading": "Abstract",
+      "page": 1,
+      "text": "In the current study, we examine biology students’ study practices, particularly in the context of these two behaviors.",
+      "origin": "publisher excerpt"
+    },
+    {
+      "id": "E03",
+      "page": 1,
+      "text": "spacing and self-testing",
+      "heading": "Selected PDF text",
+      "document": "study-strategies",
+      "origin": "reader-selected excerpt"
+    },
+    {
+      "id": "E04",
+      "page": 1,
+      "text": "spacing and self-testing",
+      "heading": "Selected PDF text",
+      "document": "study-strategies",
+      "origin": "reader-selected excerpt"
+    }
+  ],
+  "members": [
+    {
+      "id": "m1",
+      "lens": "Distinguish results about self-report from results about learning.",
+      "name": "Jamie Park",
+      "goal": "Distinguish results about self-report from results about learning.",
+      "knowledge": "Introductory research methods",
+      "expectation": "Identify one limit of an intervention claim.",
+      "simulated": true
+    },
+    {
+      "id": "m2",
+      "lens": "Trace what supports the central claim.",
+      "name": "Alex Rivera",
+      "goal": "Trace what supports the central claim.",
+      "knowledge": "Reading research methods",
+      "expectation": "Check the scope of the evidence.",
+      "simulated": true
+    },
+    {
+      "id": "m3",
+      "lens": "Look for assumptions and alternative readings.",
+      "name": "Sam Lee",
+      "goal": "Look for assumptions and alternative readings.",
+      "knowledge": "Comparing arguments",
+      "expectation": "Identify a limitation to discuss.",
+      "simulated": true
+    }
+  ],
+  "simulated": false,
+  "phase": 3,
+  "plans": [
+    {
+      "data": {
+        "objectives": [
+          "Distinguish results about self-report from results about learning.",
+          "Trace what supports the central claim.",
+          "Look for assumptions and alternative readings."
+        ],
+        "outcomes": [
+          "Support an interpretation with a numbered passage.",
+          "Explain how a peer's perspective affected your reading and name an unresolved question."
+        ],
+        "outline": [
+          "Identify the text's central claim and note where it draws on evidence.",
+          "Compare interpretations, then revisit one assumption after discussion."
+        ],
+        "questions1": [
+          "Which passage best supports your interpretation, and where does its support end?",
+          "How might self-reported study habits differ from observed behavior?"
+        ],
+        "questions2": [
+          "What changed after hearing a peer, and what evidence would change your view again?"
+        ],
+        "differences": [
+          "Jamie Park hopes to explore Identify one limit of an intervention claim.",
+          "Alex Rivera hopes to explore Check the scope of the evidence.",
+          "Sam Lee hopes to explore Identify a limitation to discuss."
+        ],
+        "sources": [
+          "P01"
+        ]
+      },
+      "origin": "Guided rehearsal plan",
+      "approved": true,
+      "at": "2027-01-10T10:00:00Z",
+      "version": 1
+    }
+  ],
+  "submissions": [
+    {
+      "id": "S01",
+      "member": "m2",
+      "phase": 1,
+      "understanding": "I want to connect the authors’ claim to the specific evidence they use.",
+      "question": "Which observation would count against this interpretation?",
+      "reflection": "I am distinguishing a supported claim from a possible implication.",
+      "refs": [
+        "P01"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    },
+    {
+      "id": "S02",
+      "member": "m3",
+      "phase": 1,
+      "understanding": "I want to examine how changing an assumption could change the interpretation.",
+      "question": "What alternative explanation would need to be ruled out?",
+      "reflection": "I am looking for the scope of the authors’ argument.",
+      "refs": [
+        "P01"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    },
+    {
+      "id": "S03",
+      "member": "m1",
+      "phase": 1,
+      "understanding": "At first I treated self-testing as the most direct explanation for higher grades.",
+      "question": "Did the authors measure study behavior directly or rely on what students reported?",
+      "reflection": "I interpreted the association before checking how the variables were measured.",
+      "refs": [
+        "E03"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    },
+    {
+      "id": "S04",
+      "member": "m2",
+      "phase": 2,
+      "understanding": "The exchange made me separate the strength of the evidence from how broadly it applies.",
+      "question": "Which observation would count against this interpretation?",
+      "reflection": "I am distinguishing a supported claim from a possible implication.",
+      "refs": [
+        "P01"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    },
+    {
+      "id": "S05",
+      "member": "m3",
+      "phase": 2,
+      "understanding": "I would now test how the argument changes when the key assumption is relaxed.",
+      "question": "What alternative explanation would need to be ruled out?",
+      "reflection": "I am looking for the scope of the authors’ argument.",
+      "refs": [
+        "P01"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    },
+    {
+      "id": "S06",
+      "member": "m1",
+      "phase": 2,
+      "understanding": "After discussion I separate reported study behavior, course grades, and the effect of the intervention.",
+      "question": "What could a follow-up measuring actual study timing add?",
+      "reflection": "I would retain the distinction between spacing and self-testing, but make the causal claim narrower.",
+      "refs": [
+        "E03"
+      ],
+      "at": "2027-01-10T10:00:00Z",
+      "previous": null
+    }
+  ],
+  "posts": [
+    {
+      "id": "D01",
+      "phase": 1,
+      "member": "m2",
+      "target": "E04",
+      "text": "I would check the survey questions and the distinction between reported practice and grades.",
+      "at": "2027-01-10T10:00:00Z"
+    },
+    {
+      "id": "D02",
+      "phase": 1,
+      "member": "m3",
+      "target": "S03",
+      "text": "What would change if students who already plan their study time also self-test more often?",
+      "at": "2027-01-10T10:00:00Z"
+    }
+  ],
+  "feedback": {},
+  "reports": [
+    {
+      "data": {
+        "findings": [
+          {
+            "text": "Jamie Park reports: “After discussion I separate reported study behavior, course grades, and the effect of the intervention.”",
+            "refs": [
+              "S06",
+              "E03"
+            ]
+          },
+          {
+            "text": "Alex Rivera reports: “The exchange made me separate the strength of the evidence from how broadly it applies.”",
+            "refs": [
+              "S04",
+              "P01"
+            ]
+          },
+          {
+            "text": "Sam Lee reports: “I would now test how the argument changes when the key assumption is relaxed.”",
+            "refs": [
+              "S05",
+              "P01"
+            ]
+          },
+          {
+            "text": "Does the paper support a claim about actual behaviors or primarily how students reported them?",
+            "refs": [
+              "E04"
+            ]
+          },
+          {
+            "text": "Peer reply excerpts:\nAlex Rivera (D01): I would check the survey questions and the distinction between reported practice and grades.\nSam Lee (D02): What would change if students who already plan their study time also self-test more often?",
+            "refs": [
+              "D01",
+              "E04",
+              "D02",
+              "S03"
+            ]
+          }
+        ],
+        "perspectives": [
+          {
+            "text": "After discussion I separate reported study behavior, course grades, and the effect of the intervention.",
+            "refs": [
+              "S06",
+              "E03"
+            ],
+            "member": "m1"
+          },
+          {
+            "text": "The exchange made me separate the strength of the evidence from how broadly it applies.",
+            "refs": [
+              "S04",
+              "P01"
+            ],
+            "member": "m2"
+          },
+          {
+            "text": "I would now test how the argument changes when the key assumption is relaxed.",
+            "refs": [
+              "S05",
+              "P01"
+            ],
+            "member": "m3"
+          }
+        ],
+        "changes": [
+          {
+            "text": "Initial: At first I treated self-testing as the most direct explanation for higher grades.\nAfter discussion: After discussion I separate reported study behavior, course grades, and the effect of the intervention.\nReader's reflection: I would retain the distinction between spacing and self-testing, but make the causal claim narrower.",
+            "refs": [
+              "S03",
+              "S06"
+            ],
+            "member": "m1"
+          },
+          {
+            "text": "Initial: I want to connect the authors’ claim to the specific evidence they use.\nAfter discussion: The exchange made me separate the strength of the evidence from how broadly it applies.\nReader's reflection: I am distinguishing a supported claim from a possible implication.",
+            "refs": [
+              "S01",
+              "S04"
+            ],
+            "member": "m2"
+          },
+          {
+            "text": "Initial: I want to examine how changing an assumption could change the interpretation.\nAfter discussion: I would now test how the argument changes when the key assumption is relaxed.\nReader's reflection: I am looking for the scope of the authors’ argument.",
+            "refs": [
+              "S02",
+              "S05"
+            ],
+            "member": "m3"
+          }
+        ],
+        "questions": [
+          {
+            "text": "Jamie Park: What could a follow-up measuring actual study timing add?",
+            "refs": [
+              "S06"
+            ]
+          },
+          {
+            "text": "Alex Rivera: Which observation would count against this interpretation?",
+            "refs": [
+              "S04"
+            ]
+          },
+          {
+            "text": "Sam Lee: What alternative explanation would need to be ruled out?",
+            "refs": [
+              "S05"
+            ]
+          }
+        ],
+        "directions": [
+          {
+            "text": "Choose one unresolved question and specify what observation or passage would help the group investigate it.",
+            "refs": [
+              "S06",
+              "S04",
+              "S05"
+            ]
+          }
+        ]
+      },
+      "approved": true,
+      "origin": "Facilitator reviewed",
+      "at": "2027-01-10T10:00:00Z",
+      "version": 1
+    }
+  ],
+  "transitions": [
+    {
+      "phase": 1,
+      "at": "2027-01-10T10:00:00Z"
+    },
+    {
+      "phase": 3,
+      "at": "2027-01-10T10:00:00Z"
+    }
+  ],
+  "document": {
+    "id": "study-strategies",
+    "title": "How do students study in STEM courses? Findings from a light-touch intervention and its relevance for underrepresented students",
+    "pages": 20
+  },
+  "solo": false,
+  "annotations": [
+    {
+      "document": "study-strategies",
+      "member": "m1",
+      "page": 1,
+      "phase": 1,
+      "color": "amber",
+      "at": "2027-01-10T10:00:00Z",
+      "modified": "2027-01-10T10:00:00Z",
+      "text": "spacing and self-testing",
+      "rects": [
+        [
+          0.32679276315789474,
+          0.47067944383721816,
+          0.1588963558799342,
+          0.0130144124450319
+        ]
+      ],
+      "id": "A01",
+      "kind": "highlight",
+      "note": ""
+    },
+    {
+      "document": "study-strategies",
+      "member": "m1",
+      "page": 1,
+      "phase": 1,
+      "color": "amber",
+      "at": "2027-01-10T10:00:00Z",
+      "modified": "2027-01-10T10:00:00Z",
+      "text": "spacing and self-testing",
+      "rects": [
+        [
+          0.32679276315789474,
+          0.47067944383721816,
+          0.1588963558799342,
+          0.0130144124450319
+        ]
+      ],
+      "id": "A02",
+      "kind": "note",
+      "note": "Separate the study strategies from the way the researchers measured their use."
+    },
+    {
+      "document": "study-strategies",
+      "member": "m1",
+      "page": 1,
+      "phase": 1,
+      "color": "amber",
+      "at": "2027-01-10T10:00:00Z",
+      "modified": "2027-01-10T10:00:00Z",
+      "text": "spacing and self-testing",
+      "rects": [
+        [
+          0.32679276315789474,
+          0.47067944383721816,
+          0.1588963558799342,
+          0.0130144124450319
+        ]
+      ],
+      "id": "A03",
+      "kind": "evidence",
+      "note": "",
+      "evidence": "E03"
+    },
+    {
+      "document": "study-strategies",
+      "member": "m1",
+      "page": 1,
+      "phase": 1,
+      "color": "amber",
+      "at": "2027-01-10T10:00:00Z",
+      "modified": "2027-01-10T10:00:00Z",
+      "text": "spacing and self-testing",
+      "rects": [
+        [
+          0.32679276315789474,
+          0.47067944383721816,
+          0.1588963558799342,
+          0.0130144124450319
+        ]
+      ],
+      "id": "A04",
+      "kind": "discuss",
+      "evidence": "E04",
+      "note": "Does the paper support a claim about actual behaviors or primarily how students reported them?",
+      "replies": [
+        {
+          "member": "m2",
+          "text": "I would check the survey questions and the distinction between reported practice and grades.",
+          "at": "2027-01-10T10:00:00Z"
+        }
+      ]
+    }
+  ],
+  "assistant": [
+    {
+      "data": {
+        "answer": "Check the study methods before inferring an effect. Distinguish a student’s reported use of a strategy from outcomes such as grades, and ask which comparison can support a stronger claim.",
+        "pages": [
+          1
+        ],
+        "evidence_gap": false
+      },
+      "origin": "Demo AI · simulated",
+      "member": "m1",
+      "annotation": "A03",
+      "question": "How can I evaluate the role of self-testing?",
+      "strategy": "Challenge the Argument",
+      "phase": 1,
+      "page": 1,
+      "at": "2027-01-10T10:00:00Z"
+    }
+  ],
+  "example": true
+}

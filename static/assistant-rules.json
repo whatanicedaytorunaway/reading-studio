@@ -1,0 +1,16 @@
+{
+  "strategies": {
+    "Explain": "Paraphrase the selected sentence in everyday language. Identify one technical term whose meaning you need to verify in the paper.",
+    "Guiding Questions": "What claim does this passage make, and which words tell you how far that claim extends?",
+    "Challenge the Argument": "What assumption does this passage rely on? Imagine a case where the assumption fails and state what would follow.",
+    "Connect Ideas": "Name a concept you already know that could clarify this passage. State one similarity and one difference.",
+    "Clarify My Understanding": "Underline the words that support your interpretation. Mark the part of your interpretation that goes beyond the excerpt.",
+    "Open Question": "Turn your question into a reading task. Which sentence here helps, and what further material would you need?"
+  },
+  "concepts": {
+    "spacing": "Spaced study spreads practice over time. Compare it with doing the same amount of work in one session.",
+    "self-testing": "Self-testing means trying to retrieve what you know before checking the answer. The reading question is how the study measures its use.",
+    "intentionality": "Intentionality concerns whether a behavior is judged to be deliberate. Check which description of the behavior the authors ask people to evaluate.",
+    "proxy": "A proxy is an observable measure used in place of something harder to measure. A change in the proxy need not reflect the same change in the target."
+  }
+}

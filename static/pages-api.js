@@ -1,6 +1,7 @@
 /* Browser-only rehearsal transport for GitHub Pages. Flask remains the local API. */
 
 import { t } from "./i18n.js";
+import { academicAction, academicActions, academicGroup } from "./academic.js";
 
 const response = await fetch(new URL("pages-data.json", import.meta.url));
 if (!response.ok) throw new Error("Unable to load the public reading pack.");
@@ -91,11 +92,13 @@ function view(id, info, actor, locale) {
   ]));
   return {
     ...g, id, revision: info.revision, actor, progress, submissions,
-    members: g.members.map(m => facilitator || m.id === actor ? m : { id: m.id, name: m.name }),
+    members: g.members.map(m => facilitator || m.id === actor ? m : { id: m.id, name: m.name, simulated: m.simulated }),
     posts: g.posts.filter(post => facilitator || phases.has(post.phase)),
     feedback: Object.fromEntries(Object.entries(g.feedback).filter(([id]) => own.has(id))),
     plans: g.plans.filter(record => facilitator || record.approved),
-    reports: g.reports.filter(record => facilitator || record.approved),
+    reports: g.reports.filter(record => facilitator || record.approved || (g.solo && actor === "m1")),
+    annotations: g.annotations?.filter(a => a.member === actor || a.kind === "discuss"),
+    assistant: g.assistant?.filter(a => facilitator || a.member === actor),
   };
 }
 
@@ -188,7 +191,10 @@ function report(group) {
     result.changes.push({ member: reader.id, text: changes.join("\n"), refs: [initial.id, final.id, ...intermediate.map(s => s.id)] });
     result.questions.push({ text: `${reader.name}: ${final.question}`, refs: [final.id] });
   }
-  for (let start = 0; start < group.posts.length; start += 8) {
+  for (const a of (group.annotations || []).filter(a => a.kind === "discuss").slice(0, 8)) {
+    result.findings.push({ text: a.note, refs: [a.evidence] });
+  }
+  for (let start = 0; start < group.posts.length && result.findings.length < 30; start += 8) {
     const posts = group.posts.slice(start, start + 8);
     result.findings.push({
       text: field("Peer reply excerpts", "\n" + posts.map(p => `${names[p.member]} (${p.id}): ${p.text.slice(0, 220)}`).join("\n")),
@@ -248,6 +254,10 @@ function update(group, actor, body, locale) {
   const { action } = body;
   const phase = group.phase;
   const facilitator = actor === TEACHER;
+  if (academicActions.has(action)) {
+    academicAction(group, actor, body, { need, required, now, version, stage, report, code, latest });
+    return group;
+  }
   if (action.startsWith("plan.") || action.startsWith("report.") || ["advance", "demo.reset"].includes(action)) {
     need(facilitator, "Switch to Facilitator for that action.", 403);
   }
@@ -271,7 +281,7 @@ function update(group, actor, body, locale) {
       need(phase === 1 || phase === 2, "There is no open checkpoint.");
       const missing = edition(group, locale).members.filter(m => !latest(group, m.id, phase));
       if (missing.length) reject("Waiting for {names}.", 409, { names: new Intl.ListFormat(locale).format(missing.map(m => m.name)) });
-      need(phase === 2 || group.posts.some(p => p.phase === 1), "Post at least one peer reply before opening post-discussion reflection.");
+      need(phase === 2 || group.posts.some(p => p.phase === 1) || group.annotations?.some(a => a.phase === 1 && a.kind === "discuss"), "Post at least one peer reply before opening post-discussion reflection.");
       stage(group, phase + 1);
       break;
     }
@@ -335,7 +345,7 @@ function update(group, actor, body, locale) {
   return group;
 }
 
-function request(path, body, locale) {
+async function request(path, body, locale) {
   const state = load();
   if (path === "/api/groups") {
     if (body === undefined) return {
@@ -343,11 +353,15 @@ function request(path, body, locale) {
       groups: Object.entries(state.groups).map(([id, { revision, group }]) => {
         const g = edition(group, locale);
         return { id, revision, name: g.name, theme: g.theme, title: g.title,
-          count: g.members.length, phase: g.phase, simulated: g.simulated };
+          count: g.members.length, phase: g.phase, simulated: g.simulated, solo: g.solo, example: g.example };
       }),
     };
     const id = crypto.randomUUID();
-    state.groups[id] = { revision: 1, group: create(body) };
+    const group = body.example === "academic"
+      ? await fetch(new URL("academic-example.json", import.meta.url)).then(response => response.json())
+      : body.paper || body.local_document ? academicGroup(body, create, plan, version, stage, need, now) : create(body);
+    state.groups[id] = { revision: 1, group };
+    if (group.solo) state.actors[id] = "m1";
     persist(state);
     return { id };
   }
@@ -383,15 +397,18 @@ export function browserExport(id, locale, plain) {
   const state = load();
   const entry = state.groups[id];
   const group = edition(entry.group, locale);
-  const report = group.reports.findLast(item => item.approved);
-  need(report && (state.actors[id] ?? TEACHER) === TEACHER, "Export requires a facilitator and an approved report.", 403);
-  const names = Object.fromEntries(group.members.map(m => [m.id, m.name]));
+  const actor = state.actors[id] ?? TEACHER;
+  const draftAllowed = group.solo && actor === "m1";
+  const report = draftAllowed ? group.reports.at(-1) : group.reports.findLast(item => item.approved);
+  need(report && (actor === TEACHER || draftAllowed), "Export requires a facilitator and an approved report.", 403);
+  const names = Object.fromEntries(group.members.map(m => [m.id, m.name + (m.simulated ? " · " + t("Simulated") : "")]));
   const prefix = plain ? "" : "## ";
   const lines = [
     (plain ? "" : "# ") + t("Group reading report"), group.name, field("Reading", group.title),
     field("Theme", group.theme), field("Review", `${t(report.origin)} · ${report.at}`),
+    t(report.approved ? "Approved synthesis" : "Draft awaiting review"),
   ];
-  if (group.simulated) lines.push(t("SIMULATED REHEARSAL · No real student records or experimental results."));
+  if (group.simulated || group.example) lines.push(t("SIMULATED REHEARSAL · No real student records or experimental results."));
   lines.push("", prefix + t("Shared learning objectives"), ...group.plans.at(-1).data.objectives.map(item => "- " + item));
   const refs = new Set(group.submissions.flatMap(s => s.refs));
   for (const [key, label] of Object.entries(data.reportSections)) {
@@ -405,12 +422,22 @@ export function browserExport(id, locale, plain) {
   lines.push("", prefix + t("Evidence and group record index"), field("Source and permission", group.rights));
   if (group.simulated) lines.push(field("License", "https://creativecommons.org/licenses/by/4.0/"));
   for (const passage of group.passages) {
-    if (refs.has(passage.id)) lines.push(`- ${passage.id} ${passage.heading} · ${passage.text}`);
+    if (refs.has(passage.id)) lines.push(`- ${passage.id} ${passage.heading}${passage.page ? " · " + t("PDF page") + " " + passage.page : ""} · ${passage.text}`);
   }
   for (const record of group.submissions) {
     lines.push(`- ${record.id} · ${names[record.member]} · ${t(data.phases[record.phase])} · ${record.at}`,
       "  " + field("Interpretation", record.understanding), "  " + field("Question", record.question),
       "  " + field("Reflection", record.reflection), "  " + field("Cited passages", record.refs.join(", ")));
+  }
+  if (group.document) {
+    lines.push("", prefix + t("Shared PDF discussion"));
+    for (const annotation of group.annotations.filter(a => a.kind === "discuss")) {
+      lines.push(`- ${annotation.evidence} · ${names[annotation.member]} · ${t("PDF page")} ${annotation.page} · ${annotation.note}`);
+    }
+    lines.push("", prefix + t("AI interaction log"));
+    for (const item of group.assistant) {
+      lines.push(`- ${t(item.origin)} · ${names[item.member]} · ${t("PDF page")} ${item.page} · ${item.question} · ${item.data.answer}`);
+    }
   }
   for (const post of group.posts) {
     lines.push(`- ${post.id} · ${names[post.member]} · ${t("reply to {id}", { id: post.target })} · ${post.text}`);
