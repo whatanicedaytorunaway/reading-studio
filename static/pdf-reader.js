@@ -1,6 +1,6 @@
 import { GlobalWorkerOptions, TextLayer, getDocument } from "./pdfjs/pdf.min.mjs";
-import { pdfUrl } from "./academic.js";
-import { t } from "./i18n.js";
+import { pdfUrl } from "./academic.js?edition=reader3";
+import { t } from "./i18n.js?edition=reader3";
 
 GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 const FILE_LIMIT = 30 * 1024 * 1024;
@@ -66,11 +66,12 @@ export async function getLocalMetadata(id) {
 }
 
 const clamp = value => Math.max(0, Math.min(1, value));
-const control = (action, title, klass = "") =>
-  `<button type="button" class="button secondary ${klass}" data-pdf="${action}">${label(title)}</button>`;
+const control = (action, title, symbol = "") =>
+  `<button type="button" class="button ${symbol ? "icon-button" : "secondary"}" data-pdf="${action}"
+    aria-label="${label(title)}" title="${label(title)}">${symbol ? `<span aria-hidden="true">${symbol}</span>` : label(title)}</button>`;
 
 export function mountReader(root, doc, callbacks = {}) {
-  const { annotations = [], goTo, onSelect = () => {}, outline = [], groupId = "library", onBookmark } = callbacks;
+  const { annotations = [], goTo, onSelect = () => {}, onReady = () => {}, outline = [], groupId = "library", onBookmark, tools } = callbacks;
   let renderNumber = 0, searchNumber = 0, disposed = false, loading, currentRender, textLayer, pdf, selection;
   let zoom = 1, pageNumber = goTo || 1;
   const index = new Map();
@@ -87,15 +88,18 @@ export function mountReader(root, doc, callbacks = {}) {
     if (!goTo && saved) { pageNumber = saved.page; zoom = saved.zoom; }
   } catch {}
   root.innerHTML = `<div class="pdf-controls" aria-label="${label("PDF controls")}">
-    ${control("previous", "Previous page")}${control("next", "Next page")}
+    <div class="pdf-control-group">${control("previous", "Previous page", "‹")}${control("next", "Next page", "›")}
     <label for="pdf-page-input" class="sr">${label("PDF page")}</label><input id="pdf-page-input" type="number" value="1" min="1">
-    <span data-pdf-total></span>${control("out", "Zoom out")}${control("in", "Zoom in")}
-    ${onBookmark ? control("bookmark", "Bookmark page") : ""}
-    <input data-pdf-query type="search" aria-label="${label("Search PDF")}" placeholder="${label("Search PDF")}">${control("search", "Search")}
+    <span data-pdf-total></span></div>
+    <div class="pdf-control-group pdf-zoom">${control("out", "Zoom out", "−")}<span data-zoom>100%</span>${control("in", "Zoom in", "+")}
+    ${onBookmark ? control("bookmark", "Bookmark page", "☆") : ""}</div>
     <select data-pdf-outline aria-label="${label("Paper sections")}" hidden></select>
+    <details class="pdf-search"><summary>${label("Search PDF")}</summary><div class="pdf-search-fields">
+      <input data-pdf-query type="search" aria-label="${label("Search PDF")}" placeholder="${label("Find in this PDF")}">${control("search", "Search")}
+      <div data-pdf-matches class="pdf-matches" hidden></div></div></details>
     </div><div data-pdf-status class="pdf-status" aria-live="polite">${label("Opening PDF…")}</div>
-    <div data-pdf-matches class="pdf-matches" hidden></div>
     <div class="pdf-scroll"><div class="pdf-sheet"></div></div>`;
+  if (tools) root.querySelector(".pdf-controls").after(tools);
   const sheet = root.querySelector(".pdf-sheet");
   const scrolling = root.querySelector(".pdf-scroll");
   const input = root.querySelector("#pdf-page-input");
@@ -103,7 +107,10 @@ export function mountReader(root, doc, callbacks = {}) {
   const matches = root.querySelector("[data-pdf-matches]");
   const toc = root.querySelector("[data-pdf-outline]");
   const find = root.querySelector("[data-pdf-query]");
-  const message = key => { status.textContent = t(key); };
+  const message = key => {
+    status.hidden = false;
+    status.textContent = t(key);
+  };
   const storePosition = () => {
     try { localStorage.setItem(positionKey, JSON.stringify({ page: pageNumber, zoom })); } catch {}
   };
@@ -160,10 +167,13 @@ export function mountReader(root, doc, callbacks = {}) {
     pageNumber = Math.max(1, Math.min(pdf.numPages, Math.trunc(number) || 1));
     input.value = pageNumber;
     input.max = pdf.numPages;
+    root.querySelector("[data-zoom]").textContent = Math.round(zoom * 100) + "%";
     root.querySelector('[data-pdf="previous"]').disabled = pageNumber <= 1;
     root.querySelector('[data-pdf="next"]').disabled = pageNumber >= pdf.numPages;
     storePosition();
     message("Rendering page…");
+    root.dataset.pdfReady = "false";
+    onReady(false);
     try {
       const page = await pdf.getPage(pageNumber);
       if (disposed || sequence !== renderNumber) return;
@@ -196,7 +206,10 @@ export function mountReader(root, doc, callbacks = {}) {
       const [renderError] = await Promise.all([renderDone, task.render()]);
       if (renderError) throw renderError;
       if (disposed || sequence !== renderNumber) return;
-      message(text.trim() ? "Select text on the page to work with evidence." : "No extractable text on this page. You can still read the image and bookmark the page.");
+      message(text.trim() ? "" : "No extractable text on this page. You can still read the image and bookmark the page.");
+      status.hidden = Boolean(text.trim());
+      root.dataset.pdfReady = text.trim() ? "true" : "image";
+      onReady(Boolean(text.trim()));
     } catch (error) {
       if (!disposed && sequence === renderNumber && error.name !== "RenderingCancelledException") message("This PDF page could not be rendered.");
     }
@@ -276,6 +289,14 @@ export function mountReader(root, doc, callbacks = {}) {
   toc.addEventListener("change", () => { if (toc.value) show(Number(toc.value)); });
   find.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); track(search()); } });
   document.addEventListener("selectionchange", selectionChanged);
+  let lastWidth = scrolling.clientWidth;
+  const resize = new ResizeObserver(() => {
+    const width = scrolling.clientWidth;
+    if (Math.abs(width - lastWidth) < 4) return;
+    lastWidth = width;
+    if (width && pdf && !disposed) show(pageNumber);
+  });
+  resize.observe(scrolling);
   track(open());
   return {
     selection: () => selection,
@@ -284,6 +305,7 @@ export function mountReader(root, doc, callbacks = {}) {
       disposed = true;
       currentRender?.cancel();
       textLayer?.task.cancel();
+      resize.disconnect();
       document.removeEventListener("selectionchange", selectionChanged);
       Promise.allSettled([...pending]).then(() => loading?.destroy()).catch(() => {});
     },

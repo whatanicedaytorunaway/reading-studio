@@ -12,7 +12,7 @@ try {
   // Local storage can be disabled. The selector still works for this page load.
 }
 
-const response = await fetch(new URL("messages.json?edition=academic2", import.meta.url));
+const response = await fetch(new URL("messages.json?edition=reader3", import.meta.url));
 const messages = await response.json();
 
 export function getLanguage() {

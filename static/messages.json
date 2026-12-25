@@ -2182,5 +2182,345 @@
   "PDF controls": {
     "zh-Hans": "PDF 阅读器控件",
     "zh-Hant": "PDF 閱讀器控制項"
+  },
+  "Paper details": {
+    "zh-Hans": "论文详情",
+    "zh-Hant": "論文詳情"
+  },
+  "Collaborative reading": {
+    "zh-Hans": "协作阅读",
+    "zh-Hant": "協作閱讀"
+  },
+  "Read a paper, compare interpretations, and revisit your own.": {
+    "zh-Hans": "读一篇论文，比较彼此的解读，再回看自己的想法。",
+    "zh-Hant": "讀一篇論文，比較彼此的解讀，再回看自己的想法。"
+  },
+  "Read a paper with two simulated peers.": {
+    "zh-Hans": "和两位模拟同伴一起读论文。",
+    "zh-Hant": "和兩位模擬同伴一起讀論文。"
+  },
+  "Start reading": {
+    "zh-Hans": "开始阅读",
+    "zh-Hant": "開始閱讀"
+  },
+  "Set the reading plan and review submissions.": {
+    "zh-Hans": "制定阅读计划，审阅小组提交。",
+    "zh-Hant": "制定閱讀計劃，審閱小組提交。"
+  },
+  "Manage groups": {
+    "zh-Hans": "管理小组",
+    "zh-Hant": "管理小組"
+  },
+  "Completed example": {
+    "zh-Hans": "已完成的案例",
+    "zh-Hant": "已完成的案例"
+  },
+  "See an annotated paper and the final report.": {
+    "zh-Hans": "查看已标注的论文和最终报告。",
+    "zh-Hant": "查看已標註的論文和最終報告。"
+  },
+  "Text-only workspaces": {
+    "zh-Hans": "纯文本小组",
+    "zh-Hant": "純文字小組"
+  },
+  "Demo AI · activity saved in this browser": {
+    "zh-Hans": "模拟 AI · 进度保存在此浏览器",
+    "zh-Hant": "模擬 AI · 進度儲存在此瀏覽器"
+  },
+  "Use a sample identity": {
+    "zh-Hans": "使用示例身份",
+    "zh-Hant": "使用示例身份"
+  },
+  "Use a fictional name.": {
+    "zh-Hans": "请使用虚构姓名。",
+    "zh-Hant": "請使用虛構姓名。"
+  },
+  "Find in this PDF": {
+    "zh-Hans": "查找 PDF 内容",
+    "zh-Hant": "搜尋 PDF 內容"
+  },
+  "Select text to annotate or ask AI.": {
+    "zh-Hans": "选中文本后即可批注或向 AI 提问。",
+    "zh-Hant": "選取文字後即可批註或向 AI 提問。"
+  },
+  "Selection tools": {
+    "zh-Hans": "文本选择工具",
+    "zh-Hant": "文字選取工具"
+  },
+  "Questions about PDF selections appear here.": {
+    "zh-Hans": "针对所选原文的提问会显示在这里。",
+    "zh-Hant": "針對所選原文的提問會顯示在這裡。"
+  },
+  "Guide": {
+    "zh-Hans": "使用引导",
+    "zh-Hant": "使用引導"
+  },
+  "Resume guide": {
+    "zh-Hans": "继续引导",
+    "zh-Hant": "繼續引導"
+  },
+  "Start guide": {
+    "zh-Hans": "启动引导",
+    "zh-Hant": "啟動引導"
+  },
+  "Example options": {
+    "zh-Hans": "案例选项",
+    "zh-Hant": "案例選項"
+  },
+  "AI": {
+    "zh-Hans": "AI",
+    "zh-Hant": "AI"
+  },
+  "Notes": {
+    "zh-Hans": "笔记",
+    "zh-Hant": "筆記"
+  },
+  "Discussion": {
+    "zh-Hans": "讨论",
+    "zh-Hant": "討論"
+  },
+  "Reading panels": {
+    "zh-Hans": "阅读面板",
+    "zh-Hant": "閱讀面板"
+  },
+  "Show panels": {
+    "zh-Hans": "展开面板",
+    "zh-Hant": "展開面板"
+  },
+  "Hide panels": {
+    "zh-Hans": "收起面板",
+    "zh-Hant": "收起面板"
+  },
+  "Step {current} of {total}": {
+    "zh-Hans": "第 {current} 步，共 {total} 步",
+    "zh-Hant": "第 {current} 步，共 {total} 步"
+  },
+  "Exit guide": {
+    "zh-Hans": "退出",
+    "zh-Hant": "退出"
+  },
+  "Skip guide": {
+    "zh-Hans": "跳过引导",
+    "zh-Hant": "跳過引導"
+  },
+  "Guide complete": {
+    "zh-Hans": "引导已完成",
+    "zh-Hant": "引導已完成"
+  },
+  "Guide paused. Resume it from Guide.": {
+    "zh-Hans": "引导已暂停，可从「使用引导」继续。",
+    "zh-Hant": "引導已暫停，可從「使用引導」繼續。"
+  },
+  "Guide skipped": {
+    "zh-Hans": "已跳过引导",
+    "zh-Hant": "已跳過引導"
+  },
+  "Set up your group": {
+    "zh-Hans": "设置阅读小组",
+    "zh-Hant": "設定閱讀小組"
+  },
+  "Name the group, choose a paper and add the reader goals. Create the group to continue.": {
+    "zh-Hans": "填写小组名称，选一篇论文并填写读者目标，然后创建小组。",
+    "zh-Hant": "填寫小組名稱，選一篇論文並填寫讀者目標，然後建立小組。"
+  },
+  "Select a paper, or use the suggested one and move to your reading goal.": {
+    "zh-Hans": "选一篇论文，或保留默认推荐，接着填写阅读目标。",
+    "zh-Hant": "選一篇論文，或保留預設推薦，接著填寫閱讀目標。"
+  },
+  "Set a reading goal": {
+    "zh-Hans": "设定阅读目标",
+    "zh-Hant": "設定閱讀目標"
+  },
+  "Write what you want to understand, then select Begin reading. Two simulated peers will join you.": {
+    "zh-Hans": "写下你想弄明白的问题，然后点「开始阅读」。两位模拟同伴会加入。",
+    "zh-Hant": "寫下你想弄明白的問題，然後點「開始閱讀」。兩位模擬同伴會加入。"
+  },
+  "Read together": {
+    "zh-Hans": "一起阅读",
+    "zh-Hant": "一起閱讀"
+  },
+  "Start a student session with this paper.": {
+    "zh-Hans": "用这篇论文开始学生阅读。",
+    "zh-Hant": "用這篇論文開始學生閱讀。"
+  },
+  "Choose a role": {
+    "zh-Hans": "选择身份",
+    "zh-Hant": "選擇身份"
+  },
+  "Start as a student for a guided reading, or choose Facilitator to set up a group.": {
+    "zh-Hans": "选择学生开始导读，或以指导教师身份设置小组。",
+    "zh-Hant": "選擇學生開始導讀，或以指導教師身份設定小組。"
+  },
+  "Continue setup": {
+    "zh-Hans": "继续设置",
+    "zh-Hant": "繼續設定"
+  },
+  "Open your setup form to continue the guide.": {
+    "zh-Hans": "打开设置表单，继续引导。",
+    "zh-Hant": "打開設定表單，繼續引導。"
+  },
+  "Return to your role": {
+    "zh-Hans": "返回原身份",
+    "zh-Hant": "返回原身份"
+  },
+  "Switch back to the role you started with.": {
+    "zh-Hans": "切换回开始引导时使用的身份。",
+    "zh-Hant": "切換回開始引導時使用的身份。"
+  },
+  "Resume your guide": {
+    "zh-Hans": "继续你的引导",
+    "zh-Hant": "繼續你的引導"
+  },
+  "Open Guide and resume to return to the group you started in.": {
+    "zh-Hans": "打开「使用引导」，继续上次小组的引导。",
+    "zh-Hant": "打開「使用引導」，繼續上次小組的引導。"
+  },
+  "Generate a plan from the paper and reader goals.": {
+    "zh-Hans": "根据论文和读者目标生成计划。",
+    "zh-Hant": "根據論文和讀者目標產生計劃。"
+  },
+  "Review the plan for this group.": {
+    "zh-Hans": "查看这个小组的阅读计划。",
+    "zh-Hant": "查看這個小組的閱讀計劃。"
+  },
+  "Review or edit the draft, then approve it to open checkpoint 1.": {
+    "zh-Hans": "审阅或修改草案，然后批准计划，开启第一阶段。",
+    "zh-Hant": "審閱或修改草案，然後批准計劃，開啟第一階段。"
+  },
+  "Review the draft and open checkpoint 1.": {
+    "zh-Hans": "审阅草案，开启第一阶段。",
+    "zh-Hant": "審閱草案，開啟第一階段。"
+  },
+  "Check reader progress": {
+    "zh-Hans": "查看读者进度",
+    "zh-Hant": "查看讀者進度"
+  },
+  "Open Facilitator view to see submissions and next steps.": {
+    "zh-Hans": "打开「教师视图」，查看提交情况和下一步。",
+    "zh-Hant": "打開「教師檢視」，查看提交情況和下一步。"
+  },
+  "Open the paper": {
+    "zh-Hans": "打开论文",
+    "zh-Hant": "打開論文"
+  },
+  "Return to the reader to work with the source.": {
+    "zh-Hans": "回到阅读器查看原文。",
+    "zh-Hant": "回到閱讀器查看原文。"
+  },
+  "Write your question": {
+    "zh-Hans": "写下你的问题",
+    "zh-Hant": "寫下你的問題"
+  },
+  "Ask about this passage, then request guidance. Your guide continues when the response is saved.": {
+    "zh-Hans": "围绕这段原文提问并获取引导。反馈保存后会自动继续。",
+    "zh-Hant": "圍繞這段原文提問並取得引導。回饋儲存後會自動繼續。"
+  },
+  "Ask about the selection": {
+    "zh-Hans": "针对选文提问",
+    "zh-Hant": "針對選文提問"
+  },
+  "Use Ask AI to open a question about this passage.": {
+    "zh-Hans": "点击「询问 AI」，针对选中的原文提问。",
+    "zh-Hant": "點擊「詢問 AI」，針對選取的原文提問。"
+  },
+  "Select a passage": {
+    "zh-Hans": "选中一段原文",
+    "zh-Hant": "選取一段原文"
+  },
+  "Drag over a sentence or phrase in the PDF to reveal its tools.": {
+    "zh-Hans": "在 PDF 中拖选一句话或一个短语，标注工具就会出现。",
+    "zh-Hant": "在 PDF 中拖曳選取一句話或一個短語，標註工具就會出現。"
+  },
+  "Open your reflection": {
+    "zh-Hans": "打开反思面板",
+    "zh-Hant": "打開反思面板"
+  },
+  "Return to the reader to write your reflection.": {
+    "zh-Hans": "回到阅读器写下你的反思。",
+    "zh-Hant": "回到閱讀器寫下你的反思。"
+  },
+  "Switch to Reflection to continue.": {
+    "zh-Hans": "切换到「反思」面板继续。",
+    "zh-Hant": "切換到「反思」面板繼續。"
+  },
+  "Save your first interpretation": {
+    "zh-Hans": "保存初步理解",
+    "zh-Hant": "儲存初步理解"
+  },
+  "Reconsider your interpretation": {
+    "zh-Hans": "重新审视你的理解",
+    "zh-Hant": "重新審視你的理解"
+  },
+  "Write your view, a question and a reflection. Select a source reference, then save.": {
+    "zh-Hans": "写下理解、一个问题和反思。选一个原文依据，再保存。",
+    "zh-Hant": "寫下理解、一個問題和反思。選一個原文依據，再儲存。"
+  },
+  "Record what changed after discussion, or why you kept your view. Add a source reference and save.": {
+    "zh-Hans": "写下讨论后改变了什么，或为何维持原判断。选一个原文依据并保存。",
+    "zh-Hant": "寫下討論後改變了什麼，或為何維持原判斷。選一個原文依據並儲存。"
+  },
+  "Reply to a peer": {
+    "zh-Hans": "回复同伴",
+    "zh-Hant": "回覆同伴"
+  },
+  "Add a question, a counterexample or a passage that supports your view, then post it.": {
+    "zh-Hans": "写下一个疑问、反例或支持你看法的原文，再发表回复。",
+    "zh-Hant": "寫下一個疑問、反例或支持你看法的原文，再發表回覆。"
+  },
+  "Read a peer’s view": {
+    "zh-Hans": "查看同伴的观点",
+    "zh-Hant": "查看同伴的觀點"
+  },
+  "Open Discussion to compare your first interpretation with a peer’s.": {
+    "zh-Hans": "打开「讨论」，比较你的初步解读和同伴的观点。",
+    "zh-Hant": "打開「討論」，比較你的初步解讀和同伴的觀點。"
+  },
+  "Choose a peer reflection and reply to it.": {
+    "zh-Hans": "选择一条同伴反思并回复。",
+    "zh-Hant": "選擇一則同伴反思並回覆。"
+  },
+  "Start the second reflection": {
+    "zh-Hans": "开始第二阶段反思",
+    "zh-Hant": "開始第二階段反思"
+  },
+  "Your reply is saved. Open checkpoint 2 and consider what changed.": {
+    "zh-Hans": "回复已保存。开启第二阶段，想想你的理解有什么变化。",
+    "zh-Hant": "回覆已儲存。開啟第二階段，想想你的理解有什麼變化。"
+  },
+  "Your second reflection is saved. Close the cycle to create a report.": {
+    "zh-Hans": "第二次反思已保存。结束阅读流程后即可生成报告。",
+    "zh-Hant": "第二次反思已儲存。結束閱讀流程後即可產生報告。"
+  },
+  "Return to discussion": {
+    "zh-Hans": "返回讨论",
+    "zh-Hant": "返回討論"
+  },
+  "Open Discussion to move the activity forward.": {
+    "zh-Hans": "打开「讨论」继续当前活动。",
+    "zh-Hant": "打開「討論」繼續目前活動。"
+  },
+  "Create your report": {
+    "zh-Hans": "生成阅读报告",
+    "zh-Hant": "產生閱讀報告"
+  },
+  "Generate the synthesis from the two reflections and your discussion.": {
+    "zh-Hans": "根据两阶段反思和讨论记录生成小组报告。",
+    "zh-Hant": "根據兩階段反思和討論記錄產生小組報告。"
+  },
+  "Go to the report to generate your synthesis.": {
+    "zh-Hans": "前往小组报告页面生成总结。",
+    "zh-Hant": "前往小組報告頁面產生總結。"
+  },
+  "Plan options": {
+    "zh-Hans": "计划选项",
+    "zh-Hant": "計劃選項"
+  },
+  "Report options": {
+    "zh-Hans": "报告选项",
+    "zh-Hant": "報告選項"
+  },
+  "Reply to a peer to open checkpoint 2.": {
+    "zh-Hans": "回复一位同伴后，即可开启第二阶段。",
+    "zh-Hant": "回覆一位同伴後，即可開啟第二階段。"
   }
 }

@@ -1,17 +1,18 @@
-import { paperById, localized } from "./academic.js";
+import { paperById, localized } from "./academic.js?edition=reader3";
 import { academicHome, studentSetup, facilitatorSetup, addReader, academicMembers,
-  pdfSidebar, pdfDiscussion, assistantForm, tour, readAssistantDraft, writeAssistantDraft } from "./academic-ui.js";
-import { getLanguage, setLanguage, t, languageOptions } from "./i18n.js";
+  selectionToolbar, assistantPanel, annotationNotes, pdfDiscussion, assistantForm, readAssistantDraft, writeAssistantDraft } from "./academic-ui.js?edition=reader3";
+import { getLanguage, setLanguage, t, languageOptions } from "./i18n.js?edition=reader3";
+import { createProductTour } from "./product-tour.js";
 
 const browserDemo = document.documentElement.dataset.runtime === "browser";
-const browserTransport = browserDemo ? await import("./pages-api.js?edition=academic2") : null;
+const browserTransport = browserDemo ? await import("./pages-api.js?edition=reader3") : null;
 const app = document.querySelector("#app");
 const modal = document.querySelector("#modal");
 const notice = document.querySelector("#notice");
 const phases = ["Planning", "Initial reading", "Post-discussion reflection", "Cycle complete"];
 const nav = [
-  ["plan", "Reading plan", "01"], ["read", "Read & reflect", "02"],
-  ["discussion", "Group discussion", "03"], ["report", "Group report", "04"],
+  ["plan", "Reading plan"], ["read", "Read & reflect"],
+  ["discussion", "Group discussion"], ["report", "Group report"],
 ];
 const planFields = {
   objectives: "Shared objectives", outcomes: "Intended learning outcomes", outline: "Reading outline",
@@ -21,7 +22,7 @@ const reportFields = {
   findings: "Main reading findings", perspectives: "Member perspectives", changes: "Changes after discussion",
   questions: "Open questions", directions: "Further exploration",
 };
-const state = { pdf: null, pdfTarget: null, preview: null, selection: null, dialogAnchor: null, index: null, group: null, page: "home", phase: null, busy: false, route: 0 };
+const state = { pdf: null, pdfTarget: null, preview: null, selection: null, pdfReady: false, panel: "assistant", inspectorHidden: false, dialogAnchor: null, index: null, group: null, page: "home", phase: null, busy: false, route: 0 };
 const escape = value => String(value ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const e = escape;
@@ -29,9 +30,8 @@ const lines = list => list.map(v => `<li>${e(v)}</li>`).join("");
 const current = list => list.at(-1);
 const initials = name => name.trim().split(/\s+/).slice(0, 2).map(part => [...part][0]).join("");
 const avatar = (name, n = 0) => `<span class="avatar tone-${n % 4}" aria-hidden="true">${e(initials(name))}</span>`;
-const title = (kicker, heading, detail, action = "") => `<header class="page-head"><div>
-  <div class="eyebrow">${e(t(kicker))}</div><h1>${e(t(heading))}</h1><p>${e(t(detail))}</p>
-  </div>${action}</header>`;
+const title = (heading, detail = "", action = "") => `<header class="page-head"><div>
+  <h1>${e(t(heading))}</h1>${detail ? `<p>${e(t(detail))}</p>` : ""}</div>${action}</header>`;
 const pill = (text, tone = "") => `<span class="pill ${tone}">${e(t(text))}</span>`;
 const tagFor = origin => pill(origin, origin.includes("AI") ? "ai-tag" : origin.includes("approved") || origin.includes("reviewed") ? "approved" : "");
 const action = (label, id, style = "secondary", extra = "") =>
@@ -108,11 +108,16 @@ function topbar() {
   const mode = state.index.mode === "live" ? "Live AI Mode" : "Demo Mode";
   return `<header class="topbar"><div class="top-inner">
     <a class="brand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i></span><span>${e(t("Reading Studio"))}</span></a>
-    <div class="top-tools">${languageOptions()}<span id="working-label" role="status"></span><span class="mode"><span></span>${e(t(mode))}</span>
+    <div class="top-tools"><span id="working-label" role="status"></span><span class="mode"><span></span>${e(t(mode))}</span>
       ${state.group ? `<label class="role"><span>${e(t("Viewing as"))}</span><select id="actor" aria-label="${e(t("Viewing as"))}">
         <option value="facilitator"${teacher() ? " selected" : ""}>${e(t("Facilitator"))}</option>
         ${group().members.map(m => `<option value="${e(m.id)}"${group().actor === m.id ? " selected" : ""}>${e(m.name)}${m.simulated ? " · " + e(t("Simulated")) : ""}</option>`).join("")}
       </select></label>` : ""}
+      ${languageOptions()}<details class="action-menu guide-menu" data-guide-menu>
+        <summary>${e(t("Guide"))}</summary><div class="menu-content">
+          ${action("Resume guide", "guide-resume", "quiet", guidedTour.resumable() ? "" : "hidden")}
+          ${action("Start guide", "guide-start", "quiet")}
+        </div></details>
     </div></div></header>`;
 }
 
@@ -123,7 +128,7 @@ function home() {
 function previewPage(doc) {
   const paper = paperById(doc.id);
   return `<main id="main" class="home pdf-preview">${errorBox}<a class="back-link" href="#home">${e(t("← All groups"))}</a>
-    ${title("Academic Reading Library", doc.title, paper ? `${paper.authors} · ${paper.year} · ${paper.journal}` : t("Local PDF preview"),
+    ${title(doc.title, paper ? `${paper.authors} · ${paper.year} · ${paper.journal}` : t("Local PDF preview"),
       paper ? action("Read as a student", "start-student", "primary", `data-id="${paper.id}"`) : "")}
     ${paper ? `<p class="small"><a class="text-link" href="${e(paper.source)}" target="_blank" rel="noreferrer">${e(t("Publisher"))}</a>
       · <a class="text-link" href="${e(paper.license_url)}" target="_blank" rel="noreferrer">${e(paper.license)}</a></p>` : ""}
@@ -138,23 +143,32 @@ function mountAcademicPdf() {
   const meta = paperById(doc.id);
   const page = state.pdfTarget;
   state.pdfTarget = null;
-  const side = app.querySelector(".academic-assistant");
-  import("./pdf-reader.js").then(({ mountReader }) => {
+  const toolRow = app.querySelector("[data-selection-bar]");
+  import("./pdf-reader.js?edition=reader3").then(({ mountReader }) => {
     if (!root.isConnected) return;
     state.pdf = mountReader(root, doc, {
       annotations: g?.annotations,
       groupId: g?.id || "library", goTo: page,
       outline: meta?.sections.map(item => ({ title: localized(item.name), page: item.page })),
+      tools: toolRow,
+      onReady(selectable) {
+        state.pdfReady = selectable;
+        guidedTour.sync();
+      },
       onSelect(anchor) {
         state.selection = anchor;
-        if (!side) return;
-        const excerpt = side.querySelector("[data-pdf-selection]");
+        if (!toolRow) return;
+        toolRow.querySelector("[data-selection-live]").hidden = !anchor;
+        toolRow.querySelector("[data-selection-prompt]").hidden = Boolean(anchor);
+        toolRow.querySelector("[data-selection-page]").textContent = anchor ? `${t("PDF page")} ${anchor.page}` : "";
+        toolRow.querySelectorAll("[data-action='pdf-annotation']").forEach(button => { button.disabled = !anchor; });
+        const excerpt = app.querySelector("[data-pdf-selection]");
         if (excerpt) {
           excerpt.hidden = !anchor;
           excerpt.textContent = anchor?.text ?? "";
-          side.querySelector("[data-selection-prompt]").hidden = Boolean(anchor);
-          side.querySelectorAll("[data-action='pdf-annotation']").forEach(button => { button.disabled = !anchor; });
         }
+        if (anchor) guidedTour.event("selection");
+        else guidedTour.sync();
       },
       onBookmark: g && !teacher() && [1, 2].includes(g.phase)
         ? anchor => savePdfAnnotation(anchor, "bookmark") : null,
@@ -166,20 +180,15 @@ function sidebar() {
   const g = group();
   return `<aside class="sidebar" aria-label="${e(t("Reading group navigation"))}">
     <a class="back-link" href="#home">${e(t("← All groups"))}</a>
-    <div class="side-group"><div class="eyebrow">${e(t("Reading group"))}</div><strong>${e(g.name)}</strong>
-      ${g.simulated ? pill("Simulated data", "sim") : pill(g.solo ? "Simulated peers" : "Local rehearsal")}
-      ${browserDemo ? `<small class="meta">${e(t("Activity saved in this browser"))}</small>` : ""}</div>
+    <div class="side-group"><strong>${e(g.name)}</strong>
+      ${g.simulated || g.solo ? `<small class="meta">${e(t(g.solo ? "Simulated peers" : "Simulated data"))}</small>` : ""}</div>
     <nav class="side-nav" aria-label="${e(t("Workspace"))}">
-      ${[...nav, ...(teacher() ? [["teacher", "Facilitator view", "↳"]] : [])].map(([id, label, icon]) =>
-        `<a href="${link(id)}" ${state.page === id ? 'aria-current="page"' : ""}><span aria-hidden="true">${icon}</span>${e(t(label))}</a>`).join("")}
+      ${[...nav, ...(teacher() ? [["teacher", "Facilitator view"]] : [])].map(([id, label]) =>
+        `<a href="${link(id)}" data-workspace-page="${id}" ${state.page === id ? 'aria-current="page"' : ""}>${e(t(label))}</a>`).join("")}
     </nav>
-    <div class="side-cycle"><div class="eyebrow">${e(t("Reading cycle"))}</div>
-      ${["Plan approval", "Initial reading", "Post-discussion reflection", "Group synthesis"].map((label, index) =>
-        `<div class="cycle-step ${index < g.phase ? "done" : index === g.phase ? "active" : ""}">
-          <span aria-hidden="true">${index < g.phase ? "✓" : index + 1}</span>${e(t(label))}
-          ${index === g.phase ? `<span class="sr">${e(t("Current step"))}</span>` : ""}</div>`).join("")}
-    </div>
-    ${g.simulated && teacher() ? `<div class="side-actions">${action("Start replay", "replay", "quiet")}${action("Reset demo data", "reset", "quiet")}</div>` : ""}
+    ${state.page === "teacher" ? "" : `<div class="side-cycle"><span>${e(t("Current stage"))}</span><strong>${e(t(phases[g.phase]))}</strong></div>`}
+    ${g.simulated && teacher() ? `<div class="side-actions"><details class="action-menu"><summary>${e(t("Example options"))}</summary>
+      <div class="menu-content">${action("Start replay", "replay", "quiet")}${action("Reset demo data", "reset", "quiet")}</div></details></div>` : ""}
   </aside>`;
 }
 
@@ -192,6 +201,9 @@ function nextAction() {
   return `<a class="button primary" href="${link("read")}">${e(t("Open checkpoint"))} <span aria-hidden="true">→</span></a>`;
 }
 
+const menu = (label, body) => `<details class="action-menu"><summary>${e(t(label))}</summary>
+  <div class="menu-content">${body}</div></details>`;
+
 function history(records, label) {
   if (!records.length) return "";
   return `<details class="history"><summary>${e(t(label))} · ${records.length}</summary><div class="history-list">
@@ -203,17 +215,17 @@ function planPage() {
   const g = group();
   const plan = current(g.plans);
   const editable = teacher() && g.phase === 0;
-  return title("Planning", "Reading plan", "Set shared goals and decide what the group will look for in each checkpoint.", nextAction())
-    + `<section class="reading-banner"><div><span class="eyebrow">${e(t("Source pack"))}</span><h2>${e(g.title)}</h2>
-      <p>${e(g.theme)} · ${e(t("{count} numbered passages", { count: g.passages.length }))}</p></div>
+  return title("Reading plan", "", editable ? "" : nextAction())
+    + `<section class="reading-banner"><div><h2>${e(g.title)}</h2>
+      <p>${e(g.theme)}</p></div>
       <a class="button secondary" href="${link("read")}">${e(t("Open reading"))}</a></section>`
     + (!plan && !editable ? empty("Plan awaiting approval", "The facilitator will publish the goals, outline and checkpoint questions here.") : "")
-    + (editable ? `<section class="panel plan-controls" id="plan-editor"><div><h2>${e(t("Draft the plan"))}</h2>
-      <p>${e(t("The draft uses the source pack and intake from all {count} readers.", { count: g.members.length }))}</p></div><div class="button-row">
-      ${action(plan ? "Generate new draft" : "Generate AI draft", "plan-generate", "primary")}
-      ${action("Use manual starter", "plan-manual")}</div></section>` : "")
-    + (plan ? `<section class="panel plan-panel"><div class="section-head"><div><h2>${e(t("Group plan"))}</h2>
-      <p>${e(t(editable ? "Review the draft with the group. Use one item per line." : "Use these goals and questions to guide your reading."))}</p></div>${tagFor(plan.origin)}</div>
+    + (editable && !plan ? `<section class="panel plan-controls" id="plan-editor"><h2>${e(t("Draft the plan"))}</h2>
+      <div class="button-row">${action("Generate AI draft", "plan-generate", "primary")}
+      ${menu("Plan options", action("Use manual starter", "plan-manual", "quiet"))}</div></section>` : "")
+    + (plan ? `<section class="panel plan-panel"><div class="section-head"><h2>${e(t("Group plan"))}</h2>
+      <div class="button-row">${tagFor(plan.origin)}${editable ? menu("Plan options", action("Generate new draft", "plan-generate", "quiet")
+        + action("Use manual starter", "plan-manual", "quiet")) : ""}</div></div>
       ${editable ? `<form data-form="plan"><div class="plan-grid">${Object.entries(planFields).map(([key, label]) =>
         `<label class="field">${e(t(label))}<textarea name="${key}" rows="3" ${key === "differences" ? "" : "required"}>${e(plan.data[key].join("\n"))}</textarea></label>`).join("")}</div>
         <label class="field">${e(t("Approved passage IDs"))}<input name="sources" value="${e(plan.data.sources.join(", "))}" required></label>
@@ -223,9 +235,9 @@ function planPage() {
           ? `<section><h3>${e(t(label))}</h3><ul>${lines(plan.data[key])}</ul></section>` : "").join("")}</div>
           <div class="evidence-row"><strong>${e(t("Source passages"))}</strong>${refs(plan.data.sources)}</div>`}
       ${history(g.plans, "Plan history")}</section>` : "")
-    + (teacher() ? `<section class="panel"><div class="section-head"><div><h2>${e(t("Reader intake"))}</h2><p>${e(t("Goals, prior knowledge and expectations captured at setup."))}</p></div></div>
+    + (teacher() ? `<details class="panel reader-intake"><summary>${e(t("Reader intake"))} · ${g.members.length}</summary>
         <div class="roster">${g.members.map((m, index) => `<article><header>${avatar(m.name, index)}<h3>${e(m.name)}</h3></header>
-        <dl><dt>${e(t("Goal"))}</dt><dd>${e(m.goal)}</dd><dt>${e(t("Prior knowledge"))}</dt><dd>${e(m.knowledge)}</dd><dt>${e(t("Expectation"))}</dt><dd>${e(m.expectation)}</dd></dl></article>`).join("")}</div></section>` : "");
+        <dl><dt>${e(t("Goal"))}</dt><dd>${e(m.goal)}</dd><dt>${e(t("Prior knowledge"))}</dt><dd>${e(m.knowledge)}</dd><dt>${e(t("Expectation"))}</dt><dd>${e(m.expectation)}</dd></dl></article>`).join("")}</div></details>` : "");
 }
 
 function tabs() {
@@ -239,36 +251,92 @@ function reflectionContent(s) {
     <dt>${e(t("Question"))}</dt><dd>${e(s.question)}</dd><dt>${e(t("Reflection"))}</dt><dd>${e(s.reflection)}</dd></dl>`;
 }
 
+const inspectorTabs = {
+  assistant: "AI", notes: "Notes", reflection: "Reflection", discussion: "Discussion",
+};
+
+function switchInspector(panel, jump = false) {
+  if (!Object.hasOwn(inspectorTabs, panel)) return;
+  const tray = app.querySelector(".reading-inspector");
+  state.panel = panel;
+  if (!tray) return;
+  setInspectorHidden(false);
+  tray.querySelectorAll("[data-inspector-tab]").forEach(button => {
+    const active = button.dataset.inspectorTab === panel;
+    button.setAttribute("aria-selected", active);
+    button.tabIndex = active ? 0 : -1;
+  });
+  tray.querySelectorAll("[data-inspector-panel]").forEach(section => { section.hidden = section.dataset.inspectorPanel !== panel; });
+  if (jump && window.matchMedia("(max-width: 860px)").matches) tray.scrollIntoView({ block: "start" });
+  guidedTour.sync();
+}
+
+function setInspectorHidden(hidden) {
+  state.inspectorHidden = hidden;
+  const tray = app.querySelector(".reading-inspector");
+  if (tray) tray.hidden = hidden;
+  app.querySelector(".academic-grid")?.classList.toggle("inspector-hidden", hidden);
+  const toggle = app.querySelector('[data-action="toggle-inspector"]');
+  if (toggle) {
+    toggle.setAttribute("aria-expanded", String(!hidden));
+    toggle.textContent = t(hidden ? "Show panels" : "Hide panels");
+  }
+}
+
 function readPage() {
+  const g = group();
+  const currentReflection = ownLatest(phase());
+  if (g.document) {
+    const panels = {
+      assistant: assistantPanel(g, teacher()), notes: annotationNotes(g),
+      reflection: reflectionWorkspace(), discussion: discussionWorkspace(true),
+    };
+    return title("Read & reflect", g.title, `<div class="reader-actions button-row">
+      ${action(currentReflection ? "Discussion" : "Reflection", "inspector", "primary",
+        `data-id="${currentReflection ? "discussion" : "reflection"}"`)}
+      ${action(state.inspectorHidden ? "Show panels" : "Hide panels", "toggle-inspector", "quiet",
+        `aria-controls="reading-inspector" aria-expanded="${!state.inspectorHidden}"`)}</div>`)
+      + tabs() + `<div class="reading-grid academic-grid ${state.inspectorHidden ? "inspector-hidden" : ""}">
+        <article class="academic-reader"><div data-pdf-reader></div>
+          ${!teacher() && work() ? selectionToolbar() : ""}</article>
+        <aside class="reading-inspector" id="reading-inspector" ${state.inspectorHidden ? "hidden" : ""}>
+          <div class="inspector-tabs" role="tablist" aria-label="${e(t("Reading panels"))}">
+          ${Object.entries(inspectorTabs).map(([key, label]) => `<button id="tab-${key}" type="button" role="tab"
+            aria-controls="panel-${key}" aria-selected="${state.panel === key}" tabindex="${state.panel === key ? 0 : -1}"
+            data-inspector-tab="${key}">${e(t(label))}</button>`).join("")}</div>
+          ${Object.entries(panels).map(([key, html]) => `<section id="panel-${key}" role="tabpanel" aria-labelledby="tab-${key}"
+            data-inspector-panel="${key}" ${state.panel !== key ? "hidden" : ""}>${html}</section>`).join("")}
+        </aside></div>`;
+  }
+  return title("Read & reflect", g.title) + tabs() + `<div class="reading-grid">
+    <article class="panel article"><header><h2>${e(g.title)}</h2><p>${e(g.theme)}</p></header>
+      ${g.passages.map(p => `<section class="paragraph" id="para-${e(p.id)}"><span class="passage-id">${e(p.id)}</span>
+        <div>${p.heading ? `<h3>${e(p.heading)}</h3>` : ""}<p>${e(p.text)}</p></div></section>`).join("")}
+      <footer>${e(g.rights)} ${g.simulated ? `<a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">${e(t("License"))}</a>` : ""}</footer>
+    </article><div class="read-side">${reflectionWorkspace()}</div></div>`;
+}
+
+function reflectionWorkspace() {
   const g = group();
   const own = g.submissions.filter(s => s.member === g.actor && s.phase === phase());
   const latest = current(own);
   const plan = current(g.plans)?.data;
-  return title("Reading workspace", "Read & reflect", g.document ? g.title : "Read the source, ground your interpretation in a passage, and use feedback to test your thinking.",
-    g.document && !teacher() ? action("Jump to reflection", "jump-reflection", "secondary") : "")
-    + tabs() + `<div class="reading-grid ${g.document ? "academic-grid" : ""}">
-      ${g.document ? `<article class="panel academic-reader" data-pdf-reader></article>` : `<article class="panel article">
-      <header><span class="eyebrow">${e(t("Reading material"))}</span><h2>${e(g.title)}</h2><p>${e(g.theme)} · ${e(t("{count} passages", { count: g.passages.length }))}</p></header>
-      ${g.passages.map(p => `<section class="paragraph" id="para-${e(p.id)}"><span class="passage-id">${e(p.id)}</span>
-        <div>${p.heading ? `<h3>${e(p.heading)}</h3>` : ""}<p>${e(p.text)}</p></div></section>`).join("")}
-      <footer>${e(g.rights)} ${g.simulated ? `<a class="text-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">${e(t("License"))}</a>` : ""}</footer></article>`}
-      <div class="read-side">${g.document ? pdfSidebar(g, teacher()) : ""}
-      ${plan ? `<section class="panel prompts"><span class="eyebrow">${e(t("Checkpoint {number}", { number: "0" + phase() }))}</span><h2>${e(t("Reflection prompts"))}</h2>
+  return `${plan ? `<section class="panel prompts"><h2>${e(t("Reflection prompts"))}</h2>
         <ul>${lines(plan[`questions${phase()}`])}</ul></section>` : ""}
       ${teacher() ? empty("Reader workspace", "Switch to a reader to submit or review their reflection.", `<a class="text-link" href="${link("teacher")}">${e(t("View group progress →"))}</a>`) :
         `${phase() === 2 && ownLatest(1) ? `<details class="panel compact"><summary>${e(t("Your checkpoint 1 reflection"))}</summary>${reflectionContent(ownLatest(1))}${refs(ownLatest(1).refs)}</details>` : ""}
-        ${latest ? `<section class="panel reflection-card"><div class="section-head"><div><span class="eyebrow">${e(t("Student input"))}</span><h2>${e(t("{name}’s reflection", { name: nameOf(g.actor) }))}</h2></div>${pill(latest.previous ? "Revised" : "Submitted", "approved")}</div>
+        ${latest ? `<section class="panel reflection-card"><div class="section-head"><div><h2>${e(t("{name}’s reflection", { name: nameOf(g.actor) }))}</h2></div>${pill(latest.previous ? "Revised" : "Submitted", "approved")}</div>
           ${reflectionContent(latest)}${refs(latest.refs)}<div class="small meta">${e(latest.id)} · ${date(latest.at)}</div>
-          ${work() ? `<div class="button-row">${action("Revise reflection", "revise")}${action(g.feedback[latest.id]?.length ? "Request fresh feedback" : "Get AI feedback", "feedback", "primary", `data-id="${e(latest.id)}"`)}</div>` : ""}</section>` : ""}
+          ${work() ? `<div class="button-row">${action("Revise reflection", "revise")}${action(g.feedback[latest.id]?.length ? "Request fresh feedback" : "Get AI feedback", "feedback", "secondary", `data-id="${e(latest.id)}"`)}</div>` : ""}</section>` : ""}
         ${work() && !latest ? reflectionForm() : ""}
         ${!work() && !latest ? empty("No reflection here yet", g.phase < phase() ? "Wait for the facilitator to open this checkpoint." : "There is no saved reflection for this checkpoint.") : ""}
         ${own.slice().reverse().flatMap(s => (g.feedback[s.id] || []).slice().reverse().map(record => feedbackCard(s, record, latest))).join("")}
         ${own.length > 1 ? `<details class="panel compact"><summary>${e(t("Reflection version history"))} · ${own.length}</summary>
           ${own.slice().reverse().map((s, index) => `<div class="history-version"><h3>${e(t("Version {number}", { number: own.length - index }))} · ${e(s.id)}</h3>
             <div class="small meta">${date(s.at)}${s.previous ? ` · ${e(t("Revises {id}", { id: s.previous }))}` : ""}</div>${reflectionContent(s)}${refs(s.refs)}</div>`).join("")}</details>` : ""}
-        ${latest ? `<a class="button secondary full" href="${link("discussion")}">${e(t("Open group discussion"))} <span aria-hidden="true">→</span></a>` : ""}
+        ${latest && !g.document ? `<a class="button secondary full" href="${link("discussion")}">${e(t("Open group discussion"))} <span aria-hidden="true">→</span></a>` : ""}
       `}
-      </div></div>`;
+`;
 }
 
 function feedbackCard(s, record, latest) {
@@ -280,7 +348,7 @@ function feedbackCard(s, record, latest) {
 
 function reflectionForm(s = null) {
   return `<form data-form="reflection" ${s ? "" : 'id="reflection-form"'} class="${s ? "" : "panel"}" data-previous="${e(s?.id || "")}">
-    ${s ? "" : `<span class="eyebrow">${e(t("Student input"))}</span><h2>${e(t("Your reflection"))}</h2><p>${e(t("Save a first interpretation before requesting AI feedback."))}</p>`}
+    ${s ? "" : `<h2>${e(t("Your reflection"))}</h2>`}
     ${[["understanding", "Your interpretation", "What do you think the text is saying?"], ["question", "A question you still have", "What would you like to test or clarify?"], ["reflection", "Reflection on your reading", "What assumption or reading strategy shaped your view?"]].map(([key, label, placeholder]) =>
       `<label class="field">${e(t(label))}<textarea name="${key}" rows="3" required maxlength="650" placeholder="${e(t(placeholder))}">${e(s?.[key] || "")}</textarea></label>`).join("")}
     <fieldset class="passage-select"><legend>${e(t("Evidence from the reading"))}</legend>${group().passages.map(p =>
@@ -290,22 +358,26 @@ function reflectionForm(s = null) {
 }
 
 function discussionPage() {
+  return title("Group discussion", group().title) + tabs() + discussionWorkspace(false);
+}
+
+function discussionWorkspace(compact) {
   const g = group();
   const accessible = teacher() || ownLatest(phase());
   const posts = g.posts.filter(p => p.phase === phase());
+  const canAdvance = ownLatest(phase()) && (phase() === 2
+    || posts.some(post => post.member === g.actor)
+    || g.annotations?.some(item => item.kind === "discuss" && item.member === g.actor && item.phase === 1));
   const authors = g.members.map(m => ({
     member: m, records: g.submissions.filter(s => s.member === m.id && s.phase === phase()),
   }));
-  return title("Peer exchange", "Group discussion", "Compare interpretations and use replies to surface what the group sees differently.",
-    teacher() ? `<a class="button secondary" href="${link("teacher")}">${e(t("View progress"))}</a>` : "")
-    + tabs()
-    + (g.document ? pdfDiscussion(g, phase()) : "")
+  return (g.document ? pdfDiscussion(g, phase()) : "")
     + (g.solo && g.actor === "m1" && work()
-      ? `<section class="panel phase-actions"><p>${e(t(phase() === 1 ? "Reply to a peer or post a passage discussion after your reflection to continue."
-        : "Save your post-discussion reflection to close the cycle."))}</p>
-      ${action(phase() === 1 ? "Open checkpoint 2" : "Close reading cycle", "solo-advance", "primary")}</section>` : "")
+      ? `<section class="phase-actions">
+      ${canAdvance ? action(phase() === 1 ? "Open checkpoint 2" : "Close reading cycle", "solo-advance", "primary")
+        : accessible && phase() === 1 ? `<p class="small meta">${e(t("Reply to a peer to open checkpoint 2."))}</p>` : ""}</section>` : "")
     + (!accessible ? empty("Submit before viewing peer reflections", "Save your own interpretation for this checkpoint to open the discussion.", `<a class="button primary" href="${link("read")}">${e(t("Go to reading"))}</a>`)
-      : `<div class="discussion-layout"><div class="thread-list">
+      : `<div class="discussion-layout ${compact ? "compact-discussion" : ""}"><div class="thread-list">
         ${authors.filter(({ records }) => records.length).map(({ member, records }) => {
           const s = current(records);
           return `<article class="panel thread"><header>${avatar(member.name, memberIndex(member.id))}
@@ -337,7 +409,7 @@ function teacherPage() {
       : needsReply ? "The group needs at least one peer reply before checkpoint 2."
       : g.phase === 1 ? "All readers submitted and a peer reply is recorded." : "All readers submitted their post-discussion reflection.";
   }
-  return title("Facilitator", "Group progress", "Review saved submissions and control when the group moves to the next checkpoint.")
+  return title("Group progress", group().title)
     + `<section class="reading-banner"><div><span class="eyebrow">${e(t("Current stage"))}</span><h2>${e(t(phases[g.phase]))}</h2>
       <p>${e(t(next || (g.phase === 3 ? "Both checkpoints are complete. Review the group’s synthesis." : "Approve the reading plan to open checkpoint 1.")))}</p></div>
       ${open ? action(g.phase === 1 ? "Open checkpoint 2" : "Close reading cycle", "advance", "primary", waiting.length || needsReply ? "disabled" : "") : nextAction()}</section>
@@ -386,49 +458,51 @@ function reportPage() {
   const report = current(g.reports);
   const approved = g.reports.findLast(r => r.approved);
   const plan = current(g.plans);
-  const base = title("Synthesis", "Group reading report", "Review the group’s findings, disagreements and changes in understanding.");
+  const base = title("Group reading report", g.title);
   if (g.phase !== 3) return base + empty("The cycle is still open", "Close both checkpoints to draft the synthesis from all group submissions and replies.",
     teacher() ? `<a class="button primary" href="${link("teacher")}">${e(t("View progress"))}</a>` : "");
   const exportHref = format => browserDemo ? "#download" : `/api/groups/${g.id}/export.${format}?lang=${getLanguage()}`;
   const solo = g.solo && g.actor === "m1";
-  const exports = ((approved && teacher()) || (solo && report)) ? `<div class="button-row"><a class="button primary" href="${exportHref("md")}" data-export="md" download>${e(t("Export Markdown"))} ↓</a>
-    <a class="button secondary" href="${exportHref("txt")}" data-export="txt" download>${e(t("Export text"))} ↓</a></div>` : "";
-  return base + `${teacher() ? `<section class="reading-banner"><div><span class="eyebrow">${e(t("Report review"))}</span>
-    <h2>${e(t(report?.approved ? "Approved synthesis" : report ? "Draft awaiting review" : "Ready to synthesize"))}</h2>
-    <p>${e(t(approved && !report?.approved ? "Exports use the last approved version." : "Draws on both checkpoints and recorded peer replies."))}</p></div>${exports}</section>
-    <div class="button-row report-tools">${action(report ? "Generate new AI draft" : "Generate group report", "report-generate", "primary")}
-      ${action("Use manual starter", "report-manual")}${report?.approved ? action("Edit approved report", "edit-report") : ""}</div>` : ""}
-    ${solo ? `<section class="reading-banner"><div><h2>${e(t(report ? "Your rehearsal report" : "Ready to synthesize"))}</h2>
-      <p>${e(t(report?.approved ? "Approved synthesis" : "Draft awaiting review"))}</p></div>${exports}
-      <div class="button-row">${action("Generate group report", "solo-report", "primary")}${action("Use manual starter", "solo-manual")}</div></section>` : ""}
-    ${report ? `<section class="panel"><div class="section-head"><div><h2>${e(g.name)}</h2><p>${e(g.title)} · ${e(t("{count} readers", { count: g.members.length }))}</p></div>${tagFor(report.origin)}</div>
+  const exportable = (approved && teacher()) || (solo && report);
+  const exportLink = (format, label, style) =>
+    `<a class="button ${style}" href="${exportHref(format)}" data-export="${format}" download>${e(t(label))}</a>`;
+  const generate = action("Generate group report", solo ? "solo-report" : "report-generate", "primary");
+  const summary = report?.approved ? "Approved synthesis" : report ? "Draft awaiting review" : "Ready to synthesize";
+  const reportOptions = (exportable ? exportLink("txt", "Export text", "quiet") : "")
+    + (report ? action("Generate new AI draft", solo ? "solo-report" : "report-generate", "quiet") : "")
+    + action("Use manual starter", solo ? "solo-manual" : "report-manual", "quiet")
+    + (teacher() && report?.approved ? action("Edit approved report", "edit-report", "quiet") : "");
+  return base + `${teacher() || solo ? `<section class="reading-banner report-banner">
+    <div><h2>${e(t(solo && report ? "Your rehearsal report" : summary))}</h2>
+    ${solo && report ? `<p>${e(t(summary))}</p>` : ""}
+    ${teacher() && approved && !report?.approved ? `<p>${e(t("Exports use the last approved version."))}</p>` : ""}</div>
+    <div class="button-row">${!report ? generate : exportable ? exportLink("md", "Export Markdown", "primary") : ""}
+    ${menu("Report options", reportOptions)}</div></section>` : ""}
+    ${report ? `<section class="panel"><div class="section-head"><div><h2>${e(g.name)}</h2></div>${tagFor(report.origin)}</div>
       <div class="objectives"><h3>${e(t("Shared learning objectives"))}</h3><ul>${lines(plan.data.objectives)}</ul></div>
       ${teacher() && !report.approved ? reportForm(report) : reportDisplay(report.data)}
       ${history(g.reports, "Report history")}</section>`
-      : empty("Report unavailable", teacher() ? "Generate a draft or start from an editable scaffold." : "The facilitator will publish the reviewed synthesis here.")}`;
+      : teacher() || solo ? "" : empty("Report unavailable", "The facilitator will publish the reviewed synthesis here.")}`;
 }
 
 const errorBox = `<div class="error" data-error tabindex="-1" role="alert" hidden></div>`;
 
-function walkthroughKey() {
-  return `rs-tour:${group().id}:${teacher() ? "facilitator" : "student"}`;
-}
-
-function tourDismissed() {
-  try { return sessionStorage.getItem(walkthroughKey()) === "1"; } catch { return false; }
-}
+const guidedTour = createProductTour({
+  app, modal, notify: announce,
+  view: () => ({ group: group(), page: state.page, paper: state.preview, selection: state.selection,
+    pdfReady: state.pdfReady, panel: state.panel }),
+  activatePanel: switchInspector,
+  resumeGroup: (id, page) => { location.hash = id ? link(page, id) : "#home"; },
+});
 
 function render() {
   const views = { plan: planPage, read: readPage, discussion: discussionPage, report: reportPage, teacher: teacherPage };
   if (group() && state.page === "teacher" && !teacher()) state.page = "plan";
   state.pdf?.destroy();
   state.pdf = null;
+  state.pdfReady = false;
   state.selection = null;
-  let content = group() ? views[state.page]() : "";
-  if (group()?.document) {
-    const checklist = tour(group(), teacher(), Boolean(ownLatest(Math.max(1, Math.min(group().phase, 2)))), tourDismissed());
-    content = content.replace("</header>", "</header>" + checklist);
-  }
+  const content = group() ? views[state.page]() : "";
   app.innerHTML = topbar() + (group()
     ? `<div class="workspace">${sidebar()}<main id="main" class="work-main" tabindex="-1">${errorBox}
       ${content}</main></div>`
@@ -437,6 +511,7 @@ function render() {
   document.querySelector(".skip").textContent = t("Skip to content");
   document.title = `${group() ? t(state.page === "teacher" ? "Facilitator view" : nav.find(n => n[0] === state.page)[1]) + " | " : ""}${t("Reading Studio")}`;
   mountAcademicPdf();
+  guidedTour.sync();
   if (state.jumpReflection && state.page === "read") {
     state.jumpReflection = false;
     requestAnimationFrame(() => (document.querySelector("#reflection-form") || document.querySelector(".reflection-card"))?.scrollIntoView());
@@ -461,7 +536,11 @@ async function route({ retainScroll = false } = {}) {
     state.preview = preview;
     state.index = index;
     state.group = next;
-    if (oldGroup?.id !== next?.id) state.phase = null;
+    if (oldGroup?.id !== next?.id) {
+      state.phase = null;
+      state.panel = "assistant";
+      state.inspectorHidden = false;
+    }
     state.page = next ? [...nav.map(n => n[0]), "teacher"].includes(page) ? page : "plan" : "home";
     render();
     if (!retainScroll) window.scrollTo(0, 0);
@@ -475,6 +554,7 @@ function dialog(titleText, body, description = "") {
     ${description ? `<p>${e(t(description))}</p>` : ""}</div><button type="button" class="close" data-action="close" aria-label="${e(t("Close dialog"))}">×</button></header>
     ${errorBox}${body}</div>`;
   if (!modal.open) modal.showModal();
+  guidedTour.sync();
   modal.scrollTop = 0;
 }
 
@@ -529,11 +609,14 @@ async function mutate(name, body = {}, done = "", target = app, label = "Saving�
     });
     if (state.route !== routeAtStart || group()?.id !== g.id) return;
     state.group = updated;
+    if (name === "assistant.ask") state.panel = "assistant";
+    if (name === "solo.advance" && g.phase === 1) state.panel = "reflection";
+    const guideCompleted = guidedTour.event(name, { phase: g.phase, ...body });
     if (modal.open) modal.close();
     if (name === "advance" || name === "solo.advance" || name === "demo.reset" || name === "plan.approve") state.phase = null;
     if (nextPage && state.page !== nextPage) location.hash = link(nextPage);
     else render();
-    if (done) announce(done);
+    if (done && !guideCompleted) announce(done);
     return updated;
   } catch (error) {
     if (state.route === routeAtStart) {
@@ -593,19 +676,32 @@ async function openExisting(id, actor) {
 }
 
 document.addEventListener("click", event => {
+  document.querySelectorAll(".action-menu[open]").forEach(openMenu => {
+    if (!openMenu.contains(event.target)) openMenu.open = false;
+  });
   const download = event.target.closest("[data-export]");
   if (browserDemo && download) {
     event.preventDefault();
     downloadBrowserReport(download.dataset.export);
     return;
   }
+  const inspector = event.target.closest("[data-inspector-tab]");
+  if (inspector && !state.busy) { switchInspector(inspector.dataset.inspectorTab); return; }
   const button = event.target.closest("[data-action]");
   if (!button || state.busy) return;
   const { action: id, id: value } = button.dataset;
   if (id === "close") modal.close();
   if (id === "new") newGroup();
-  if (id === "start-student") dialog("Experience as a Student", studentSetup(value, state.index.groups), "Set your goals and join a guided reading circle.");
+  if (id === "guide-start" || id === "guide-resume") {
+    button.closest("details").open = false;
+    guidedTour.open(id === "guide-resume" ? "resume" : "start");
+  }
+  if (id === "start-student") {
+    guidedTour.event("role", { role: "student", paper: Boolean(value) });
+    dialog("Start reading", studentSetup(value, state.index.groups));
+  }
   if (id === "academic-example") {
+    guidedTour.event("example");
     const prior = state.index.groups.find(group => group.example);
     if (prior) { openExisting(prior.id, "facilitator").catch(error => showError(error)); return; }
     busy(true);
@@ -620,10 +716,11 @@ document.addEventListener("click", event => {
     )).catch(error => showError(error, modal));
   }
   if (id === "start-facilitator") {
+    guidedTour.event("role", { role: "facilitator" });
     const existing = state.index.groups.filter(g => !g.simulated && !g.example).map(g =>
       action(g.name, "manage-existing", "secondary", `data-id="${e(g.id)}"`)).join("");
-    dialog("Manage a Reading Group", (existing ? `<div class="button-row">${existing}</div>` : "") + facilitatorSetup(),
-      "Choose a paper, add readers and define the activity.");
+    dialog("Manage groups", (existing ? `<details><summary>${e(t("Your reading groups"))}</summary>
+      <div class="button-row">${existing}</div></details>` : "") + facilitatorSetup());
   }
   if (id === "manage-existing") openExisting(value, "facilitator").catch(error => showError(error, modal));
   if (id === "add-academic-reader") {
@@ -635,10 +732,10 @@ document.addEventListener("click", event => {
     button.closest("fieldset").remove();
     modal.querySelector('[data-action="add-academic-reader"]').disabled = false;
   }
-  if (id === "tour-hide" || id === "tour-show") {
-    sessionStorage.setItem(walkthroughKey(), id === "tour-hide" ? "1" : "0");
-    const tourPanel = app.querySelector(".walkthrough,.tour-closed");
-    tourPanel.outerHTML = tour(group(), teacher(), Boolean(ownLatest(Math.min(Math.max(group().phase, 1), 2))), tourDismissed());
+  if (id === "inspector") switchInspector(value, true);
+  if (id === "toggle-inspector") {
+    setInspectorHidden(!state.inspectorHidden);
+    guidedTour.sync();
   }
   if (id === "jump-reflection") {
     if (state.page === "read") {
@@ -664,7 +761,10 @@ document.addEventListener("click", event => {
     if (!anchor) return;
     const kind = existing?.kind || value;
     state.dialogAnchor = anchor;
-    if (kind === "ask") dialog("AI Reading Assistant", assistantForm(anchor, state.index.mode === "live"));
+    if (kind === "ask") {
+      switchInspector("assistant");
+      dialog("Ask AI", assistantForm(anchor, state.index.mode === "live"));
+    }
     else if (kind === "note" || kind === "discuss") {
       dialog(kind === "note" ? "Add Note" : "Discuss", `<form data-form="pdf-note" data-kind="${kind}" data-edit="${e(existing?.id || "")}">
         <blockquote class="excerpt-card">${e(anchor.text)}</blockquote>
@@ -755,6 +855,7 @@ document.addEventListener("submit", async event => {
         if (!body.local_document.excerpt) throw new Error(t("A group source needs selectable text on the first page. You can still preview this PDF."));
       }
       const result = await api("/api/groups", body);
+      guidedTour.event("created", { id: result.id, role: solo ? "student" : "facilitator" });
       modal.close();
       location.hash = link(solo ? "read" : "plan", result.id);
       announce("Reading group created.");
@@ -846,7 +947,22 @@ function hasUnsavedInput() {
   ));
 }
 
+document.addEventListener("focusin", event => {
+  if (event.target.matches('[data-form="academic-start"] [name="goal"]')) guidedTour.event("paper");
+});
+document.addEventListener("keydown", event => {
+  const tab = event.target.closest("[data-inspector-tab]");
+  if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const keys = Object.keys(inspectorTabs);
+  const index = keys.indexOf(tab.dataset.inspectorTab);
+  const target = event.key === "Home" ? 0 : event.key === "End" ? keys.length - 1
+    : (keys.length + index + (event.key === "ArrowRight" ? 1 : -1)) % keys.length;
+  switchInspector(keys[target]);
+  document.querySelector(`[data-inspector-tab="${keys[target]}"]`)?.focus();
+});
 document.addEventListener("change", async event => {
+  if (event.target.matches('[data-form="academic-start"] [name="paper"]')) guidedTour.event("paper");
   if (event.target.id === "student-identity") {
     if (event.target.value !== "own") modal.querySelector('[name="name"]').value = event.target.value;
     else modal.querySelector('[name="name"]').focus();
@@ -910,6 +1026,7 @@ document.addEventListener("change", async event => {
 
 modal.addEventListener("close", () => {
   if (!modal.open) modal.replaceChildren();
+  guidedTour.sync();
 });
 
 window.addEventListener("hashchange", () => {
