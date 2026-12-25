@@ -1,4 +1,4 @@
-import { getLanguage, t } from "./i18n.js?edition=reader3";
+import { getLanguage, t } from "./i18n.js?edition=reader3b";
 
 const source = await fetch(new URL("library.json", import.meta.url));
 if (!source.ok) throw new Error("The academic library could not be loaded.");

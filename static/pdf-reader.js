@@ -1,6 +1,6 @@
 import { GlobalWorkerOptions, TextLayer, getDocument } from "./pdfjs/pdf.min.mjs";
-import { pdfUrl } from "./academic.js?edition=reader3";
-import { t } from "./i18n.js?edition=reader3";
+import { pdfUrl } from "./academic.js?edition=reader3b";
+import { t } from "./i18n.js?edition=reader3b";
 
 GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 const FILE_LIMIT = 30 * 1024 * 1024;

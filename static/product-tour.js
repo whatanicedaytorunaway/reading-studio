@@ -1,4 +1,4 @@
-import { t } from "./i18n.js?edition=reader3";
+import { t } from "./i18n.js?edition=reader3b";
 
 const scope = new URL("../", import.meta.url).pathname;
 const storageKey = "reading-studio-tour-v1:" + scope;
@@ -324,7 +324,7 @@ export function createProductTour({ app, modal, view, activatePanel, resumeGroup
   function event(name, data = {}) {
     if (progress.status !== "active") return;
     const { group } = view();
-    if (name === "example" && !progress.group) {
+    if (name === "browse" && !progress.group) {
       save({ status: "paused" });
       return;
     }
@@ -352,8 +352,21 @@ export function createProductTour({ app, modal, view, activatePanel, resumeGroup
 
   function open(mode) {
     if (mode === "resume" && ["active", "paused"].includes(progress.status)) {
+      const g = view().group;
+      if (!progress.group && g) {
+        const learner = g.solo && g.actor === "m1";
+        const facilitator = g.actor === "facilitator" && g.document && !g.solo && !g.example;
+        if (learner || facilitator) {
+          save({ status: "active", group: g.id, actor: g.actor,
+            role: learner ? "student" : "facilitator", step: learner ? "select" : "draft" });
+          return;
+        }
+        save({ status: "active" });
+        resumeGroup(null, "home");
+        return;
+      }
       save({ status: "active" });
-      if (progress.group && view().group?.id !== progress.group) {
+      if (progress.group && g?.id !== progress.group) {
         resumeGroup(progress.group, destinations[progress.step] || "plan");
       }
     } else {

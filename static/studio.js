@@ -1,11 +1,11 @@
-import { paperById, localized } from "./academic.js?edition=reader3";
+import { paperById, localized } from "./academic.js?edition=reader3b";
 import { academicHome, studentSetup, facilitatorSetup, addReader, academicMembers,
-  selectionToolbar, assistantPanel, annotationNotes, pdfDiscussion, assistantForm, readAssistantDraft, writeAssistantDraft } from "./academic-ui.js?edition=reader3";
-import { getLanguage, setLanguage, t, languageOptions } from "./i18n.js?edition=reader3";
-import { createProductTour } from "./product-tour.js";
+  selectionToolbar, assistantPanel, annotationNotes, pdfDiscussion, assistantForm, readAssistantDraft, writeAssistantDraft } from "./academic-ui.js?edition=reader3b";
+import { getLanguage, setLanguage, t, languageOptions } from "./i18n.js?edition=reader3b";
+import { createProductTour } from "./product-tour.js?edition=reader3b";
 
 const browserDemo = document.documentElement.dataset.runtime === "browser";
-const browserTransport = browserDemo ? await import("./pages-api.js?edition=reader3") : null;
+const browserTransport = browserDemo ? await import("./pages-api.js?edition=reader3b") : null;
 const app = document.querySelector("#app");
 const modal = document.querySelector("#modal");
 const notice = document.querySelector("#notice");
@@ -144,7 +144,7 @@ function mountAcademicPdf() {
   const page = state.pdfTarget;
   state.pdfTarget = null;
   const toolRow = app.querySelector("[data-selection-bar]");
-  import("./pdf-reader.js?edition=reader3").then(({ mountReader }) => {
+  import("./pdf-reader.js?edition=reader3b").then(({ mountReader }) => {
     if (!root.isConnected) return;
     state.pdf = mountReader(root, doc, {
       annotations: g?.annotations,
@@ -701,7 +701,7 @@ document.addEventListener("click", event => {
     dialog("Start reading", studentSetup(value, state.index.groups));
   }
   if (id === "academic-example") {
-    guidedTour.event("example");
+    guidedTour.event("browse");
     const prior = state.index.groups.find(group => group.example);
     if (prior) { openExisting(prior.id, "facilitator").catch(error => showError(error)); return; }
     busy(true);
@@ -709,6 +709,7 @@ document.addEventListener("click", event => {
       .catch(error => showError(error)).finally(() => busy(false));
   }
   if (id === "join-group") {
+    guidedTour.event("browse");
     api(`/api/groups/${value}`).then(info => dialog("Join a local group",
       `<form data-form="join-local" data-group="${e(value)}"><label class="field">${e(t("Reader identity"))}
         <select name="actor">${info.members.map(m => `<option value="${e(m.id)}">${e(m.name)}</option>`).join("")}</select></label>

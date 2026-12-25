@@ -1,7 +1,7 @@
 /* Browser-only rehearsal transport for GitHub Pages. Flask remains the local API. */
 
-import { t } from "./i18n.js?edition=reader3";
-import { academicAction, academicActions, academicGroup } from "./academic.js?edition=reader3";
+import { t } from "./i18n.js?edition=reader3b";
+import { academicAction, academicActions, academicGroup } from "./academic.js?edition=reader3b";
 
 const response = await fetch(new URL("pages-data.json", import.meta.url));
 if (!response.ok) throw new Error("Unable to load the public reading pack.");

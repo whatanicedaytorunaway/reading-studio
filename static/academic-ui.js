@@ -1,5 +1,5 @@
-import { library, localized, pdfUrl, strategies } from "./academic.js?edition=reader3";
-import { t } from "./i18n.js?edition=reader3";
+import { library, localized, pdfUrl, strategies } from "./academic.js?edition=reader3b";
+import { t } from "./i18n.js?edition=reader3b";
 
 export const e = value => String(value ?? "").replace(/[&<>"']/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
