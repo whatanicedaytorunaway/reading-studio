@@ -1,0 +1,1490 @@
+{
+  "Reading Studio": {
+    "zh-Hans": "阅读工作室",
+    "zh-Hant": "閱讀工作室"
+  },
+  "Skip to content": {
+    "zh-Hans": "跳转到主要内容",
+    "zh-Hant": "跳轉到主要內容"
+  },
+  "Opening Reading Studio…": {
+    "zh-Hans": "正在打开阅读工作室…",
+    "zh-Hant": "正在打開閱讀工作室…"
+  },
+  "Enable JavaScript to use the local Reading Studio workspace.": {
+    "zh-Hans": "请启用 JavaScript 以使用本地阅读工作室。",
+    "zh-Hant": "請啟用 JavaScript 以使用本地閱讀工作室。"
+  },
+  "Language": {
+    "zh-Hans": "语言",
+    "zh-Hant": "語言"
+  },
+  "Save your edits before switching languages.": {
+    "zh-Hans": "请先保存编辑，再切换语言。",
+    "zh-Hant": "請先保存編輯，再切換語言。"
+  },
+  "Planning": {
+    "zh-Hans": "制定计划",
+    "zh-Hant": "制定計劃"
+  },
+  "Initial reading": {
+    "zh-Hans": "初步阅读",
+    "zh-Hant": "初步閱讀"
+  },
+  "Post-discussion reflection": {
+    "zh-Hans": "讨论后反思",
+    "zh-Hant": "討論後反思"
+  },
+  "Cycle complete": {
+    "zh-Hans": "阅读流程已完成",
+    "zh-Hant": "閱讀流程已完成"
+  },
+  "Reading plan": {
+    "zh-Hans": "阅读计划",
+    "zh-Hant": "閱讀計劃"
+  },
+  "Read & reflect": {
+    "zh-Hans": "阅读与反思",
+    "zh-Hant": "閱讀與反思"
+  },
+  "Group discussion": {
+    "zh-Hans": "小组讨论",
+    "zh-Hant": "小組討論"
+  },
+  "Group report": {
+    "zh-Hans": "小组报告",
+    "zh-Hant": "小組報告"
+  },
+  "Shared objectives": {
+    "zh-Hans": "共同阅读目标",
+    "zh-Hant": "共同閱讀目標"
+  },
+  "Intended learning outcomes": {
+    "zh-Hans": "预期学习成果",
+    "zh-Hant": "預期學習成果"
+  },
+  "Reading outline": {
+    "zh-Hans": "阅读大纲",
+    "zh-Hant": "閱讀大綱"
+  },
+  "Checkpoint 1 questions": {
+    "zh-Hans": "第一阶段反思问题",
+    "zh-Hant": "第一階段反思問題"
+  },
+  "Checkpoint 2 questions": {
+    "zh-Hans": "第二阶段反思问题",
+    "zh-Hant": "第二階段反思問題"
+  },
+  "Different priorities": {
+    "zh-Hans": "不同关注点",
+    "zh-Hant": "不同關注點"
+  },
+  "Main reading findings": {
+    "zh-Hans": "主要阅读发现",
+    "zh-Hant": "主要閱讀發現"
+  },
+  "Member perspectives": {
+    "zh-Hans": "成员观点",
+    "zh-Hant": "成員觀點"
+  },
+  "Changes after discussion": {
+    "zh-Hans": "讨论后的理解变化",
+    "zh-Hant": "討論後的理解變化"
+  },
+  "Open questions": {
+    "zh-Hans": "待解问题",
+    "zh-Hant": "待解問題"
+  },
+  "Further exploration": {
+    "zh-Hans": "后续探索",
+    "zh-Hant": "後續探索"
+  },
+  "Facilitator": {
+    "zh-Hans": "指导教师",
+    "zh-Hant": "指導教師"
+  },
+  "View evidence {ref}": {
+    "zh-Hans": "查看依据 {ref}",
+    "zh-Hant": "查看依據 {ref}"
+  },
+  "The request could not be completed.": {
+    "zh-Hans": "无法完成请求。",
+    "zh-Hant": "無法完成請求。"
+  },
+  "Working…": {
+    "zh-Hans": "正在处理…",
+    "zh-Hant": "正在處理…"
+  },
+  "Live AI Mode": {
+    "zh-Hans": "实时 AI 模式",
+    "zh-Hant": "實時 AI 模式"
+  },
+  "Demo Mode": {
+    "zh-Hans": "演示模式",
+    "zh-Hant": "示範模式"
+  },
+  "Viewing as": {
+    "zh-Hans": "当前身份",
+    "zh-Hant": "當前身份"
+  },
+  "Faculty discussion prototype": {
+    "zh-Hans": "教师研讨原型",
+    "zh-Hant": "教師研討原型"
+  },
+  "Theme-Based": {
+    "zh-Hans": "主题式",
+    "zh-Hant": "主題式"
+  },
+  "Collaborative Reading": {
+    "zh-Hans": "协作阅读",
+    "zh-Hant": "協作閱讀"
+  },
+  "A shared reading workspace with AI assistance for planning, evidence-based reflection, and peer discussion.": {
+    "zh-Hans": "通过 AI 辅助制定阅读计划、开展基于文本证据的反思，并与同伴讨论。",
+    "zh-Hant": "通過 AI 輔助制定閱讀計劃、開展基於文本證據的反思，並與同伴討論。"
+  },
+  "Preset demonstration": {
+    "zh-Hans": "预设演示案例",
+    "zh-Hant": "預設示範案例"
+  },
+  "Simulated reading case": {
+    "zh-Hans": "模拟阅读案例",
+    "zh-Hant": "模擬閱讀案例"
+  },
+  "A Cooler Walk": {
+    "zh-Hans": "上课路上",
+    "zh-Hant": "上課路上"
+  },
+  "to Class": {
+    "zh-Hans": "如何更凉快",
+    "zh-Hant": "如何更涼快"
+  },
+  "How should a campus spend its first year of funding for shade? Three readers test different priorities against the same text.": {
+    "zh-Hans": "校园第一年的遮荫经费应该怎么用？三位读者阅读同一篇文章，比较各自的优先考虑。",
+    "zh-Hant": "校園第一年的遮蔭經費應該怎麼用？三位讀者閱讀同一篇文章，比較各自的優先考慮。"
+  },
+  "Load demo group": {
+    "zh-Hans": "载入演示小组",
+    "zh-Hant": "載入示範小組"
+  },
+  "READING PACK": {
+    "zh-Hans": "阅读材料",
+    "zh-Hant": "閱讀材料"
+  },
+  "Reading groups": {
+    "zh-Hans": "阅读小组",
+    "zh-Hant": "閱讀小組"
+  },
+  "Open a local rehearsal workspace or set up a group with your own text.": {
+    "zh-Hans": "打开本地演示小组，或使用自己的材料创建小组。",
+    "zh-Hant": "打開本地示範小組，或使用自己的材料創建小組。"
+  },
+  "Create group": {
+    "zh-Hans": "创建小组",
+    "zh-Hant": "創建小組"
+  },
+  "{count} readers": {
+    "zh-Hans": "{count} 位读者",
+    "zh-Hant": "{count} 位讀者"
+  },
+  "Simulated": {
+    "zh-Hans": "模拟数据",
+    "zh-Hant": "模擬數據"
+  },
+  "Reading group navigation": {
+    "zh-Hans": "小组导航",
+    "zh-Hant": "小組導航"
+  },
+  "← All groups": {
+    "zh-Hans": "← 所有小组",
+    "zh-Hant": "← 所有小組"
+  },
+  "Reading group": {
+    "zh-Hans": "阅读小组",
+    "zh-Hant": "閱讀小組"
+  },
+  "Simulated data": {
+    "zh-Hans": "模拟数据",
+    "zh-Hant": "模擬數據"
+  },
+  "Local rehearsal": {
+    "zh-Hans": "本地演示",
+    "zh-Hant": "本地示範"
+  },
+  "Workspace": {
+    "zh-Hans": "工作区",
+    "zh-Hant": "工作區"
+  },
+  "Facilitator view": {
+    "zh-Hans": "教师视图",
+    "zh-Hant": "教師視圖"
+  },
+  "Reading cycle": {
+    "zh-Hans": "阅读流程",
+    "zh-Hant": "閱讀流程"
+  },
+  "Plan approval": {
+    "zh-Hans": "计划审批",
+    "zh-Hant": "計劃審批"
+  },
+  "Group synthesis": {
+    "zh-Hans": "小组总结",
+    "zh-Hant": "小組總結"
+  },
+  "Current step": {
+    "zh-Hans": "当前阶段",
+    "zh-Hant": "當前階段"
+  },
+  "Start replay": {
+    "zh-Hans": "从头演示",
+    "zh-Hant": "從頭示範"
+  },
+  "Reset demo data": {
+    "zh-Hans": "重置演示数据",
+    "zh-Hant": "重置示範數據"
+  },
+  "Review plan": {
+    "zh-Hans": "审查计划",
+    "zh-Hant": "審查計劃"
+  },
+  "Awaiting facilitator approval": {
+    "zh-Hans": "等待教师审批",
+    "zh-Hant": "等待教師審批"
+  },
+  "View group report": {
+    "zh-Hans": "查看小组报告",
+    "zh-Hant": "查看小組報告"
+  },
+  "Open checkpoint": {
+    "zh-Hans": "打开当前阶段",
+    "zh-Hant": "打開當前階段"
+  },
+  "Version {number}": {
+    "zh-Hans": "版本 {number}",
+    "zh-Hant": "版本 {number}"
+  },
+  "Approved": {
+    "zh-Hans": "已批准",
+    "zh-Hant": "已批准"
+  },
+  "View version": {
+    "zh-Hans": "查看版本",
+    "zh-Hant": "查看版本"
+  },
+  "Set shared goals and decide what the group will look for in each checkpoint.": {
+    "zh-Hans": "确定共同阅读目标，并安排各阶段的阅读任务。",
+    "zh-Hant": "確定共同閱讀目標，並安排各階段的閱讀任務。"
+  },
+  "Source pack": {
+    "zh-Hans": "阅读材料",
+    "zh-Hant": "閱讀材料"
+  },
+  "{count} numbered passages": {
+    "zh-Hans": "{count} 个带编号的段落",
+    "zh-Hant": "{count} 個帶編號的段落"
+  },
+  "{count} passages": {
+    "zh-Hans": "{count} 个段落",
+    "zh-Hant": "{count} 個段落"
+  },
+  "Open reading": {
+    "zh-Hans": "打开阅读材料",
+    "zh-Hant": "打開閱讀材料"
+  },
+  "Plan awaiting approval": {
+    "zh-Hans": "计划等待审批",
+    "zh-Hant": "計劃等待審批"
+  },
+  "The facilitator will publish the goals, outline and checkpoint questions here.": {
+    "zh-Hans": "教师将在这里发布目标、大纲和阶段性问题。",
+    "zh-Hant": "教師將在這裡發佈目標、大綱和階段性問題。"
+  },
+  "Draft the plan": {
+    "zh-Hans": "起草阅读计划",
+    "zh-Hant": "起草閱讀計劃"
+  },
+  "The draft uses the source pack and intake from all {count} readers.": {
+    "zh-Hans": "草案以阅读材料和全部 {count} 位读者的准备信息为依据。",
+    "zh-Hant": "草案以閱讀材料和全部 {count} 位讀者的準備信息為依據。"
+  },
+  "Generate new draft": {
+    "zh-Hans": "重新生成草案",
+    "zh-Hant": "重新生成草案"
+  },
+  "Generate AI draft": {
+    "zh-Hans": "生成 AI 草案",
+    "zh-Hant": "生成 AI 草案"
+  },
+  "Use manual starter": {
+    "zh-Hans": "使用手动模板",
+    "zh-Hant": "使用手動模板"
+  },
+  "Group plan": {
+    "zh-Hans": "小组计划",
+    "zh-Hant": "小組計劃"
+  },
+  "Review the draft with the group. Use one item per line.": {
+    "zh-Hans": "与小组一起检查草案。每行填写一项。",
+    "zh-Hant": "與小組一起檢查草案。每行填寫一項。"
+  },
+  "Use these goals and questions to guide your reading.": {
+    "zh-Hans": "阅读时可以随时回顾这些目标和问题。",
+    "zh-Hant": "閱讀時可以隨時回顧這些目標和問題。"
+  },
+  "Approved passage IDs": {
+    "zh-Hans": "获准使用的段落编号",
+    "zh-Hant": "獲准使用的段落編號"
+  },
+  "Save edits": {
+    "zh-Hans": "保存修改",
+    "zh-Hant": "保存修改"
+  },
+  "Approve & open checkpoint 1": {
+    "zh-Hans": "批准并开启第一阶段",
+    "zh-Hant": "批准並開啟第一階段"
+  },
+  "Source passages": {
+    "zh-Hans": "原文段落",
+    "zh-Hant": "原文段落"
+  },
+  "Plan history": {
+    "zh-Hans": "计划版本记录",
+    "zh-Hant": "計劃版本記錄"
+  },
+  "Reader intake": {
+    "zh-Hans": "读者准备信息",
+    "zh-Hant": "讀者準備信息"
+  },
+  "Goals, prior knowledge and expectations captured at setup.": {
+    "zh-Hans": "设置小组时录入的阅读目标、已有知识和个人期望。",
+    "zh-Hant": "設置小組時錄入的閱讀目標、已有知識和個人期望。"
+  },
+  "Goal": {
+    "zh-Hans": "目标",
+    "zh-Hant": "目標"
+  },
+  "Prior knowledge": {
+    "zh-Hans": "已有知识",
+    "zh-Hant": "已有知識"
+  },
+  "Expectation": {
+    "zh-Hans": "期望",
+    "zh-Hant": "期望"
+  },
+  "Select a checkpoint": {
+    "zh-Hans": "选择阅读阶段",
+    "zh-Hant": "選擇閱讀階段"
+  },
+  "Interpretation": {
+    "zh-Hans": "理解",
+    "zh-Hant": "理解"
+  },
+  "Question": {
+    "zh-Hans": "疑问",
+    "zh-Hant": "疑問"
+  },
+  "Reflection": {
+    "zh-Hans": "反思",
+    "zh-Hant": "反思"
+  },
+  "Reading workspace": {
+    "zh-Hans": "阅读工作区",
+    "zh-Hant": "閱讀工作區"
+  },
+  "Read the source, ground your interpretation in a passage, and use feedback to test your thinking.": {
+    "zh-Hans": "阅读材料，找出支持自己理解的原文段落，并借助反馈检视自己的想法。",
+    "zh-Hant": "閱讀材料，找出支持自己理解的原文段落，並藉助回饋檢視自己的想法。"
+  },
+  "Reading material": {
+    "zh-Hans": "阅读材料",
+    "zh-Hant": "閱讀材料"
+  },
+  "License": {
+    "zh-Hans": "使用许可",
+    "zh-Hant": "使用許可"
+  },
+  "Checkpoint {number}": {
+    "zh-Hans": "第 {number} 阶段",
+    "zh-Hant": "第 {number} 階段"
+  },
+  "Reflection prompts": {
+    "zh-Hans": "反思提示",
+    "zh-Hant": "反思提示"
+  },
+  "Reader workspace": {
+    "zh-Hans": "读者工作区",
+    "zh-Hant": "讀者工作區"
+  },
+  "Switch to a reader to submit or review their reflection.": {
+    "zh-Hans": "切换到读者身份，以提交或查看其反思。",
+    "zh-Hant": "切換到讀者身份，以提交或查看其反思。"
+  },
+  "View group progress →": {
+    "zh-Hans": "查看小组进度 →",
+    "zh-Hant": "查看小組進度 →"
+  },
+  "Your checkpoint 1 reflection": {
+    "zh-Hans": "你在第一阶段的反思",
+    "zh-Hant": "你在第一階段的反思"
+  },
+  "Student input": {
+    "zh-Hans": "学生提交",
+    "zh-Hant": "學生提交"
+  },
+  "{name}’s reflection": {
+    "zh-Hans": "{name}的反思",
+    "zh-Hant": "{name}的反思"
+  },
+  "Revised": {
+    "zh-Hans": "已修订",
+    "zh-Hant": "已修訂"
+  },
+  "Submitted": {
+    "zh-Hans": "已提交",
+    "zh-Hant": "已提交"
+  },
+  "Revise reflection": {
+    "zh-Hans": "修订反思",
+    "zh-Hant": "修訂反思"
+  },
+  "Request fresh feedback": {
+    "zh-Hans": "重新请求反馈",
+    "zh-Hant": "重新請求回饋"
+  },
+  "Get AI feedback": {
+    "zh-Hans": "获取 AI 反馈",
+    "zh-Hant": "獲取 AI 回饋"
+  },
+  "No reflection here yet": {
+    "zh-Hans": "本阶段暂无反思",
+    "zh-Hant": "本階段暫無反思"
+  },
+  "Wait for the facilitator to open this checkpoint.": {
+    "zh-Hans": "请等待教师开启此阶段。",
+    "zh-Hant": "請等待教師開啟此階段。"
+  },
+  "There is no saved reflection for this checkpoint.": {
+    "zh-Hans": "此阶段暂无已保存的反思。",
+    "zh-Hant": "此階段暫無已保存的反思。"
+  },
+  "Reflection version history": {
+    "zh-Hans": "反思版本记录",
+    "zh-Hant": "反思版本記錄"
+  },
+  "Revises {id}": {
+    "zh-Hans": "修订自 {id}",
+    "zh-Hant": "修訂自 {id}"
+  },
+  "Open group discussion": {
+    "zh-Hans": "进入小组讨论",
+    "zh-Hant": "進入小組討論"
+  },
+  "Guidance for {id}": {
+    "zh-Hans": "针对 {id} 的引导",
+    "zh-Hant": "針對 {id} 的引導"
+  },
+  "AI reading feedback": {
+    "zh-Hans": "AI 阅读反馈",
+    "zh-Hant": "AI 閱讀回饋"
+  },
+  "This guidance refers to an earlier version.": {
+    "zh-Hans": "这条反馈对应较早的版本。",
+    "zh-Hant": "這條回饋對應較早的版本。"
+  },
+  "Your reflection": {
+    "zh-Hans": "你的反思",
+    "zh-Hant": "你的反思"
+  },
+  "Save a first interpretation before requesting AI feedback.": {
+    "zh-Hans": "请先保存自己的初步理解，再请求 AI 反馈。",
+    "zh-Hant": "請先保存自己的初步理解，再請求 AI 回饋。"
+  },
+  "Your interpretation": {
+    "zh-Hans": "你的理解",
+    "zh-Hant": "你的理解"
+  },
+  "What do you think the text is saying?": {
+    "zh-Hans": "你认为这篇材料表达了什么？",
+    "zh-Hant": "你認為這篇材料表達了什麼？"
+  },
+  "A question you still have": {
+    "zh-Hans": "你还有什么疑问",
+    "zh-Hant": "你還有什麼疑問"
+  },
+  "What would you like to test or clarify?": {
+    "zh-Hans": "你想验证或澄清什么？",
+    "zh-Hant": "你想驗證或澄清什麼？"
+  },
+  "Reflection on your reading": {
+    "zh-Hans": "对阅读过程的反思",
+    "zh-Hant": "對閱讀過程的反思"
+  },
+  "What assumption or reading strategy shaped your view?": {
+    "zh-Hans": "哪个假设或阅读策略影响了你的观点？",
+    "zh-Hant": "哪個假設或閱讀策略影響了你的觀點？"
+  },
+  "Evidence from the reading": {
+    "zh-Hans": "来自原文的依据",
+    "zh-Hant": "來自原文的依據"
+  },
+  "Save revision": {
+    "zh-Hans": "保存修订",
+    "zh-Hant": "保存修訂"
+  },
+  "Save reflection": {
+    "zh-Hans": "保存反思",
+    "zh-Hant": "保存反思"
+  },
+  "Peer exchange": {
+    "zh-Hans": "同伴交流",
+    "zh-Hant": "同伴交流"
+  },
+  "Compare interpretations and use replies to surface what the group sees differently.": {
+    "zh-Hans": "比较各自的理解，通过回复找出小组成员观点不同的地方。",
+    "zh-Hant": "比較各自的理解，通過回覆找出小組成員觀點不同的地方。"
+  },
+  "View progress": {
+    "zh-Hans": "查看进度",
+    "zh-Hant": "查看進度"
+  },
+  "Submit before viewing peer reflections": {
+    "zh-Hans": "提交后即可查看同伴反思",
+    "zh-Hant": "提交後即可查看同伴反思"
+  },
+  "Save your own interpretation for this checkpoint to open the discussion.": {
+    "zh-Hans": "请先保存自己在这一阶段的理解，再进入讨论。",
+    "zh-Hant": "請先保存自己在這一階段的理解，再進入討論。"
+  },
+  "Go to reading": {
+    "zh-Hans": "前往阅读",
+    "zh-Hant": "前往閱讀"
+  },
+  "Earlier versions": {
+    "zh-Hans": "较早版本",
+    "zh-Hant": "較早版本"
+  },
+  "Replies": {
+    "zh-Hans": "回复",
+    "zh-Hant": "回覆"
+  },
+  "No replies yet.": {
+    "zh-Hans": "暂无回复。",
+    "zh-Hant": "暫無回覆。"
+  },
+  "Reply to reflection": {
+    "zh-Hans": "回复这条反思",
+    "zh-Hant": "回覆這條反思"
+  },
+  "Discussion will appear here": {
+    "zh-Hans": "讨论将在这里显示",
+    "zh-Hant": "討論將在這裡顯示"
+  },
+  "Reflections open the peer exchange.": {
+    "zh-Hans": "提交反思后即可开展同伴交流。",
+    "zh-Hant": "提交反思後即可開展同伴交流。"
+  },
+  "Participation": {
+    "zh-Hans": "参与情况",
+    "zh-Hant": "參與情況"
+  },
+  "{count} saved version": {
+    "zh-Hans": "已保存 {count} 个版本",
+    "zh-Hant": "已保存 {count} 個版本"
+  },
+  "{count} saved versions": {
+    "zh-Hans": "已保存 {count} 个版本",
+    "zh-Hant": "已保存 {count} 個版本"
+  },
+  "{count} version": {
+    "zh-Hans": "{count} 个版本",
+    "zh-Hant": "{count} 個版本"
+  },
+  "{count} versions": {
+    "zh-Hans": "{count} 个版本",
+    "zh-Hant": "{count} 個版本"
+  },
+  "Awaiting reflection": {
+    "zh-Hans": "等待提交反思",
+    "zh-Hant": "等待提交反思"
+  },
+  "Waiting for {names}.": {
+    "zh-Hans": "正在等待 {names} 提交。",
+    "zh-Hant": "正在等待 {names} 提交。"
+  },
+  "The group needs at least one peer reply before checkpoint 2.": {
+    "zh-Hans": "开启第二阶段前，小组至少需要一条同伴回复。",
+    "zh-Hant": "開啟第二階段前，小組至少需要一條同伴回覆。"
+  },
+  "All readers submitted and a peer reply is recorded.": {
+    "zh-Hans": "所有读者均已提交，并已记录同伴回复。",
+    "zh-Hant": "所有讀者均已提交，並已記錄同伴回覆。"
+  },
+  "All readers submitted their post-discussion reflection.": {
+    "zh-Hans": "所有读者均已提交讨论后反思。",
+    "zh-Hant": "所有讀者均已提交討論後反思。"
+  },
+  "Group progress": {
+    "zh-Hans": "小组进度",
+    "zh-Hant": "小組進度"
+  },
+  "Review saved submissions and control when the group moves to the next checkpoint.": {
+    "zh-Hans": "查看已保存的提交，并决定何时进入下一阶段。",
+    "zh-Hant": "查看已保存的提交，並決定何時進入下一階段。"
+  },
+  "Current stage": {
+    "zh-Hans": "当前阶段",
+    "zh-Hant": "當前階段"
+  },
+  "Both checkpoints are complete. Review the group’s synthesis.": {
+    "zh-Hans": "两个阶段均已完成。接下来请审查小组总结。",
+    "zh-Hant": "兩個階段均已完成。接下來請審查小組總結。"
+  },
+  "Approve the reading plan to open checkpoint 1.": {
+    "zh-Hans": "批准阅读计划后即可开启第一阶段。",
+    "zh-Hant": "批准閱讀計劃後即可開啟第一階段。"
+  },
+  "Open checkpoint 2": {
+    "zh-Hans": "开启第二阶段",
+    "zh-Hant": "開啟第二階段"
+  },
+  "Close reading cycle": {
+    "zh-Hans": "结束阅读流程",
+    "zh-Hant": "結束閱讀流程"
+  },
+  "Checkpoint records": {
+    "zh-Hans": "阶段记录",
+    "zh-Hant": "階段記錄"
+  },
+  "Saved versions and latest submission date per reader.": {
+    "zh-Hans": "各读者已保存的版本及最近提交日期。",
+    "zh-Hant": "各讀者已保存的版本及最近提交日期。"
+  },
+  "Reader": {
+    "zh-Hans": "读者",
+    "zh-Hant": "讀者"
+  },
+  "01 · Initial reading": {
+    "zh-Hans": "01 · 初步阅读",
+    "zh-Hant": "01 · 初步閱讀"
+  },
+  "02 · Post-discussion reflection": {
+    "zh-Hans": "02 · 讨论后反思",
+    "zh-Hant": "02 · 討論後反思"
+  },
+  "Pending": {
+    "zh-Hans": "待提交",
+    "zh-Hant": "待提交"
+  },
+  "No submission": {
+    "zh-Hans": "暂无提交",
+    "zh-Hant": "暫無提交"
+  },
+  "Review records": {
+    "zh-Hans": "审阅记录",
+    "zh-Hant": "審閱記錄"
+  },
+  "Inspect what readers wrote and identify gaps before approving the group report.": {
+    "zh-Hans": "批准报告前，查看读者的提交并检查遗漏。",
+    "zh-Hant": "批准報告前，查看讀者的提交併檢查遺漏。"
+  },
+  "Review discussions": {
+    "zh-Hans": "查看讨论",
+    "zh-Hant": "查看討論"
+  },
+  "Open group report": {
+    "zh-Hans": "打开小组报告",
+    "zh-Hant": "打開小組報告"
+  },
+  "Review every claim and its evidence with the group. Use comma-separated passage, submission or reply IDs.": {
+    "zh-Hans": "与小组一起逐项核对结论和依据。请用逗号分隔段落、提交或回复编号。",
+    "zh-Hant": "與小組一起逐項核對結論和依據。請用逗號分隔段落、提交或回覆編號。"
+  },
+  "Entry {number}": {
+    "zh-Hans": "第 {number} 条",
+    "zh-Hant": "第 {number} 條"
+  },
+  "Evidence IDs": {
+    "zh-Hans": "依据编号",
+    "zh-Hant": "依據編號"
+  },
+  "Remove entry": {
+    "zh-Hans": "删除条目",
+    "zh-Hant": "刪除條目"
+  },
+  "Add entry": {
+    "zh-Hans": "添加条目",
+    "zh-Hant": "添加條目"
+  },
+  "The group reviewed the evidence and confirmed that differing views are represented.": {
+    "zh-Hans": "小组已核对依据，并确认报告保留了不同观点。",
+    "zh-Hant": "小組已核對依據，並確認報告保留了不同觀點。"
+  },
+  "Save report edits": {
+    "zh-Hans": "保存报告修改",
+    "zh-Hant": "保存報告修改"
+  },
+  "Approve report": {
+    "zh-Hans": "批准报告",
+    "zh-Hant": "批准報告"
+  },
+  "Synthesis": {
+    "zh-Hans": "小组总结",
+    "zh-Hant": "小組總結"
+  },
+  "Group reading report": {
+    "zh-Hans": "小组阅读报告",
+    "zh-Hant": "小組閱讀報告"
+  },
+  "Review the group’s findings, disagreements and changes in understanding.": {
+    "zh-Hans": "审阅小组的主要发现、分歧和理解变化。",
+    "zh-Hant": "審閱小組的主要發現、分歧和理解變化。"
+  },
+  "The cycle is still open": {
+    "zh-Hans": "阅读流程仍在进行",
+    "zh-Hant": "閱讀流程仍在進行"
+  },
+  "Close both checkpoints to draft the synthesis from all group submissions and replies.": {
+    "zh-Hans": "完成两个阶段后，即可根据所有提交和回复起草小组总结。",
+    "zh-Hant": "完成兩個階段後，即可根據所有提交和回覆起草小組總結。"
+  },
+  "Export Markdown": {
+    "zh-Hans": "导出 Markdown",
+    "zh-Hant": "導出 Markdown"
+  },
+  "Export text": {
+    "zh-Hans": "导出纯文本",
+    "zh-Hant": "導出純文本"
+  },
+  "Report review": {
+    "zh-Hans": "报告审查",
+    "zh-Hant": "報告審查"
+  },
+  "Approved synthesis": {
+    "zh-Hans": "已批准的总结",
+    "zh-Hant": "已批准的總結"
+  },
+  "Draft awaiting review": {
+    "zh-Hans": "草案待审查",
+    "zh-Hant": "草案待審查"
+  },
+  "Ready to synthesize": {
+    "zh-Hans": "可以生成总结",
+    "zh-Hant": "可以生成總結"
+  },
+  "Exports use the last approved version.": {
+    "zh-Hans": "导出将使用最近批准的版本。",
+    "zh-Hant": "導出將使用最近批准的版本。"
+  },
+  "Draws on both checkpoints and recorded peer replies.": {
+    "zh-Hans": "依据两个阶段的提交和已记录的同伴回复。",
+    "zh-Hant": "依據兩個階段的提交和已記錄的同伴回覆。"
+  },
+  "Generate new AI draft": {
+    "zh-Hans": "重新生成 AI 草案",
+    "zh-Hant": "重新生成 AI 草案"
+  },
+  "Generate group report": {
+    "zh-Hans": "生成小组报告",
+    "zh-Hant": "生成小組報告"
+  },
+  "Edit approved report": {
+    "zh-Hans": "编辑已批准的报告",
+    "zh-Hant": "編輯已批准的報告"
+  },
+  "Shared learning objectives": {
+    "zh-Hans": "共同学习目标",
+    "zh-Hant": "共同學習目標"
+  },
+  "Report history": {
+    "zh-Hans": "报告版本记录",
+    "zh-Hant": "報告版本記錄"
+  },
+  "Report unavailable": {
+    "zh-Hans": "暂无报告",
+    "zh-Hant": "暫無報告"
+  },
+  "Generate a draft or start from an editable scaffold.": {
+    "zh-Hans": "生成草案，或使用可编辑的模板。",
+    "zh-Hant": "生成草案，或使用可編輯的模板。"
+  },
+  "The facilitator will publish the reviewed synthesis here.": {
+    "zh-Hans": "教师将在这里发布审查后的总结。",
+    "zh-Hant": "教師將在這裡發佈審查後的總結。"
+  },
+  "Workspace unavailable": {
+    "zh-Hans": "工作区暂不可用",
+    "zh-Hant": "工作區暫不可用"
+  },
+  "Reload Reading Studio": {
+    "zh-Hans": "重新加载阅读工作室",
+    "zh-Hant": "重新加載閱讀工作室"
+  },
+  "Close dialog": {
+    "zh-Hans": "关闭对话框",
+    "zh-Hant": "關閉對話框"
+  },
+  "Reply to {name}": {
+    "zh-Hans": "回复 {name}",
+    "zh-Hant": "回覆 {name}"
+  },
+  "Peer discussion": {
+    "zh-Hans": "同伴讨论",
+    "zh-Hant": "同伴討論"
+  },
+  "This record is available after the corresponding reader checkpoint.": {
+    "zh-Hans": "完成对应阅读阶段后即可查看此记录。",
+    "zh-Hant": "完成對應閱讀階段後即可查看此記錄。"
+  },
+  "Reader {number}": {
+    "zh-Hans": "读者 {number}",
+    "zh-Hant": "讀者 {number}"
+  },
+  "Name": {
+    "zh-Hans": "姓名",
+    "zh-Hant": "姓名"
+  },
+  "Reading goal": {
+    "zh-Hans": "阅读目标",
+    "zh-Hant": "閱讀目標"
+  },
+  "Personal expectation": {
+    "zh-Hans": "个人期望",
+    "zh-Hant": "個人期望"
+  },
+  "Remove reader": {
+    "zh-Hans": "移除读者",
+    "zh-Hant": "移除讀者"
+  },
+  "Create a reading group": {
+    "zh-Hans": "创建阅读小组",
+    "zh-Hant": "創建閱讀小組"
+  },
+  "Group name": {
+    "zh-Hans": "小组名称",
+    "zh-Hant": "小組名稱"
+  },
+  "Reading theme": {
+    "zh-Hans": "阅读主题",
+    "zh-Hant": "閱讀主題"
+  },
+  "Reading title": {
+    "zh-Hans": "材料标题",
+    "zh-Hant": "材料標題"
+  },
+  "Leave a blank line between passages.": {
+    "zh-Hans": "段落之间请留一行空行。",
+    "zh-Hant": "段落之間請留一行空行。"
+  },
+  "Source and permission note": {
+    "zh-Hans": "来源及使用许可",
+    "zh-Hant": "來源及使用許可"
+  },
+  "Author, edition or license": {
+    "zh-Hans": "作者、版本或使用许可",
+    "zh-Hant": "作者、版本或使用許可"
+  },
+  "I confirm this material is cleared for local use.": {
+    "zh-Hans": "我确认此材料可在本地使用。",
+    "zh-Hant": "我確認此材料可在本地使用。"
+  },
+  "Add reader": {
+    "zh-Hans": "添加读者",
+    "zh-Hant": "添加讀者"
+  },
+  "Use fictional names and enter a short text approved for this rehearsal.": {
+    "zh-Hans": "请使用虚构姓名，并提供获准用于本地演示的短文。",
+    "zh-Hant": "請使用虛構姓名，並提供獲准用於本地示範的短文。"
+  },
+  "Saving…": {
+    "zh-Hans": "正在保存…",
+    "zh-Hant": "正在保存…"
+  },
+  "Your reflection is already saved.": {
+    "zh-Hans": "你的反思已保存。",
+    "zh-Hant": "你的反思已保存。"
+  },
+  "Start a fresh replay?": {
+    "zh-Hans": "要从头演示吗？",
+    "zh-Hant": "要從頭示範嗎？"
+  },
+  "Restore the completed demo?": {
+    "zh-Hans": "要恢复完整的演示案例吗？",
+    "zh-Hant": "要恢復完整的示範案例嗎？"
+  },
+  "This replaces the current preset workspace. Other reading groups are kept.": {
+    "zh-Hans": "此操作会替换当前预设小组的记录。其他阅读小组会保留。",
+    "zh-Hant": "此操作會替換當前預設小組的記錄。其他閱讀小組會保留。"
+  },
+  "Cancel": {
+    "zh-Hans": "取消",
+    "zh-Hant": "取消"
+  },
+  "Start fresh replay": {
+    "zh-Hans": "开始从头演示",
+    "zh-Hant": "開始從頭示範"
+  },
+  "Restore demo data": {
+    "zh-Hans": "恢复演示数据",
+    "zh-Hant": "恢復示範數據"
+  },
+  "Demo workspace updated.": {
+    "zh-Hans": "演示工作区已更新。",
+    "zh-Hant": "示範工作區已更新。"
+  },
+  "Restoring demo…": {
+    "zh-Hans": "正在恢复演示…",
+    "zh-Hant": "正在恢復示範…"
+  },
+  "Reading stage updated.": {
+    "zh-Hans": "阅读阶段已更新。",
+    "zh-Hant": "閱讀階段已更新。"
+  },
+  "Draft plan saved.": {
+    "zh-Hans": "计划草案已保存。",
+    "zh-Hant": "計劃草案已保存。"
+  },
+  "Drafting the reading plan…": {
+    "zh-Hans": "正在起草阅读计划…",
+    "zh-Hant": "正在起草閱讀計劃…"
+  },
+  "Manual starter saved.": {
+    "zh-Hans": "手动模板已保存。",
+    "zh-Hant": "手動模板已保存。"
+  },
+  "Feedback saved.": {
+    "zh-Hans": "反馈已保存。",
+    "zh-Hant": "回饋已保存。"
+  },
+  "Requesting feedback…": {
+    "zh-Hans": "正在请求反馈…",
+    "zh-Hant": "正在請求回饋…"
+  },
+  "Group report draft saved.": {
+    "zh-Hans": "小组报告草案已保存。",
+    "zh-Hant": "小組報告草案已保存。"
+  },
+  "Drafting the group report…": {
+    "zh-Hans": "正在起草小组报告…",
+    "zh-Hant": "正在起草小組報告…"
+  },
+  "Manual report starter saved.": {
+    "zh-Hans": "手动报告模板已保存。",
+    "zh-Hant": "手動報告模板已保存。"
+  },
+  "Review copy opened.": {
+    "zh-Hans": "已打开待审阅的副本。",
+    "zh-Hant": "已打開待審閱的副本。"
+  },
+  "Revise your reflection": {
+    "zh-Hans": "修改你的反思",
+    "zh-Hant": "修改你的反思"
+  },
+  "A new saved version preserves your previous interpretation.": {
+    "zh-Hans": "保存为新版本，原先的理解会保留。",
+    "zh-Hant": "保存為新版本，原先的理解會保留。"
+  },
+  "Your reply": {
+    "zh-Hans": "你的回复",
+    "zh-Hant": "你的回覆"
+  },
+  "Ask a question, offer a counterexample, or point to a passage.": {
+    "zh-Hans": "提出疑问、给出反例，或指出一个相关段落。",
+    "zh-Hant": "提出疑問、給出反例，或指出一個相關段落。"
+  },
+  "Post reply": {
+    "zh-Hans": "发表回复",
+    "zh-Hant": "發表回覆"
+  },
+  "Peer reflection {id}": {
+    "zh-Hans": "同伴反思 {id}",
+    "zh-Hant": "同伴反思 {id}"
+  },
+  "Plan version {number}": {
+    "zh-Hans": "计划版本 {number}",
+    "zh-Hant": "計劃版本 {number}"
+  },
+  "Report version {number}": {
+    "zh-Hans": "报告版本 {number}",
+    "zh-Hant": "報告版本 {number}"
+  },
+  "New entry": {
+    "zh-Hans": "新条目",
+    "zh-Hant": "新條目"
+  },
+  "Creating the group…": {
+    "zh-Hans": "正在创建小组…",
+    "zh-Hant": "正在創建小組…"
+  },
+  "Reading group created.": {
+    "zh-Hans": "已创建阅读小组。",
+    "zh-Hant": "已創建閱讀小組。"
+  },
+  "Revision saved. Previous versions are available below.": {
+    "zh-Hans": "修订已保存，可在下方查看较早版本。",
+    "zh-Hant": "修訂已保存，可在下方查看較早版本。"
+  },
+  "Reflection saved. You can now request AI feedback.": {
+    "zh-Hans": "反思已保存，现在可以请求 AI 反馈。",
+    "zh-Hant": "反思已保存，現在可以請求 AI 回饋。"
+  },
+  "Plan approved. Checkpoint 1 is open.": {
+    "zh-Hans": "计划已批准，第一阶段已开启。",
+    "zh-Hant": "計劃已批准，第一階段已開啟。"
+  },
+  "Plan edits saved.": {
+    "zh-Hans": "计划修改已保存。",
+    "zh-Hant": "計劃修改已保存。"
+  },
+  "Reply posted.": {
+    "zh-Hans": "回复已发表。",
+    "zh-Hant": "回覆已發表。"
+  },
+  "Group report approved. Exports are ready.": {
+    "zh-Hans": "小组报告已批准，可以导出。",
+    "zh-Hant": "小組報告已批准，可以導出。"
+  },
+  "Report edits saved.": {
+    "zh-Hans": "报告修改已保存。",
+    "zh-Hant": "報告修改已保存。"
+  },
+  "Switching reader…": {
+    "zh-Hans": "正在切换身份…",
+    "zh-Hant": "正在切換身份…"
+  },
+  "Live AI": {
+    "zh-Hans": "实时 AI",
+    "zh-Hant": "實時 AI"
+  },
+  "Demo AI · simulated": {
+    "zh-Hans": "演示 AI · 模拟生成",
+    "zh-Hant": "示範 AI · 模擬生成"
+  },
+  "Manual starter": {
+    "zh-Hans": "手动模板",
+    "zh-Hant": "手動模板"
+  },
+  "Facilitator approved": {
+    "zh-Hans": "教师已批准",
+    "zh-Hant": "教師已批准"
+  },
+  "Facilitator edited": {
+    "zh-Hans": "教师已编辑",
+    "zh-Hant": "教師已編輯"
+  },
+  "Facilitator reviewed": {
+    "zh-Hans": "教师已审查",
+    "zh-Hant": "教師已審查"
+  },
+  "Probing question": {
+    "zh-Hans": "探究性提问",
+    "zh-Hant": "探究性提問"
+  },
+  "Evidence prompt": {
+    "zh-Hans": "文本证据提示",
+    "zh-Hant": "文本證據提示"
+  },
+  "Counterexample": {
+    "zh-Hans": "反例",
+    "zh-Hant": "反例"
+  },
+  "Extension": {
+    "zh-Hans": "延伸思考",
+    "zh-Hant": "延伸思考"
+  },
+  "Evidence gap": {
+    "zh-Hans": "证据不足",
+    "zh-Hant": "證據不足"
+  },
+  "on {id}": {
+    "zh-Hans": "针对 {id}",
+    "zh-Hant": "針對 {id}"
+  },
+  "Reading": {
+    "zh-Hans": "材料",
+    "zh-Hant": "材料"
+  },
+  "Theme": {
+    "zh-Hans": "主题",
+    "zh-Hant": "主題"
+  },
+  "Review": {
+    "zh-Hans": "审查",
+    "zh-Hant": "審查"
+  },
+  "SIMULATED REHEARSAL · No real student records or experimental results.": {
+    "zh-Hans": "模拟演练 · 不含真实学生记录或实验结果。",
+    "zh-Hant": "模擬演練 · 不含真實學生記錄或實驗結果。"
+  },
+  "Evidence and group record index": {
+    "zh-Hans": "依据与小组记录索引",
+    "zh-Hant": "依據與小組記錄索引"
+  },
+  "Source and permission": {
+    "zh-Hans": "来源与使用许可",
+    "zh-Hant": "來源與使用許可"
+  },
+  "Cited passages": {
+    "zh-Hans": "引用段落",
+    "zh-Hant": "引用段落"
+  },
+  "reply to {id}": {
+    "zh-Hans": "回复 {id}",
+    "zh-Hant": "回覆 {id}"
+  },
+  "Support an interpretation with a numbered passage.": {
+    "zh-Hans": "引用一个有编号的段落，支持自己的理解。",
+    "zh-Hant": "引用一個有編號的段落，支持自己的理解。"
+  },
+  "Explain how a peer's perspective affected your reading and name an unresolved question.": {
+    "zh-Hans": "解释同伴的观点如何影响了你的阅读，并指出一个待解问题。",
+    "zh-Hant": "解釋同伴的觀點如何影響了你的閱讀，並指出一個待解問題。"
+  },
+  "Identify the text's central claim and note where it draws on evidence.": {
+    "zh-Hans": "找出材料的中心主张，并标记它使用了哪些证据。",
+    "zh-Hant": "找出材料的中心主張，並標記它使用了哪些證據。"
+  },
+  "Compare interpretations, then revisit one assumption after discussion.": {
+    "zh-Hans": "比较不同理解，并在讨论后重新审视自己的一项假设。",
+    "zh-Hant": "比較不同理解，並在討論後重新審視自己的一項假設。"
+  },
+  "Which passage best supports your interpretation, and where does its support end?": {
+    "zh-Hans": "哪一段最能支持你的理解？它的支持范围到哪里为止？",
+    "zh-Hant": "哪一段最能支持你的理解？它的支持範圍到哪裡為止？"
+  },
+  "What changed after hearing a peer, and what evidence would change your view again?": {
+    "zh-Hans": "听取同伴观点后，你的想法有什么变化？什么证据还会让你改变看法？",
+    "zh-Hant": "聽取同伴觀點後，你的想法有什麼變化？什麼證據還會讓你改變看法？"
+  },
+  "{name} hopes to explore {expectation}": {
+    "zh-Hans": "{name} 希望探索：{expectation}",
+    "zh-Hant": "{name} 希望探索：{expectation}"
+  },
+  "Which assumption makes a one-intervention budget decisive in your interpretation?": {
+    "zh-Hans": "在你的理解中，哪项假设使「只能做一项措施」成为关键限制？",
+    "zh-Hant": "在你的理解中，哪項假設使「只能做一項措施」成為關鍵限制？"
+  },
+  "Trace who each option serves first and name the trade-off your own claim relies on.": {
+    "zh-Hans": "梳理每个选项会先惠及谁，并说明你的判断依赖什么取舍。",
+    "zh-Hant": "梳理每個選項會先惠及誰，並說明你的判斷依賴什麼取捨。"
+  },
+  "What would have to be measured before you could extend the surface observation to someone's entire trip?": {
+    "zh-Hans": "把地表温度的观测推广到某人的整段行程前，还需要测量什么？",
+    "zh-Hant": "把地表溫度的觀測推廣到某人的整段行程前，還需要測量什麼？"
+  },
+  "Underline the unit and conditions of the comparison, then make one narrower claim.": {
+    "zh-Hans": "标出比较的单位和条件，再提出一项范围更明确的判断。",
+    "zh-Hant": "標出比較的單位和條件，再提出一項範圍更明確的判斷。"
+  },
+  "Whose trip could be missing from the East Gate count, and how would including it change your reading?": {
+    "zh-Hans": "东门统计可能漏掉了谁的行程？把这些行程纳入后，你的解读会有什么变化？",
+    "zh-Hant": "東門統計可能漏掉了誰的行程？把這些行程納入後，你的解讀會有什麼變化？"
+  },
+  "Compare a traveler who can detour and a traveler who needs the gentler route.": {
+    "zh-Hans": "比较一位可以绕路的行人和一位需要走缓坡路线的行人。",
+    "zh-Hant": "比較一位可以繞路的行人和一位需要走緩坡路線的行人。"
+  },
+  "Which part of your recommendation might change if you evaluate the first summer and the fifth summer separately?": {
+    "zh-Hans": "如果分别评估第一个和第五个夏天，你的建议可能在哪些方面变化？",
+    "zh-Hant": "如果分別評估第一個和第五個夏天，你的建議可能在哪些方面變化？"
+  },
+  "List one maintenance or establishment assumption that would change your preference.": {
+    "zh-Hans": "列出一项有关维护或成活、且会改变你选择的假设。",
+    "zh-Hant": "列出一項有關維護或成活、且會改變你選擇的假設。"
+  },
+  "When could the average improve while your chosen traveler sees no benefit?": {
+    "zh-Hans": "什么情况下平均水平会改善，但你关注的行人并未受益？",
+    "zh-Hant": "什麼情況下平均水平會改善，但你關注的行人並未受益？"
+  },
+  "Choose two of the three measures and describe an observation that would distinguish them.": {
+    "zh-Hans": "从三个指标中选出两个，描述一种能区分它们的观测。",
+    "zh-Hant": "從三個指標中選出兩個，描述一種能區分它們的觀測。"
+  },
+  "What result after one summer would make you revise your preferred option?": {
+    "zh-Hans": "一个夏天后，什么结果会让你改变当前的倾向？",
+    "zh-Hant": "一個夏天后，什麼結果會讓你改變當前的傾向？"
+  },
+  "Separate the proposed review from the results it could eventually yield.": {
+    "zh-Hans": "区分建议开展的复查与未来可能获得的结果。",
+    "zh-Hant": "區分建議開展的複查與未來可能獲得的結果。"
+  },
+  "What would a peer need to find in this paragraph to agree with your interpretation?": {
+    "zh-Hans": "同伴需要在这一段找到什么依据，才会认同你的理解？",
+    "zh-Hant": "同伴需要在這一段找到什麼依據，才會認同你的理解？"
+  },
+  "Identify one sentence that supports your claim and one element the paragraph leaves open.": {
+    "zh-Hans": "找出一句支持你判断的原文，再指出一个段落尚未回答的问题。",
+    "zh-Hant": "找出一句支持你判斷的原文，再指出一個段落尚未回答的問題。"
+  },
+  "Use the result to decide which part of your initial view you would keep.": {
+    "zh-Hans": "根据这一步的结果，想想初始观点中哪些部分值得保留。",
+    "zh-Hant": "根據這一步的結果，想想初始觀點中哪些部分值得保留。"
+  },
+  "Compare your revised claim with your earlier version and name one remaining uncertainty.": {
+    "zh-Hans": "对照修订版和原先的观点，并指出一个仍不确定的问题。",
+    "zh-Hant": "對照修訂版和原先的觀點，並指出一個仍不確定的問題。"
+  },
+  "For your goal, “{goal}”: {question}": {
+    "zh-Hans": "围绕你的目标「{goal}」：{question}",
+    "zh-Hant": "圍繞你的目標「{goal}」：{question}"
+  },
+  "Revisit your question, “{focus}” {move}": {
+    "zh-Hans": "再看看你提出的问题「{focus}」。{move}",
+    "zh-Hant": "再看看你提出的問題「{focus}」。{move}"
+  },
+  "{name} reports: “{understanding}”": {
+    "zh-Hans": "{name} 的理解：「{understanding}」",
+    "zh-Hant": "{name} 的理解：「{understanding}」"
+  },
+  "Initial": {
+    "zh-Hans": "初步理解",
+    "zh-Hant": "初步理解"
+  },
+  "After discussion": {
+    "zh-Hans": "讨论后",
+    "zh-Hant": "討論後"
+  },
+  "Reader's reflection": {
+    "zh-Hans": "读者反思",
+    "zh-Hant": "讀者反思"
+  },
+  "Other saved versions": {
+    "zh-Hans": "其他已保存版本",
+    "zh-Hant": "其他已保存版本"
+  },
+  "Peer reply excerpts": {
+    "zh-Hans": "同伴回复摘录",
+    "zh-Hant": "同伴回覆摘錄"
+  },
+  "Choose one unresolved question and specify what observation or passage would help the group investigate it.": {
+    "zh-Hans": "选择一个待解问题，并说明哪一种观察或哪个段落可以帮助小组继续探究。",
+    "zh-Hant": "選擇一個待解問題，並說明哪一種觀察或哪個段落可以幫助小組繼續探究。"
+  },
+  "Reading group was not found.": {
+    "zh-Hans": "未找到此阅读小组。",
+    "zh-Hant": "未找到此閱讀小組。"
+  },
+  "Send a JSON request.": {
+    "zh-Hans": "请发送 JSON 请求。",
+    "zh-Hant": "請發送 JSON 請求。"
+  },
+  "Expected a JSON object.": {
+    "zh-Hans": "请求应包含一个 JSON 对象。",
+    "zh-Hant": "請求應包含一個 JSON 對象。"
+  },
+  "This request exceeds the local rehearsal size limit.": {
+    "zh-Hans": "此请求超出了本地演示的大小限制。",
+    "zh-Hant": "此請求超出了本地示範的大小限制。"
+  },
+  "That rehearsal identity is unavailable.": {
+    "zh-Hans": "此演示身份不可用。",
+    "zh-Hant": "此示範身份不可用。"
+  },
+  "Choose an action.": {
+    "zh-Hans": "请选择操作。",
+    "zh-Hant": "請選擇操作。"
+  },
+  "This workspace changed. Reload it before retrying so your draft can be applied safely.": {
+    "zh-Hans": "工作区已更新。请重新加载后重试。",
+    "zh-Hant": "工作區已更新。請重新加載後重試。"
+  },
+  "Another change was saved while this action ran. Reload the workspace and retry.": {
+    "zh-Hans": "操作过程中已保存其他修改。请重新加载工作区后重试。",
+    "zh-Hant": "操作過程中已保存其他修改。請重新加載工作區後重試。"
+  },
+  "Choose Markdown or plain text.": {
+    "zh-Hans": "请选择 Markdown 或纯文本。",
+    "zh-Hant": "請選擇 Markdown 或純文本。"
+  },
+  "Export requires a facilitator and an approved report.": {
+    "zh-Hans": "请以教师身份导出已批准的报告。",
+    "zh-Hant": "請以教師身份導出已批准的報告。"
+  },
+  "Check the required fields and format ({fields}).": {
+    "zh-Hans": "请检查必填字段与格式（{fields}）。",
+    "zh-Hant": "請檢查必填字段與格式（{fields}）。"
+  },
+  "Plan source IDs must be unique passage IDs from this text.": {
+    "zh-Hans": "计划中引用的段落编号须来自本篇材料，且不得重复。",
+    "zh-Hant": "計劃中引用的段落編號須來自本篇材料，且不得重複。"
+  },
+  "Feedback must use valid passage IDs or mark an evidence gap.": {
+    "zh-Hans": "反馈须引用有效的段落编号，或标明证据不足。",
+    "zh-Hant": "回饋須引用有效的段落編號，或標明證據不足。"
+  },
+  "Feedback must include a probing question.": {
+    "zh-Hans": "反馈须包含至少一个探究性问题。",
+    "zh-Hant": "回饋須包含至少一個探究性問題。"
+  },
+  "Perspectives and changes must each cover every member once.": {
+    "zh-Hans": "成员观点和理解变化须各为每位成员保留一条记录。",
+    "zh-Hant": "成員觀點和理解變化須各為每位成員保留一條記錄。"
+  },
+  "A viewpoint needs the member's own submission and a change needs both checkpoints.": {
+    "zh-Hans": "观点须引用该成员自己的提交，理解变化须引用其两个阶段的提交。",
+    "zh-Hant": "觀點須引用該成員自己的提交，理解變化須引用其兩個階段的提交。"
+  },
+  "Report references must be unique and resolve to this group's records.": {
+    "zh-Hans": "报告中的依据须来自本组记录，且同条内不得重复。",
+    "zh-Hant": "報告中的依據須來自本組記錄，且同條內不得重複。"
+  },
+  "Live AI configuration is incomplete. Set the endpoint, API key and model on the server.": {
+    "zh-Hans": "实时 AI 配置不完整。请在服务端设置接口地址、API 密钥和模型。",
+    "zh-Hant": "實時 AI 配置不完整。請在服務端設置接口地址、API 密鑰和模型。"
+  },
+  "Live AI requires a valid HTTP or HTTPS endpoint.": {
+    "zh-Hans": "实时 AI 需要有效的 HTTP 或 HTTPS 接口地址。",
+    "zh-Hant": "實時 AI 需要有效的 HTTP 或 HTTPS 接口地址。"
+  },
+  "Use HTTPS for a remote Live AI endpoint.": {
+    "zh-Hans": "远程实时 AI 接口必须使用 HTTPS。",
+    "zh-Hant": "遠程實時 AI 接口必須使用 HTTPS。"
+  },
+  "Live AI returned HTTP {code}. Check the endpoint, model or provider settings and retry.": {
+    "zh-Hans": "实时 AI 返回 HTTP {code}。请检查接口、模型或服务设置后重试。",
+    "zh-Hant": "實時 AI 返回 HTTP {code}。請檢查接口、模型或服務設置後重試。"
+  },
+  "Live AI timed out. Retry when the provider is available.": {
+    "zh-Hans": "实时 AI 请求超时。服务恢复后可重试。",
+    "zh-Hant": "實時 AI 請求超時。服務恢復後可重試。"
+  },
+  "Live AI could not connect. Retry when the provider is available.": {
+    "zh-Hans": "无法连接实时 AI 服务。服务恢复后可重试。",
+    "zh-Hant": "無法連接實時 AI 服務。服務恢復後可重試。"
+  },
+  "Live AI returned an invalid response. Retry or use the manual option where available.": {
+    "zh-Hans": "实时 AI 返回的内容无效。请重试，或使用当前页面提供的手动模板。",
+    "zh-Hant": "實時 AI 返回的內容無效。請重試，或使用當前頁面提供的手動模板。"
+  },
+  "Draft could not be used.": {
+    "zh-Hans": "草案无法使用。",
+    "zh-Hant": "草案無法使用。"
+  },
+  "{label} is required and must be at most {limit} characters.": {
+    "zh-Hans": "请填写「{label}」，最多 {limit} 个字符。",
+    "zh-Hant": "請填寫「{label}」，最多 {limit} 個字符。"
+  },
+  "Add between two and eight rehearsal members.": {
+    "zh-Hans": "请添加 2 至 8 位演示成员。",
+    "zh-Hant": "請添加 2 至 8 位示範成員。"
+  },
+  "Each member needs a name and an intake.": {
+    "zh-Hans": "每位成员均须填写姓名和阅读准备信息。",
+    "zh-Hant": "每位成員均須填寫姓名和閱讀準備信息。"
+  },
+  "Use a distinct name for each member.": {
+    "zh-Hans": "请为每位成员使用不同的姓名。",
+    "zh-Hant": "請為每位成員使用不同的姓名。"
+  },
+  "Use at most 40 paragraphs in the approved source pack.": {
+    "zh-Hans": "获准使用的阅读材料最多可包含 40 个段落。",
+    "zh-Hant": "獲准使用的閱讀材料最多可包含 40 個段落。"
+  },
+  "Confirm that the text is cleared for local use.": {
+    "zh-Hans": "请确认此材料可在本地使用。",
+    "zh-Hant": "請確認此材料可在本地使用。"
+  },
+  "Switch to Facilitator for that action.": {
+    "zh-Hans": "请切换至指导教师身份执行此操作。",
+    "zh-Hant": "請切換至指導教師身份執行此操作。"
+  },
+  "The approved reading plan is locked for this cycle.": {
+    "zh-Hans": "当前阅读流程的计划已获批准并锁定。",
+    "zh-Hant": "當前閱讀流程的計劃已獲批准並鎖定。"
+  },
+  "Unknown plan action.": {
+    "zh-Hans": "无法识别此计划操作。",
+    "zh-Hant": "無法識別此計劃操作。"
+  },
+  "There is no open checkpoint.": {
+    "zh-Hans": "当前没有开放的阶段。",
+    "zh-Hant": "當前沒有開放的階段。"
+  },
+  "Post at least one peer reply before opening post-discussion reflection.": {
+    "zh-Hans": "开启讨论后反思之前，请至少发表一条同伴回复。",
+    "zh-Hant": "開啟討論後反思之前，請至少發表一條同伴回覆。"
+  },
+  "Choose a reader identity to submit a reflection.": {
+    "zh-Hans": "请选择一个读者身份再提交反思。",
+    "zh-Hant": "請選擇一個讀者身份再提交反思。"
+  },
+  "This checkpoint is closed.": {
+    "zh-Hans": "此阶段已关闭。",
+    "zh-Hant": "此階段已關閉。"
+  },
+  "A newer reflection is already saved. Reload before submitting another version.": {
+    "zh-Hans": "已保存较新的反思。请重新加载后再提交新版本。",
+    "zh-Hant": "已保存較新的反思。請重新加載後再提交新版本。"
+  },
+  "Select one to eight distinct passages.": {
+    "zh-Hans": "请选择 1 至 8 个不同的段落。",
+    "zh-Hant": "請選擇 1 至 8 個不同的段落。"
+  },
+  "This rehearsal supports up to 12 saved versions per reader per checkpoint.": {
+    "zh-Hans": "此演示支持每位读者在每个阶段最多保存 12 个版本。",
+    "zh-Hant": "此示範支持每位讀者在每個階段最多保存 12 個版本。"
+  },
+  "Select one of your own saved reflections.": {
+    "zh-Hans": "请选择你自己已保存的一条反思。",
+    "zh-Hant": "請選擇你自己已保存的一條反思。"
+  },
+  "New feedback is available within the open checkpoint.": {
+    "zh-Hans": "请在阶段开放时请求新的反馈。",
+    "zh-Hant": "請在階段開放時請求新的回饋。"
+  },
+  "Choose a reader identity to reply.": {
+    "zh-Hans": "请选择读者身份后再回复。",
+    "zh-Hant": "請選擇讀者身份後再回復。"
+  },
+  "Save your own reflection before replying.": {
+    "zh-Hans": "回复之前，请先保存自己的反思。",
+    "zh-Hant": "回覆之前，請先保存自己的反思。"
+  },
+  "Select a peer reflection in the open checkpoint.": {
+    "zh-Hans": "请选择当前开放阶段的同伴反思。",
+    "zh-Hant": "請選擇當前開放階段的同伴反思。"
+  },
+  "This local rehearsal supports up to 80 peer replies.": {
+    "zh-Hans": "此本地演示最多支持 80 条同伴回复。",
+    "zh-Hant": "此本地示範最多支持 80 條同伴回覆。"
+  },
+  "Close both checkpoints before drafting the group report.": {
+    "zh-Hans": "起草小组报告之前，请完成两个阅读阶段。",
+    "zh-Hant": "起草小組報告之前，請完成兩個閱讀階段。"
+  },
+  "Confirm that the group reviewed evidence and dissent before approval.": {
+    "zh-Hans": "批准之前，请确认小组已审查依据并保留不同观点。",
+    "zh-Hant": "批准之前，請確認小組已審查依據並保留不同觀點。"
+  },
+  "Unknown report action.": {
+    "zh-Hans": "无法识别此报告操作。",
+    "zh-Hant": "無法識別此報告操作。"
+  },
+  "Only the preset rehearsal can be reset.": {
+    "zh-Hans": "只有预设演示可以重置。",
+    "zh-Hant": "只有預設示範可以重置。"
+  },
+  "Unknown action.": {
+    "zh-Hans": "无法识别此操作。",
+    "zh-Hant": "無法識別此操作。"
+  },
+  "Member name": {
+    "zh-Hans": "成员姓名",
+    "zh-Hant": "成員姓名"
+  },
+  "Reply": {
+    "zh-Hans": "回复",
+    "zh-Hant": "回覆"
+  },
+  "Online demo. Activity stays in this browser. Use fictional information.": {
+    "zh-Hans": "在线演示。活动记录保存在此浏览器中。请使用虚构信息。",
+    "zh-Hant": "線上示範。活動記錄儲存在此瀏覽器中。請使用虛構資訊。"
+  },
+  "Activity saved in this browser": {
+    "zh-Hans": "活动记录保存在此浏览器",
+    "zh-Hant": "活動記錄儲存在此瀏覽器"
+  },
+  "Browser storage is full. Export your report or reset the demo before continuing.": {
+    "zh-Hans": "浏览器存储空间已满。请先导出报告或重置演示。",
+    "zh-Hant": "瀏覽器儲存空間已滿。請先匯出報告或重置示範。"
+  }
+}

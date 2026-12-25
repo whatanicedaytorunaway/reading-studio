@@ -1,0 +1,2289 @@
+{
+  "seed": {
+    "en": {
+      "name": "Campus Futures Reading Circle",
+      "theme": "Climate adaptation and campus equity",
+      "title": "A Cooler Walk to Class",
+      "rights": "Original fictional teaching case created for this PoC. Reuse permitted under CC BY 4.0 with attribution to the Reading Studio PoC.",
+      "passages": [
+        {
+          "id": "P01",
+          "heading": "The choice facing the campus",
+          "text": "On summer afternoons, the walk from East Gate to Ridge University's teaching buildings feels longer than it is. After students raise concerns about heat, an advisory panel receives funds for one first-year intervention: plant trees along the east route or build shade canopies at two busy waiting points. The panel must explain whom its choice serves and what it will measure before making a longer-term commitment."
+        },
+        {
+          "id": "P02",
+          "heading": "What the first measurements show",
+          "text": "During one clear afternoon, a student team measured the surface temperature of two paving stones. The stone under an existing tree was 12°C cooler than one in direct sun. The team did not measure air temperature or how long travelers were exposed. The result shows a difference at those two locations. It leaves open how much either proposal would reduce heat exposure over a full trip."
+        },
+        {
+          "id": "P03",
+          "heading": "Who has the option to detour?",
+          "text": "A campus map marks East Gate as the busiest pedestrian entrance. The access office notes that some wheelchair users and students with limited stamina approach from South Gate because it has a gentler gradient. A count at East Gate captures the busiest route but misses people who already avoid it. One student also observes that a shaded detour can still be too long between classes."
+        },
+        {
+          "id": "P04",
+          "heading": "First summer or fifth summer",
+          "text": "Canopies can provide shade by the first summer if foundations are ready. They cover specific spots and need periodic repairs. Newly planted trees offer little shade at first and need watering during establishment. Mature trees may shade longer stretches and offer habitat. The budget comparison covers installation only. It does not yet include five years of maintenance or the risk that some trees fail to establish."
+        },
+        {
+          "id": "P05",
+          "heading": "Choosing a measure of success",
+          "text": "Panel members suggest three measures: average shade across all trips, time spent in direct sun on the least flexible route, and the number of people who report avoiding a trip because of heat. A plan could improve the first measure while leaving the other two unchanged. The panel proposes morning and afternoon measurements on both routes and short interviews with travelers who cannot easily change their route."
+        },
+        {
+          "id": "P06",
+          "heading": "A decision with a review date",
+          "text": "The panel has yet to choose an intervention. It could publish its decision criteria now and review the choice after one summer. A review could reveal whether the first intervention serves those with the least flexibility and whether a later investment should address gaps in coverage. No follow-up measurement or interview has taken place in this case."
+        }
+      ],
+      "members": [
+        {
+          "id": "m1",
+          "name": "Maya Chen",
+          "goal": "Distinguish evidence about surfaces from evidence about human exposure.",
+          "knowledge": "Introductory statistics and comparison design.",
+          "expectation": "Leave with a defensible measurement plan.",
+          "lens": "Evidence and measurement"
+        },
+        {
+          "id": "m2",
+          "name": "Leo Martin",
+          "goal": "Evaluate how route choice and mobility affect who benefits.",
+          "knowledge": "Campus accessibility mapping.",
+          "expectation": "Identify whose experience a traffic count misses.",
+          "lens": "Accessibility and equity"
+        },
+        {
+          "id": "m3",
+          "name": "Aisha Rahman",
+          "goal": "Compare immediate relief and long-term benefits under uncertainty.",
+          "knowledge": "Urban ecology and the basics of tree establishment.",
+          "expectation": "Make the time horizon and maintenance trade-off explicit.",
+          "lens": "Urban ecology and time"
+        }
+      ],
+      "simulated": true,
+      "phase": 3,
+      "plans": [
+        {
+          "data": {
+            "objectives": [
+              "Distinguish a localized temperature observation from evidence of whole-trip exposure.",
+              "Compare the first-summer and longer-term distribution of shade across routes."
+            ],
+            "outcomes": [
+              "Cite a specific paragraph to support a bounded interpretation.",
+              "Propose a route-level measure, acknowledge one limitation and explain a change of view."
+            ],
+            "outline": [
+              "Map the panel's decision and distinguish observations from inferences.",
+              "Compare route access, timing and maintenance assumptions.",
+              "Use a peer's counterexample to revise a recommendation and identify what remains unknown."
+            ],
+            "questions1": [
+              "What does the 12°C observation establish, and what remains unmeasured?",
+              "Which travelers would your preferred intervention reach first?"
+            ],
+            "questions2": [
+              "What did a peer make you reconsider, and which passage supports your revision?",
+              "Which measure could change your recommendation after one summer?"
+            ],
+            "differences": [
+              "How should the panel weigh urgent shade at waiting points against longer-range coverage?",
+              "Should it optimize the busiest route or prioritize people with the fewest alternatives?"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "objectives": [
+              "Distinguish a localized temperature observation from evidence of whole-trip exposure.",
+              "Compare the first-summer and longer-term distribution of shade across routes."
+            ],
+            "outcomes": [
+              "Cite a specific paragraph to support a bounded interpretation.",
+              "Propose a route-level measure, acknowledge one limitation and explain a change of view."
+            ],
+            "outline": [
+              "Map the panel's decision and distinguish observations from inferences.",
+              "Compare route access, timing and maintenance assumptions.",
+              "Use a peer's counterexample to revise a recommendation and identify what remains unknown."
+            ],
+            "questions1": [
+              "What does the 12°C observation establish, and what remains unmeasured?",
+              "Which travelers would your preferred intervention reach first?"
+            ],
+            "questions2": [
+              "What did a peer make you reconsider, and which passage supports your revision?",
+              "Which measure could change your recommendation after one summer?"
+            ],
+            "differences": [
+              "How should the panel weigh urgent shade at waiting points against longer-range coverage?",
+              "Should it optimize the busiest route or prioritize people with the fewest alternatives?"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Facilitator approved",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": true
+        }
+      ],
+      "submissions": [
+        {
+          "id": "S01",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "A cooler surface makes me lean toward trees along East Gate. I initially treated the 12°C difference as a proxy for a cooler walk.",
+          "question": "Would measurements on more paving stones settle the decision?",
+          "reflection": "I compared a temperature reading to a trip without checking what each describes.",
+          "refs": [
+            "P02"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S02",
+          "member": "m2",
+          "phase": 1,
+          "understanding": "I favor canopies for the first summer. One at South Gate might reach people the East Gate count overlooks.",
+          "question": "Which travelers use South Gate at the busiest times?",
+          "reflection": "I started with foot traffic, then noticed that counts can reflect who already avoids a route.",
+          "refs": [
+            "P03",
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S03",
+          "member": "m3",
+          "phase": 1,
+          "understanding": "I favor trees because mature shade could cover longer stretches and provide habitat.",
+          "question": "How long before enough trees establish?",
+          "reflection": "I emphasized the mature state over the experience of next summer's travelers.",
+          "refs": [
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S04",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "P02 supports a localized surface comparison. I would record walking and waiting time in direct sun on both routes before claiming a cooler trip.",
+          "question": "Do morning and afternoon measurements capture travel between classes?",
+          "reflection": "The evidence prompt made me replace a single temperature with a trip-level measure.",
+          "refs": [
+            "P02",
+            "P05"
+          ],
+          "at": "2027-01-08T10:00:00Z",
+          "previous": "S01"
+        },
+        {
+          "id": "S05",
+          "member": "m1",
+          "phase": 2,
+          "understanding": "Leo's route argument made me add a measure for the least flexible route. I would withhold an intervention preference until both routes are measured.",
+          "question": "How should we weight standing in sun versus walking through sun?",
+          "reflection": "I moved from a tree preference to a conditional measurement-first decision.",
+          "refs": [
+            "P02",
+            "P03",
+            "P05"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S06",
+          "member": "m2",
+          "phase": 2,
+          "understanding": "Aisha's time-horizon argument persuaded me to add a review date. I still prioritize first-summer canopy shade if South Gate travelers report long waits.",
+          "question": "Would the waiting points actually be where those travelers spend time?",
+          "reflection": "I kept my preference but made it conditional on traveler interviews and follow-up.",
+          "refs": [
+            "P03",
+            "P05",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S07",
+          "member": "m3",
+          "phase": 2,
+          "understanding": "Leo's point about travelers who cannot defer a trip makes interim shade important. I still favor trees for a later investment if establishment and maintenance can be funded.",
+          "question": "What survival rate would change the long-term choice?",
+          "reflection": "I added near-term relief alongside habitat and longer coverage.",
+          "refs": [
+            "P03",
+            "P04",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        }
+      ],
+      "feedback": {
+        "S01": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "Your comparison centers on the 12°C result. What would you hold constant to test whether the shade itself explains that difference?",
+                  "refs": [
+                    "P02"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "Compare the surface measurement with the trip measures. What observation collected at both times of day could support a narrower claim about exposure?",
+                  "refs": [
+                    "P02",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S02": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "Imagine the busiest entrance gets cooler while someone using the gentler South Gate route spends the same time in sun. Which assumption in your proposal would that challenge?",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "What would you ask a traveler who already avoids East Gate to find out whether waiting-point shade would help their trip?",
+                  "refs": [
+                    "P03"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S03": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "Your preference depends on trees providing shade over time. In which summer would you compare the options, and what changes if a tree fails to establish?",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "What first-summer observation would make you add interim shade while preserving a later tree option?",
+                  "refs": [
+                    "P04",
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S05": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "How would you decide how much weight to give waiting in sun on the least flexible route compared with walking in sun?",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "Specify one comparison across routes and the same two observation windows for each.",
+                  "refs": [
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S06": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "What would a South Gate traveler need to tell you to make you reconsider the location of a canopy?",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "Write down one review criterion now so you can apply it consistently after the first summer.",
+                  "refs": [
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S07": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "What maintenance or survival evidence would make you postpone a larger tree investment?",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Counterexample",
+                  "text": "Imagine interim shade improves average time in sun while the least flexible route sees no improvement. How would that affect your two-horizon proposal?",
+                  "refs": [
+                    "P04",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ]
+      },
+      "posts": [
+        {
+          "id": "D01",
+          "member": "m2",
+          "phase": 1,
+          "target": "S01",
+          "text": "Could we test the gentler route too? East Gate counts may miss travelers who already avoid it.",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D02",
+          "member": "m3",
+          "phase": 1,
+          "target": "S02",
+          "text": "First-summer shade is important. Would you set a review date for whether short canopies cover enough of the trip?",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D03",
+          "member": "m2",
+          "phase": 1,
+          "target": "S03",
+          "text": "I see the value of mature trees. What is the near-term option for people who cannot put off trips while trees grow?",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D04",
+          "member": "m1",
+          "phase": 2,
+          "target": "S06",
+          "text": "Can we measure waiting time at South Gate before we commit to specific canopy locations?",
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ],
+      "reports": [
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "The group's measurement discussion shifted from one surface observation to travel and waiting exposure across both routes.",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "First-summer access and later coverage favor different priorities. The group retained a conditional canopy preference, a later tree preference and a measurement-first position.",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "Maya would first measure who spends time in direct sun on each route before selecting an intervention.",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "Leo still favors first-summer canopies if interviews indicate that South Gate travelers have long waits at the proposed sites.",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "Aisha supports interim shade and favors later trees if the campus can fund establishment and maintenance.",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "Maya initially used the cooler stone to favor trees. She revised the measure to time in direct sun and, after Leo's reply, included the least flexible route.",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "Leo's initial canopy preference became conditional on South Gate interviews and a review date after Aisha raised trip coverage.",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "Aisha retained the long-term tree case and added interim shade in response to Leo's question about trips that cannot be deferred.",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "Where do South Gate travelers actually wait, and how should waiting exposure be compared with walking exposure?",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "What establishment success and maintenance costs would change the long-term tree choice?",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "Repeat route observations at two times of day and interview travelers with limited route flexibility. Revisit priorities after one summer using the published criteria.",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "The group's measurement discussion shifted from one surface observation to travel and waiting exposure across both routes.",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "First-summer access and later coverage favor different priorities. The group retained a conditional canopy preference, a later tree preference and a measurement-first position.",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "Maya would first measure who spends time in direct sun on each route before selecting an intervention.",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "Leo still favors first-summer canopies if interviews indicate that South Gate travelers have long waits at the proposed sites.",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "Aisha supports interim shade and favors later trees if the campus can fund establishment and maintenance.",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "Maya initially used the cooler stone to favor trees. She revised the measure to time in direct sun and, after Leo's reply, included the least flexible route.",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "Leo's initial canopy preference became conditional on South Gate interviews and a review date after Aisha raised trip coverage.",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "Aisha retained the long-term tree case and added interim shade in response to Leo's question about trips that cannot be deferred.",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "Where do South Gate travelers actually wait, and how should waiting exposure be compared with walking exposure?",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "What establishment success and maintenance costs would change the long-term tree choice?",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "Repeat route observations at two times of day and interview travelers with limited route flexibility. Revisit priorities after one summer using the published criteria.",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Facilitator reviewed",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": true
+        }
+      ],
+      "transitions": [
+        {
+          "phase": 1,
+          "at": "2027-01-07T09:00:00Z"
+        },
+        {
+          "phase": 2,
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "phase": 3,
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "name": "未来校园阅读小组",
+      "theme": "气候适应与校园公平",
+      "title": "上课路上如何更凉快",
+      "rights": "为本原型编写的原创虚构教学案例。可依 CC BY 4.0 再利用，请注明来源为阅读工作室原型。",
+      "passages": [
+        {
+          "id": "P01",
+          "heading": "校园面临的选择",
+          "text": "夏日午后，从东门走到山岭大学的教学楼，总觉得比实际路程更远。学生反映路上太热后，咨询小组获得了一笔经费，第一年只能选择一项措施：沿东门路线种树，或在两个繁忙的等候点搭建遮荫棚。小组需要说明谁会受益，以及在决定是否长期投入前要测量什么。"
+        },
+        {
+          "id": "P02",
+          "heading": "初次测量说明了什么",
+          "text": "一个晴朗的午后，学生小组测量了两块铺路石的表面温度。现有树荫下的石块比阳光直射处的石块低 12°C。小组没有测量空气温度，也未记录行人在日晒下停留多久。这个结果说明两个测量地点的表面温度不同，但仍无法判断任一方案能在多大程度上降低整段行程的热暴露。"
+        },
+        {
+          "id": "P03",
+          "heading": "谁有条件绕路？",
+          "text": "校园地图显示，东门是最繁忙的步行入口。无障碍事务办公室指出，一些轮椅使用者和体力有限的学生从南门进入，因为那条路的坡度更缓。东门的人流统计能反映最繁忙路线的状况，却遗漏了原本就避开它的人。一名学生还指出，即便绕行路段有树荫，课间也可能来不及走完。"
+        },
+        {
+          "id": "P04",
+          "heading": "第一个夏天还是第五个夏天？",
+          "text": "如果地基能及时完工，遮荫棚可在第一个夏天提供遮荫。它们只覆盖特定地点，且需要定期维修。刚种下的树遮荫有限，扎根期间需要浇水。成熟的树木可能遮护更长的路段，也能提供生物栖息地。目前的预算比较只算了建造或种植成本，尚未计入五年的维护费用，也没有考虑部分树木可能无法成活的风险。"
+        },
+        {
+          "id": "P05",
+          "heading": "如何衡量成效？",
+          "text": "小组提出三个指标：所有行程的平均遮荫水平、最难更换的路线在阳光下暴露的时间，以及因炎热而放弃出行的人数。某方案可能改善第一项，但其余两项毫无变化。小组建议在早晨和下午分别测量两条路线，并对难以改变路线的行人进行简短访谈。"
+        },
+        {
+          "id": "P06",
+          "heading": "给决定设定复查日期",
+          "text": "小组尚未选定措施。它可以先公布决策标准，并在一个夏天后复查。复查能帮助判断首项措施是否照顾了选择最少的行人，以及下一轮投入是否有必要弥补覆盖缺口。本案例中尚未进行任何后续测量或访谈。"
+        }
+      ],
+      "members": [
+        {
+          "id": "m1",
+          "name": "陈玛雅",
+          "goal": "区分地表温度证据与人体热暴露证据。",
+          "knowledge": "掌握基础统计和对照比较方法。",
+          "expectation": "希望拟出可说明依据的测量方案。",
+          "lens": "证据与测量"
+        },
+        {
+          "id": "m2",
+          "name": "利奥·马丁",
+          "goal": "评估路线选择和行动能力如何影响受益人群。",
+          "knowledge": "了解校园无障碍路线地图。",
+          "expectation": "希望识别人流统计遗漏了哪些人的体验。",
+          "lens": "无障碍与公平"
+        },
+        {
+          "id": "m3",
+          "name": "艾莎·拉赫曼",
+          "goal": "在不确定条件下比较短期缓解与长期收益。",
+          "knowledge": "了解城市生态和树木成活的基本条件。",
+          "expectation": "希望明确评估期限与维护成本之间的取舍。",
+          "lens": "城市生态与时间尺度"
+        }
+      ],
+      "simulated": true,
+      "phase": 3,
+      "plans": [
+        {
+          "data": {
+            "objectives": [
+              "区分局部地表温度观测与整段行程的热暴露证据。",
+              "比较不同路线在首个夏天和更长时期的遮荫覆盖。"
+            ],
+            "outcomes": [
+              "引用具体段落来支撑有明确适用范围的解读。",
+              "提出一个路线层面的测量指标，指出一项局限，并解释自己的观点如何变化。"
+            ],
+            "outline": [
+              "梳理咨询小组面对的选择，区分观测与推断。",
+              "比较对出行路线、时间和维护的假设。",
+              "用同伴提出的反例修订建议，并指出仍未解决的问题。"
+            ],
+            "questions1": [
+              "12°C 的观测结果说明了什么？还有什么没有测量？",
+              "你倾向的措施会先惠及哪些行人？"
+            ],
+            "questions2": [
+              "同伴让你重新考虑了什么？哪段原文支持你的修订？",
+              "一个夏天后，哪个测量指标可能改变你的建议？"
+            ],
+            "differences": [
+              "小组应如何权衡等候点急需的遮荫和更长路段的覆盖？",
+              "应改善最繁忙的路线，还是优先照顾选择最少的人？"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "objectives": [
+              "区分局部地表温度观测与整段行程的热暴露证据。",
+              "比较不同路线在首个夏天和更长时期的遮荫覆盖。"
+            ],
+            "outcomes": [
+              "引用具体段落来支撑有明确适用范围的解读。",
+              "提出一个路线层面的测量指标，指出一项局限，并解释自己的观点如何变化。"
+            ],
+            "outline": [
+              "梳理咨询小组面对的选择，区分观测与推断。",
+              "比较对出行路线、时间和维护的假设。",
+              "用同伴提出的反例修订建议，并指出仍未解决的问题。"
+            ],
+            "questions1": [
+              "12°C 的观测结果说明了什么？还有什么没有测量？",
+              "你倾向的措施会先惠及哪些行人？"
+            ],
+            "questions2": [
+              "同伴让你重新考虑了什么？哪段原文支持你的修订？",
+              "一个夏天后，哪个测量指标可能改变你的建议？"
+            ],
+            "differences": [
+              "小组应如何权衡等候点急需的遮荫和更长路段的覆盖？",
+              "应改善最繁忙的路线，还是优先照顾选择最少的人？"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Facilitator approved",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": true
+        }
+      ],
+      "submissions": [
+        {
+          "id": "S01",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "较凉的石块让我倾向在东门路线上种树。起初我把 12°C 的差值当成整段路更凉快的指标。",
+          "question": "多测几块铺路石，就能决定选哪一种方案吗？",
+          "reflection": "我把地表温度与整段行程直接联系起来，没有先分清两者描述的是什么。",
+          "refs": [
+            "P02"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S02",
+          "member": "m2",
+          "phase": 1,
+          "understanding": "我倾向在第一个夏天搭建遮荫棚。南门的遮荫棚或许能惠及东门人流统计遗漏的行人。",
+          "question": "在出行高峰时段，哪些人使用南门？",
+          "reflection": "我起初只看人流量，后来发现人流统计也会受到原本就避开某条路线的人影响。",
+          "refs": [
+            "P03",
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S03",
+          "member": "m3",
+          "phase": 1,
+          "understanding": "我倾向种树，因为成熟树木的树荫能覆盖更长的路段，也能提供栖息地。",
+          "question": "多少时间之后，才会有足够多的树成活？",
+          "reflection": "我更关注树木成熟时的情形，忽略了下一个夏天行人的体验。",
+          "refs": [
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S04",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "P02 只支持局部地表温度的比较。要判断整段路是否更凉快，我会先记录两条路线上行人在阳光直射下的步行和等待时间。",
+          "question": "早晨和下午的测量能反映课间出行吗？",
+          "reflection": "证据提示让我用行程层面的指标替代单一的温度数据。",
+          "refs": [
+            "P02",
+            "P05"
+          ],
+          "at": "2027-01-08T10:00:00Z",
+          "previous": "S01"
+        },
+        {
+          "id": "S05",
+          "member": "m1",
+          "phase": 2,
+          "understanding": "利奥关于路线的意见让我增加了针对最难更换路线的指标。在测完两条路线前，我先不决定支持哪项措施。",
+          "question": "在太阳下站着等候和走路，应该分别赋予多大的权重？",
+          "reflection": "我从倾向种树转为先测量，再根据结果决定。",
+          "refs": [
+            "P02",
+            "P03",
+            "P05"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S06",
+          "member": "m2",
+          "phase": 2,
+          "understanding": "艾莎对时间尺度的分析让我加上了复查日期。如果访谈显示南门行人需要长时间等待，我仍优先考虑第一个夏天的遮荫棚。",
+          "question": "这些等候点真的在那些行人经常停留的地方吗？",
+          "reflection": "我保留了原来的偏好，但加上了访谈和后续复查这两个条件。",
+          "refs": [
+            "P03",
+            "P05",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S07",
+          "member": "m3",
+          "phase": 2,
+          "understanding": "利奥指出有些人无法推迟出行，所以临时遮荫很重要。如果学校有经费保障树木成活和维护，我仍倾向把种树作为后续投入。",
+          "question": "树木成活率达到多少会改变长期选择？",
+          "reflection": "除了栖息地和更长的遮荫范围，我也把短期降温纳入考虑。",
+          "refs": [
+            "P03",
+            "P04",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        }
+      ],
+      "feedback": {
+        "S01": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "你的比较以 12°C 的结果为中心。要验证温差是否来自遮荫，你会控制哪些条件？",
+                  "refs": [
+                    "P02"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "对照地表测量和行程指标。早晨和下午各记录什么，才足以支持一个范围更明确的热暴露判断？",
+                  "refs": [
+                    "P02",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S02": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "假设最繁忙的入口更凉快了，但走坡度较缓的南门路线的人仍晒一样久。这会挑战你方案中的哪项假设？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "你会问原本就避开东门的行人什么问题，来判断等候点的遮荫是否能改善其行程？",
+                  "refs": [
+                    "P03"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S03": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "你的偏好取决于树木日后能提供遮荫。你会用哪一个夏天比较方案？如果树未能成活，你的看法会如何变化？",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "第一个夏天出现什么情况，会让你在保留种树选项的同时加入临时遮荫？",
+                  "refs": [
+                    "P04",
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S05": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "在最难更换的路线上，你会如何比较等候时的日晒与步行时的日晒？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "选出一项可以在两条路线上比较的指标，并为两条路线安排相同的两个观测时段。",
+                  "refs": [
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S06": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "南门行人提供什么信息，你才会重新考虑遮荫棚的位置？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "现在写下一条复查标准，以便在第一个夏天过后应用同一标准。",
+                  "refs": [
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S07": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "哪些有关维护费用或树木成活的证据，会让你推迟扩大种植规模？",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Counterexample",
+                  "text": "假设临时遮荫减少了平均日晒时间，但最难更换的路线毫无改善。你的短期和长期方案会如何调整？",
+                  "refs": [
+                    "P04",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ]
+      },
+      "posts": [
+        {
+          "id": "D01",
+          "member": "m2",
+          "phase": 1,
+          "target": "S01",
+          "text": "可以一起测量坡度更缓的路线吗？东门统计可能漏掉本来就避开它的行人。",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D02",
+          "member": "m3",
+          "phase": 1,
+          "target": "S02",
+          "text": "第一个夏天的遮荫确实重要。你会设个复查日期，看看较短的遮荫棚能否覆盖足够长的行程吗？",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D03",
+          "member": "m2",
+          "phase": 1,
+          "target": "S03",
+          "text": "我认同成熟树木的价值。可是在树长大前，不能推迟出行的人有什么短期选择？",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D04",
+          "member": "m1",
+          "phase": 2,
+          "target": "S06",
+          "text": "在确定遮荫棚具体位置之前，可以先测量南门的等待时间吗？",
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ],
+      "reports": [
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "小组的测量讨论从单一的地表观测，转向比较两条路线中步行和等候时的日晒暴露。",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "首个夏天的可达性和更长期的遮荫覆盖各有侧重。小组保留了有条件地支持遮荫棚、后续种树，以及先测量再决定这三种观点。",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "陈玛雅希望在选择措施前，先测量两条路线上哪些人会在阳光下暴露，以及暴露多久。",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "如果访谈显示南门行人在拟议地点要等很久，利奥仍主张在第一个夏天搭建遮荫棚。",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "艾莎支持临时遮荫。如果学校能负担树木成活和维护费用，她倾向后续种树。",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "陈玛雅起初根据较凉的石块倾向种树。她后来改用日晒时长作为指标，并在看到利奥的回复后纳入最难更换的路线。",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "艾莎提出覆盖整段行程的问题后，利奥为原先的遮荫棚偏好加上了南门访谈与复查日期这两个条件。",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "利奥问到不能延迟的行程后，艾莎保留长期种树的理由，并加上了临时遮荫的安排。",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "南门行人实际在哪里等候？如何比较等候和步行时的日晒暴露？",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "什么样的树木成活率和维护成本会改变长期选择？",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "早晨和下午分别重复观测两条路线，并访谈路线选择有限的行人。一个夏天后，根据已公布的标准重新评估优先次序。",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "小组的测量讨论从单一的地表观测，转向比较两条路线中步行和等候时的日晒暴露。",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "首个夏天的可达性和更长期的遮荫覆盖各有侧重。小组保留了有条件地支持遮荫棚、后续种树，以及先测量再决定这三种观点。",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "陈玛雅希望在选择措施前，先测量两条路线上哪些人会在阳光下暴露，以及暴露多久。",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "如果访谈显示南门行人在拟议地点要等很久，利奥仍主张在第一个夏天搭建遮荫棚。",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "艾莎支持临时遮荫。如果学校能负担树木成活和维护费用，她倾向后续种树。",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "陈玛雅起初根据较凉的石块倾向种树。她后来改用日晒时长作为指标，并在看到利奥的回复后纳入最难更换的路线。",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "艾莎提出覆盖整段行程的问题后，利奥为原先的遮荫棚偏好加上了南门访谈与复查日期这两个条件。",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "利奥问到不能延迟的行程后，艾莎保留长期种树的理由，并加上了临时遮荫的安排。",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "南门行人实际在哪里等候？如何比较等候和步行时的日晒暴露？",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "什么样的树木成活率和维护成本会改变长期选择？",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "早晨和下午分别重复观测两条路线，并访谈路线选择有限的行人。一个夏天后，根据已公布的标准重新评估优先次序。",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Facilitator reviewed",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": true
+        }
+      ],
+      "transitions": [
+        {
+          "phase": 1,
+          "at": "2027-01-07T09:00:00Z"
+        },
+        {
+          "phase": 2,
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "phase": 3,
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ]
+    },
+    "zh-Hant": {
+      "name": "未來校園閱讀小組",
+      "theme": "氣候適應與校園公平",
+      "title": "上課路上如何更涼快",
+      "rights": "為本原型編寫的原創虛構教學案例。可依 CC BY 4.0 再利用，請註明來源為閱讀工作室原型。",
+      "passages": [
+        {
+          "id": "P01",
+          "heading": "校園面臨的選擇",
+          "text": "夏日午後，從東門走到山嶺大學的教學樓，總覺得比實際路程更遠。學生反映路上太熱後，諮詢小組獲得了一筆經費，第一年只能選擇一項措施：沿東門路線種樹，或在兩個繁忙的等候點搭建遮蔭棚。小組需要說明誰會受益，以及在決定是否長期投入前要測量什麼。"
+        },
+        {
+          "id": "P02",
+          "heading": "初次測量說明了什麼",
+          "text": "一個晴朗的午後，學生小組測量了兩塊鋪路石的表面溫度。現有樹蔭下的石塊比陽光直射處的石塊低 12°C。小組沒有測量空氣溫度，也未記錄行人在日曬下停留多久。這個結果說明兩個測量地點的表面溫度不同，但仍無法判斷任一方案能在多大程度上降低整段行程的熱暴露。"
+        },
+        {
+          "id": "P03",
+          "heading": "誰有條件繞路？",
+          "text": "校園地圖顯示，東門是最繁忙的步行入口。無障礙事務辦公室指出，一些輪椅使用者和體力有限的學生從南門進入，因為那條路的坡度更緩。東門的人流統計能反映最繁忙路線的狀況，卻遺漏了原本就避開它的人。一名學生還指出，即便繞行路段有樹蔭，課間也可能來不及走完。"
+        },
+        {
+          "id": "P04",
+          "heading": "第一個夏天還是第五個夏天？",
+          "text": "如果地基能及時完工，遮蔭棚可在第一個夏天提供遮蔭。它們只覆蓋特定地點，且需要定期維修。剛種下的樹遮蔭有限，紮根期間需要澆水。成熟的樹木可能遮護更長的路段，也能提供生物棲息地。目前的預算比較只算了建造或種植成本，尚未計入五年的維護費用，也沒有考慮部分樹木可能無法成活的風險。"
+        },
+        {
+          "id": "P05",
+          "heading": "如何衡量成效？",
+          "text": "小組提出三個指標：所有行程的平均遮蔭水平、最難更換的路線在陽光下暴露的時間，以及因炎熱而放棄出行的人數。某方案可能改善第一項，但其餘兩項毫無變化。小組建議在早晨和下午分別測量兩條路線，並對難以改變路線的行人進行簡短訪談。"
+        },
+        {
+          "id": "P06",
+          "heading": "給決定設定複查日期",
+          "text": "小組尚未選定措施。它可以先公佈決策標準，並在一個夏天后複查。複查能幫助判斷首項措施是否照顧了選擇最少的行人，以及下一輪投入是否有必要彌補覆蓋缺口。本案例中尚未進行任何後續測量或訪談。"
+        }
+      ],
+      "members": [
+        {
+          "id": "m1",
+          "name": "陳瑪雅",
+          "goal": "區分地表溫度證據與人體熱暴露證據。",
+          "knowledge": "掌握基礎統計和對照比較方法。",
+          "expectation": "希望擬出可說明依據的測量方案。",
+          "lens": "證據與測量"
+        },
+        {
+          "id": "m2",
+          "name": "利奧·馬丁",
+          "goal": "評估路線選擇和行動能力如何影響受益人群。",
+          "knowledge": "瞭解校園無障礙路線地圖。",
+          "expectation": "希望識別人流統計遺漏了哪些人的體驗。",
+          "lens": "無障礙與公平"
+        },
+        {
+          "id": "m3",
+          "name": "艾莎·拉赫曼",
+          "goal": "在不確定條件下比較短期緩解與長期收益。",
+          "knowledge": "瞭解城市生態和樹木成活的基本條件。",
+          "expectation": "希望明確評估期限與維護成本之間的取捨。",
+          "lens": "城市生態與時間尺度"
+        }
+      ],
+      "simulated": true,
+      "phase": 3,
+      "plans": [
+        {
+          "data": {
+            "objectives": [
+              "區分局部地表溫度觀測與整段行程的熱暴露證據。",
+              "比較不同路線在首個夏天和更長時期的遮蔭覆蓋。"
+            ],
+            "outcomes": [
+              "引用具體段落來支撐有明確適用範圍的解讀。",
+              "提出一個路線層面的測量指標，指出一項侷限，並解釋自己的觀點如何變化。"
+            ],
+            "outline": [
+              "梳理諮詢小組面對的選擇，區分觀測與推斷。",
+              "比較對出行路線、時間和維護的假設。",
+              "用同伴提出的反例修訂建議，並指出仍未解決的問題。"
+            ],
+            "questions1": [
+              "12°C 的觀測結果說明了什麼？還有什麼沒有測量？",
+              "你傾向的措施會先惠及哪些行人？"
+            ],
+            "questions2": [
+              "同伴讓你重新考慮了什麼？哪段原文支持你的修訂？",
+              "一個夏天后，哪個測量指標可能改變你的建議？"
+            ],
+            "differences": [
+              "小組應如何權衡等候點急需的遮蔭和更長路段的覆蓋？",
+              "應改善最繁忙的路線，還是優先照顧選擇最少的人？"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "objectives": [
+              "區分局部地表溫度觀測與整段行程的熱暴露證據。",
+              "比較不同路線在首個夏天和更長時期的遮蔭覆蓋。"
+            ],
+            "outcomes": [
+              "引用具體段落來支撐有明確適用範圍的解讀。",
+              "提出一個路線層面的測量指標，指出一項侷限，並解釋自己的觀點如何變化。"
+            ],
+            "outline": [
+              "梳理諮詢小組面對的選擇，區分觀測與推斷。",
+              "比較對出行路線、時間和維護的假設。",
+              "用同伴提出的反例修訂建議，並指出仍未解決的問題。"
+            ],
+            "questions1": [
+              "12°C 的觀測結果說明了什麼？還有什麼沒有測量？",
+              "你傾向的措施會先惠及哪些行人？"
+            ],
+            "questions2": [
+              "同伴讓你重新考慮了什麼？哪段原文支持你的修訂？",
+              "一個夏天后，哪個測量指標可能改變你的建議？"
+            ],
+            "differences": [
+              "小組應如何權衡等候點急需的遮蔭和更長路段的覆蓋？",
+              "應改善最繁忙的路線，還是優先照顧選擇最少的人？"
+            ],
+            "sources": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06"
+            ]
+          },
+          "origin": "Facilitator approved",
+          "at": "2027-01-07T09:00:00Z",
+          "approved": true
+        }
+      ],
+      "submissions": [
+        {
+          "id": "S01",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "較涼的石塊讓我傾向在東門路線上種樹。起初我把 12°C 的差值當成整段路更涼快的指標。",
+          "question": "多測幾塊鋪路石，就能決定選哪一種方案嗎？",
+          "reflection": "我把地表溫度與整段行程直接聯繫起來，沒有先分清兩者描述的是什麼。",
+          "refs": [
+            "P02"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S02",
+          "member": "m2",
+          "phase": 1,
+          "understanding": "我傾向在第一個夏天搭建遮蔭棚。南門的遮蔭棚或許能惠及東門人流統計遺漏的行人。",
+          "question": "在出行高峰時段，哪些人使用南門？",
+          "reflection": "我起初只看人流量，後來發現人流統計也會受到原本就避開某條路線的人影響。",
+          "refs": [
+            "P03",
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S03",
+          "member": "m3",
+          "phase": 1,
+          "understanding": "我傾向種樹，因為成熟樹木的樹蔭能覆蓋更長的路段，也能提供棲息地。",
+          "question": "多少時間之後，才會有足夠多的樹成活？",
+          "reflection": "我更關注樹木成熟時的情形，忽略了下一個夏天行人的體驗。",
+          "refs": [
+            "P04"
+          ],
+          "at": "2027-01-07T09:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S04",
+          "member": "m1",
+          "phase": 1,
+          "understanding": "P02 只支持局部地表溫度的比較。要判斷整段路是否更涼快，我會先記錄兩條路線上行人在陽光直射下的步行和等待時間。",
+          "question": "早晨和下午的測量能反映課間出行嗎？",
+          "reflection": "證據提示讓我用行程層面的指標替代單一的溫度數據。",
+          "refs": [
+            "P02",
+            "P05"
+          ],
+          "at": "2027-01-08T10:00:00Z",
+          "previous": "S01"
+        },
+        {
+          "id": "S05",
+          "member": "m1",
+          "phase": 2,
+          "understanding": "利奧關於路線的意見讓我增加了針對最難更換路線的指標。在測完兩條路線前，我先不決定支持哪項措施。",
+          "question": "在太陽下站著等候和走路，應該分別賦予多大的權重？",
+          "reflection": "我從傾向種樹轉為先測量，再根據結果決定。",
+          "refs": [
+            "P02",
+            "P03",
+            "P05"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S06",
+          "member": "m2",
+          "phase": 2,
+          "understanding": "艾莎對時間尺度的分析讓我加上了複查日期。如果訪談顯示南門行人需要長時間等待，我仍優先考慮第一個夏天的遮蔭棚。",
+          "question": "這些等候點真的在那些行人經常停留的地方嗎？",
+          "reflection": "我保留了原來的偏好，但加上了訪談和後續複查這兩個條件。",
+          "refs": [
+            "P03",
+            "P05",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        },
+        {
+          "id": "S07",
+          "member": "m3",
+          "phase": 2,
+          "understanding": "利奧指出有些人無法推遲出行，所以臨時遮蔭很重要。如果學校有經費保障樹木成活和維護，我仍傾向把種樹作為後續投入。",
+          "question": "樹木成活率達到多少會改變長期選擇？",
+          "reflection": "除了棲息地和更長的遮蔭範圍，我也把短期降溫納入考慮。",
+          "refs": [
+            "P03",
+            "P04",
+            "P06"
+          ],
+          "at": "2027-01-09T11:00:00Z",
+          "previous": null
+        }
+      ],
+      "feedback": {
+        "S01": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "你的比較以 12°C 的結果為中心。要驗證溫差是否來自遮蔭，你會控制哪些條件？",
+                  "refs": [
+                    "P02"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "對照地表測量和行程指標。早晨和下午各記錄什麼，才足以支持一個範圍更明確的熱暴露判斷？",
+                  "refs": [
+                    "P02",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S02": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "假設最繁忙的入口更涼快了，但走坡度較緩的南門路線的人仍曬一樣久。這會挑戰你方案中的哪項假設？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "你會問原本就避開東門的行人什麼問題，來判斷等候點的遮蔭是否能改善其行程？",
+                  "refs": [
+                    "P03"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S03": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "你的偏好取決於樹木日後能提供遮蔭。你會用哪一個夏天比較方案？如果樹未能成活，你的看法會如何變化？",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "第一個夏天出現什麼情況，會讓你在保留種樹選項的同時加入臨時遮蔭？",
+                  "refs": [
+                    "P04",
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-07T09:00:00Z"
+          }
+        ],
+        "S05": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "在最難更換的路線上，你會如何比較等候時的日曬與步行時的日曬？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Evidence prompt",
+                  "text": "選出一項可以在兩條路線上比較的指標，併為兩條路線安排相同的兩個觀測時段。",
+                  "refs": [
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S06": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "南門行人提供什麼信息，你才會重新考慮遮蔭棚的位置？",
+                  "refs": [
+                    "P03",
+                    "P05"
+                  ]
+                },
+                {
+                  "kind": "Extension",
+                  "text": "現在寫下一條複查標準，以便在第一個夏天過後應用同一標準。",
+                  "refs": [
+                    "P06"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ],
+        "S07": [
+          {
+            "data": {
+              "items": [
+                {
+                  "kind": "Probing question",
+                  "text": "哪些有關維護費用或樹木成活的證據，會讓你推遲擴大種植規模？",
+                  "refs": [
+                    "P04"
+                  ]
+                },
+                {
+                  "kind": "Counterexample",
+                  "text": "假設臨時遮蔭減少了平均日曬時間，但最難更換的路線毫無改善。你的短期和長期方案會如何調整？",
+                  "refs": [
+                    "P04",
+                    "P05"
+                  ]
+                }
+              ]
+            },
+            "origin": "Demo AI · simulated",
+            "at": "2027-01-09T11:00:00Z"
+          }
+        ]
+      },
+      "posts": [
+        {
+          "id": "D01",
+          "member": "m2",
+          "phase": 1,
+          "target": "S01",
+          "text": "可以一起測量坡度更緩的路線嗎？東門統計可能漏掉本來就避開它的行人。",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D02",
+          "member": "m3",
+          "phase": 1,
+          "target": "S02",
+          "text": "第一個夏天的遮蔭確實重要。你會設個複查日期，看看較短的遮蔭棚能否覆蓋足夠長的行程嗎？",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D03",
+          "member": "m2",
+          "phase": 1,
+          "target": "S03",
+          "text": "我認同成熟樹木的價值。可是在樹長大前，不能推遲出行的人有什麼短期選擇？",
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "id": "D04",
+          "member": "m1",
+          "phase": 2,
+          "target": "S06",
+          "text": "在確定遮蔭棚具體位置之前，可以先測量南門的等待時間嗎？",
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ],
+      "reports": [
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "小組的測量討論從單一的地表觀測，轉向比較兩條路線中步行和等候時的日曬暴露。",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "首個夏天的可達性和更長期的遮蔭覆蓋各有側重。小組保留了有條件地支持遮蔭棚、後續種樹，以及先測量再決定這三種觀點。",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "陳瑪雅希望在選擇措施前，先測量兩條路線上哪些人會在陽光下暴露，以及暴露多久。",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "如果訪談顯示南門行人在擬議地點要等很久，利奧仍主張在第一個夏天搭建遮蔭棚。",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "艾莎支持臨時遮蔭。如果學校能負擔樹木成活和維護費用，她傾向後續種樹。",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "陳瑪雅起初根據較涼的石塊傾向種樹。她後來改用日曬時長作為指標，並在看到利奧的回覆後納入最難更換的路線。",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "艾莎提出覆蓋整段行程的問題後，利奧為原先的遮蔭棚偏好加上了南門訪談與複查日期這兩個條件。",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "利奧問到不能延遲的行程後，艾莎保留長期種樹的理由，並加上了臨時遮蔭的安排。",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "南門行人實際在哪裡等候？如何比較等候和步行時的日曬暴露？",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "什麼樣的樹木成活率和維護成本會改變長期選擇？",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "早晨和下午分別重複觀測兩條路線，並訪談路線選擇有限的行人。一個夏天后，根據已公佈的標準重新評估優先次序。",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Demo AI · simulated",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": false
+        },
+        {
+          "data": {
+            "findings": [
+              {
+                "text": "小組的測量討論從單一的地表觀測，轉向比較兩條路線中步行和等候時的日曬暴露。",
+                "refs": [
+                  "P02",
+                  "P05",
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "text": "首個夏天的可達性和更長期的遮蔭覆蓋各有側重。小組保留了有條件地支持遮蔭棚、後續種樹，以及先測量再決定這三種觀點。",
+                "refs": [
+                  "P03",
+                  "P04",
+                  "S05",
+                  "S06",
+                  "S07"
+                ]
+              }
+            ],
+            "perspectives": [
+              {
+                "member": "m1",
+                "text": "陳瑪雅希望在選擇措施前，先測量兩條路線上哪些人會在陽光下暴露，以及暴露多久。",
+                "refs": [
+                  "S05",
+                  "P05"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "如果訪談顯示南門行人在擬議地點要等很久，利奧仍主張在第一個夏天搭建遮蔭棚。",
+                "refs": [
+                  "S06",
+                  "P03",
+                  "D04"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "艾莎支持臨時遮蔭。如果學校能負擔樹木成活和維護費用，她傾向後續種樹。",
+                "refs": [
+                  "S07",
+                  "P04",
+                  "D03"
+                ]
+              }
+            ],
+            "changes": [
+              {
+                "member": "m1",
+                "text": "陳瑪雅起初根據較涼的石塊傾向種樹。她後來改用日曬時長作為指標，並在看到利奧的回覆後納入最難更換的路線。",
+                "refs": [
+                  "S01",
+                  "S04",
+                  "S05",
+                  "D01"
+                ]
+              },
+              {
+                "member": "m2",
+                "text": "艾莎提出覆蓋整段行程的問題後，利奧為原先的遮蔭棚偏好加上了南門訪談與複查日期這兩個條件。",
+                "refs": [
+                  "S02",
+                  "S06",
+                  "D02"
+                ]
+              },
+              {
+                "member": "m3",
+                "text": "利奧問到不能延遲的行程後，艾莎保留長期種樹的理由，並加上了臨時遮蔭的安排。",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "D03"
+                ]
+              }
+            ],
+            "questions": [
+              {
+                "text": "南門行人實際在哪裡等候？如何比較等候和步行時的日曬暴露？",
+                "refs": [
+                  "S05",
+                  "S06",
+                  "D04",
+                  "P05"
+                ]
+              },
+              {
+                "text": "什麼樣的樹木成活率和維護成本會改變長期選擇？",
+                "refs": [
+                  "S03",
+                  "S07",
+                  "P04"
+                ]
+              }
+            ],
+            "directions": [
+              {
+                "text": "早晨和下午分別重複觀測兩條路線，並訪談路線選擇有限的行人。一個夏天后，根據已公佈的標準重新評估優先次序。",
+                "refs": [
+                  "P05",
+                  "P06",
+                  "D02",
+                  "S06"
+                ]
+              }
+            ]
+          },
+          "origin": "Facilitator reviewed",
+          "at": "2027-01-09T11:00:00Z",
+          "approved": true
+        }
+      ],
+      "transitions": [
+        {
+          "phase": 1,
+          "at": "2027-01-07T09:00:00Z"
+        },
+        {
+          "phase": 2,
+          "at": "2027-01-08T10:00:00Z"
+        },
+        {
+          "phase": 3,
+          "at": "2027-01-09T11:00:00Z"
+        }
+      ]
+    }
+  },
+  "plan": {
+    "en": {
+      "objectives": [
+        "Distinguish a localized temperature observation from evidence of whole-trip exposure.",
+        "Compare the first-summer and longer-term distribution of shade across routes."
+      ],
+      "outcomes": [
+        "Cite a specific paragraph to support a bounded interpretation.",
+        "Propose a route-level measure, acknowledge one limitation and explain a change of view."
+      ],
+      "outline": [
+        "Map the panel's decision and distinguish observations from inferences.",
+        "Compare route access, timing and maintenance assumptions.",
+        "Use a peer's counterexample to revise a recommendation and identify what remains unknown."
+      ],
+      "questions1": [
+        "What does the 12°C observation establish, and what remains unmeasured?",
+        "Which travelers would your preferred intervention reach first?"
+      ],
+      "questions2": [
+        "What did a peer make you reconsider, and which passage supports your revision?",
+        "Which measure could change your recommendation after one summer?"
+      ],
+      "differences": [
+        "How should the panel weigh urgent shade at waiting points against longer-range coverage?",
+        "Should it optimize the busiest route or prioritize people with the fewest alternatives?"
+      ],
+      "sources": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    "zh-Hans": {
+      "objectives": [
+        "区分局部地表温度观测与整段行程的热暴露证据。",
+        "比较不同路线在首个夏天和更长时期的遮荫覆盖。"
+      ],
+      "outcomes": [
+        "引用具体段落来支撑有明确适用范围的解读。",
+        "提出一个路线层面的测量指标，指出一项局限，并解释自己的观点如何变化。"
+      ],
+      "outline": [
+        "梳理咨询小组面对的选择，区分观测与推断。",
+        "比较对出行路线、时间和维护的假设。",
+        "用同伴提出的反例修订建议，并指出仍未解决的问题。"
+      ],
+      "questions1": [
+        "12°C 的观测结果说明了什么？还有什么没有测量？",
+        "你倾向的措施会先惠及哪些行人？"
+      ],
+      "questions2": [
+        "同伴让你重新考虑了什么？哪段原文支持你的修订？",
+        "一个夏天后，哪个测量指标可能改变你的建议？"
+      ],
+      "differences": [
+        "小组应如何权衡等候点急需的遮荫和更长路段的覆盖？",
+        "应改善最繁忙的路线，还是优先照顾选择最少的人？"
+      ],
+      "sources": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    },
+    "zh-Hant": {
+      "objectives": [
+        "區分局部地表溫度觀測與整段行程的熱暴露證據。",
+        "比較不同路線在首個夏天和更長時期的遮蔭覆蓋。"
+      ],
+      "outcomes": [
+        "引用具體段落來支撐有明確適用範圍的解讀。",
+        "提出一個路線層面的測量指標，指出一項侷限，並解釋自己的觀點如何變化。"
+      ],
+      "outline": [
+        "梳理諮詢小組面對的選擇，區分觀測與推斷。",
+        "比較對出行路線、時間和維護的假設。",
+        "用同伴提出的反例修訂建議，並指出仍未解決的問題。"
+      ],
+      "questions1": [
+        "12°C 的觀測結果說明了什麼？還有什麼沒有測量？",
+        "你傾向的措施會先惠及哪些行人？"
+      ],
+      "questions2": [
+        "同伴讓你重新考慮了什麼？哪段原文支持你的修訂？",
+        "一個夏天后，哪個測量指標可能改變你的建議？"
+      ],
+      "differences": [
+        "小組應如何權衡等候點急需的遮蔭和更長路段的覆蓋？",
+        "應改善最繁忙的路線，還是優先照顧選擇最少的人？"
+      ],
+      "sources": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ]
+    }
+  },
+  "angles": {
+    "P01": [
+      "Which assumption makes a one-intervention budget decisive in your interpretation?",
+      "Trace who each option serves first and name the trade-off your own claim relies on."
+    ],
+    "P02": [
+      "What would have to be measured before you could extend the surface observation to someone's entire trip?",
+      "Underline the unit and conditions of the comparison, then make one narrower claim."
+    ],
+    "P03": [
+      "Whose trip could be missing from the East Gate count, and how would including it change your reading?",
+      "Compare a traveler who can detour and a traveler who needs the gentler route."
+    ],
+    "P04": [
+      "Which part of your recommendation might change if you evaluate the first summer and the fifth summer separately?",
+      "List one maintenance or establishment assumption that would change your preference."
+    ],
+    "P05": [
+      "When could the average improve while your chosen traveler sees no benefit?",
+      "Choose two of the three measures and describe an observation that would distinguish them."
+    ],
+    "P06": [
+      "What result after one summer would make you revise your preferred option?",
+      "Separate the proposed review from the results it could eventually yield."
+    ]
+  },
+  "keywords": {
+    "P01": [
+      "budget",
+      "decision",
+      "funding"
+    ],
+    "P02": [
+      "paving",
+      "surface",
+      "temperature"
+    ],
+    "P03": [
+      "gate",
+      "detour",
+      "access",
+      "waiting points"
+    ],
+    "P04": [
+      "survival",
+      "establish",
+      "maintenance",
+      "fifth summer"
+    ],
+    "P05": [
+      "measure",
+      "afternoon",
+      "walking",
+      "standing"
+    ],
+    "P06": [
+      "review",
+      "follow-up",
+      "after one summer"
+    ]
+  },
+  "cjkKeywords": {
+    "P01": [
+      "经费",
+      "經費",
+      "预算",
+      "預算",
+      "决策",
+      "決策"
+    ],
+    "P02": [
+      "铺路石",
+      "鋪路石",
+      "地表",
+      "温度",
+      "溫度"
+    ],
+    "P03": [
+      "南门",
+      "南門",
+      "东门",
+      "東門",
+      "绕路",
+      "繞路",
+      "等候点",
+      "等候點"
+    ],
+    "P04": [
+      "成活",
+      "维护",
+      "維護",
+      "扎根",
+      "第五个夏天",
+      "第五個夏天"
+    ],
+    "P05": [
+      "测量",
+      "測量",
+      "下午",
+      "步行",
+      "站着",
+      "站著"
+    ],
+    "P06": [
+      "复查",
+      "複查",
+      "覆查",
+      "后续",
+      "後續",
+      "一个夏天后",
+      "一個夏天後"
+    ]
+  },
+  "reportSections": {
+    "findings": "Main reading findings",
+    "perspectives": "Member perspectives",
+    "changes": "Changes after discussion",
+    "questions": "Open questions",
+    "directions": "Further exploration"
+  },
+  "phases": {
+    "0": "Planning",
+    "1": "Initial reading",
+    "2": "Post-discussion reflection",
+    "3": "Cycle complete"
+  }
+}
