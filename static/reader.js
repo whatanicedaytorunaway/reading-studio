@@ -148,33 +148,27 @@ async function api(op, data = {}) {
   if (["post", "join", "task", "report"].includes(op)) save("groups", groups);
   return g;
 }
-const art = `<svg class="art" viewBox="0 0 340 178" aria-hidden="true" fill="none">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbe7ff"/><stop offset="1" stop-color="#f5f8ff"/></linearGradient></defs>
-<circle cx="170" cy="95" r="87" fill="url(#sky)"/>
-<circle cx="228" cy="46" r="20" fill="#ffc474"/>
-<ellipse cx="170" cy="155" rx="141" ry="7" fill="#dce4f8"/>
-<path d="M43 95 Q121 75 170 107 Q222 76 297 95 L311 145 Q237 132 179 155 H161 Q103 134 29 145Z" fill="#315ce6" stroke="#254abe" stroke-width="3"/>
-<g stroke="#294581" stroke-width="2" stroke-linejoin="round">
-${[false, true]
-  .map(
-    (f) => `<g transform="${f ? "translate(340) scale(-1 1)" : ""}">
-<path fill="#ecf3ff" d="M57 83L39 139Q106 127 170 151V99Z"/>
-<path fill="white" d="M69 53L50 130Q116 118 170 150V82Q131 48 69 53Z"/>
-<path stroke="#a2b6e9" d="M73 74Q117 71 154 94 M71 85Q114 82 154 104 M68 96Q114 93 154 114 M66 107Q105 104 128 114"/>
-</g>`,
-  )
-  .join("")}</g>
-<path stroke="#ffc474" stroke-width="7" d="M187 104Q220 86 251 88"/>
-<path d="M123 59Q133 61 141 65V113L131 100L121 105Z" fill="#3964e5"/>
-<path stroke="#5276dc" stroke-width="2.4" stroke-linecap="round" d="M54 34v16m-8-8h16M286 56v11m-5-6h10M169 53V36m-10 23-10-10m30 10 10-10"/>
-</svg>`;
+// The family of curves joins along a common fold. No external artwork.
+function folio() {
+  const paths = Array.from({ length: 76 }, (_, i) => {
+    const t = i / 75,
+      f = Math.sin(t * Math.PI);
+    const x = 380 + 245 * t,
+      y = 560 - 165 * t - 88 * f;
+    return `<path d="M ${104 + 28 * t + 120 * t * t} ${340 + 430 * t}
+ C ${290 + 180 * t} ${195 + 450 * t} ${x - 124} ${y - 120 + 25 * t} ${x} ${y}
+ C ${x + 85} ${y - 255 + 195 * t} ${604 + 276 * t} ${52 + 403 * t} ${1010 + 140 * t} ${110 + 500 * t}"/>`;
+  }).join("");
+  return `<svg class="folio" aria-hidden="true" viewBox="0 0 960 900" fill="none">
+ <defs><linearGradient id="thread" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b2c5f2"/><stop offset=".33" stop-color="#214fe1"/><stop offset=".72" stop-color="#385bd3"/><stop offset="1" stop-color="#a4bcfa"/></linearGradient></defs>
+ <g stroke="url(#thread)" stroke-width="1.08">${paths}</g></svg>`;
+}
 const topics = [
   "STEM 学生如何备考？",
   "行为描述如何改变意图判断？",
   "代理指标何时失效？",
 ];
-const logo =
-  '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path fill="#3059df" d="M1 5Q9 4 14 9V26Q9 21 1 22ZM29 5Q21 4 16 9V26Q21 21 29 22Z"/><path fill="#ffaa40" d="M21 3h5v12l-2-2-3 2Z"/></svg>';
+const logo = `<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="currentColor"><path d="M1 9 10 5V31L1 35ZM13 6 22 2V28L13 32ZM25 9 34 5V31L25 35Z"/></svg>`;
 function recordCard(g, i) {
   const k = [teacher ? "teacher" : "student", g.code || g.doc.id].join("/");
   const pos = read(k + "/pos", {}),
@@ -193,7 +187,15 @@ const icon = (d) =>
 actions.home = () => {
   document.title = "Reading Studio · 共读";
   history.replaceState(null, "", location.pathname);
-  main.innerHTML = `<div class="landing">${art}<h1>Reading Studio</h1><p>读论文，和 AI 一起核对证据，在讨论中修正自己的理解。</p><div class="row">${btn("student", icon("M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7") + "我是学生<span>→</span>", "primary")}${btn("teacher", icon("M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14") + "我是老师<span>→</span>")}</div></div>`;
+  const arrow = icon("M4 12h16m-7-7 7 7-7 7");
+  main.innerHTML = `<div class="landing">${folio()}<div class="intro">
+    ${logo}
+    <h1>Reading Studio</h1>
+    <p>借助 AI 研读论文，回到原文核对证据，<br>在同伴讨论中修正自己的理解。</p>
+    <div class="roles">
+    ${btn("student", "我是学生" + arrow, "primary")}
+    ${btn("teacher", "我是老师" + arrow)}
+    </div></div></div>`;
 };
 actions.student = () => {
   teacher = false;
@@ -205,7 +207,7 @@ actions.teacher = () => {
 };
 const heading = () => (teacher ? "我的小组" : "我的阅读");
 const header = (title) =>
-  `<header>${title ? btn("back", "‹ " + heading(), "link") : '<div class="brand">' + logo + "Reading Studio</div>"}<strong>${esc(title)}</strong>${btn("settings", "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</header>`;
+  `<header>${title ? btn("back", icon("M20 12H4m7-7-7 7 7 7") + heading(), "link") : '<div class="brand">' + logo + "Reading Studio</div>"}<strong>${esc(title)}</strong>${btn("settings", "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</header>`;
 actions.settings = async () => {
   const s = live ? await api("settings") : {};
   modal(
@@ -790,7 +792,7 @@ function keep(body, q, reflect = false) {
   notes.unshift(note);
   if (state.edit != null) {
     state.edit++;
-    if (data().contexts.笔记) data().contexts.笔记.edit=state.edit;
+    if (data().contexts.笔记) data().contexts.笔记.edit = state.edit;
     storeState();
   }
   reader?.refreshMarks();
