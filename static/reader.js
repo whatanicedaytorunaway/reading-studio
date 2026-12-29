@@ -61,7 +61,7 @@ document.addEventListener("click", async (ev) => {
     notice(e.message);
   } finally {
     delete b.dataset.pending;
-    if (act === "tab" && ev.detail === 0) $("aside nav .active")?.focus();
+    if (act === "tab" && ev.detail === 0) $(".rail .active")?.focus();
   }
 });
 function modal(title, body) {
@@ -172,18 +172,61 @@ const logo = `<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"
 function recordCard(g, i) {
   const k = [teacher ? "teacher" : "student", g.code || g.doc.id].join("/");
   const pos = read(k + "/pos", {}),
+    work = read(k + "/work", {}),
     count = read(k).length;
-  const draft = Object.values(read(k + "/work", {}).drafts || {}).some((x) =>
-    x?.trim(),
-  );
+  const draft = ["笔记", "讨论"].find((t) => work.drafts?.[t]?.trim());
+  const progress = teacher
+    ? [
+        g.members.length + " 位成员",
+        new Set(
+          g.posts
+            .filter((p) => ["观点", "修订"].includes(p.kind))
+            .map((p) => p.author),
+        ).size + " 人提交",
+        pending(g).length + " 条待审阅",
+      ]
+    : [
+        pos.page ? "上次读到第 " + pos.page + " 页" : "未开始",
+        count + " 条记录",
+        draft ? draft + "草稿" : "",
+      ];
   return btn(
     "open:" + i,
-    `<small>${g.code ? esc(g.name) : "个人阅读"}</small><h3>${esc(g.doc.title)}</h3>${g.code ? `<p>${esc(g.task)}</p>` : ""}<div class="resume"><small>${[pos.page ? "上次读到第 " + pos.page + " 页" : "尚未翻页", count + " 条记录", draft ? "有草稿" : ""].filter(Boolean).join("　·　")}</small><span>${teacher ? "管理小组" : "继续阅读"} →</span></div>`,
-    "card",
+    `<span class="docIcon">${glyph(g.code ? "小组" : "导读")}</span><span class="recText"><small>${teacher ? "阅读小组" : g.code ? esc(g.name) : "个人阅读"}</small><strong>${esc(teacher ? g.name : g.doc.title)}</strong>${teacher ? `<span class="subTitle">${esc(g.doc.title)}</span>` : ""}<span class="recMeta">${progress.filter(Boolean).join("　·　")}</span></span><span class="continue">${teacher ? "管理小组" : "继续阅读"} ${glyph("arrow")}</span>`,
+    "record",
   );
 }
+function pending(g) {
+  const handled = new Set(
+    g.posts.filter((p) => ["审阅", "修订"].includes(p.kind)).map((p) => p.ref),
+  );
+  return g.posts.flatMap((p, i) =>
+    ["观点", "修订"].includes(p.kind) && !handled.has(i + 1) ? [i + 1] : [],
+  );
+}
+const glyph = (k) =>
+  icon(
+    {
+      导读: "M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",
+      笔记: "M19 13v7H4V5h7M9 15l1-4 9-9 3 3-9 9z",
+      小组: "M2 20v-2a6 5 0 0112 0v2M5 7a3 3 0 106 0 3 3 0 10-6 0M15 4a3 3 0 010 6m1 3q6 0 6 7",
+      "问 AI":
+        "M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3ZM19 2v6m-3-3h6",
+      讨论: "M4 4H20Q22 4 22 6V16Q22 18 20 18H10L4 22V18Q2 18 2 16V6Q2 4 4 4ZM7 9h10M7 13h6",
+      成果: "M5 3H15L20 8V21H5ZM14 3V9H20M9 13H16M9 17H14",
+      查原文: "M17 10a7 7 0 11-14 0 7 7 0 1114 0ZM15 15l6 6",
+      arrow: "M4 12h16m-7-7 7 7-7 7",
+      plus: "M12 4v16M4 12h16",
+      expand: "M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6",
+      close: "M5 5l14 14M19 5 5 19",
+      nav: "M4 5h16M4 12h16M4 19h16",
+      mark: "M6 3H18V21L12 17 6 21Z",
+      settings:
+        "M3 7h9m4 0h5M3 17h4m4 0h10M16 7a2 2 0 11-4 0 2 2 0 114 0M11 17a2 2 0 11-4 0 2 2 0 114 0",
+    }[k],
+  );
 const icon = (d) =>
-  `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  `<svg aria-hidden="true" stroke-linecap="round" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="${d}"/></svg>`;
 actions.home = () => {
   document.title = "Reading Studio · 共读";
   history.replaceState(null, "", location.pathname);
@@ -207,7 +250,18 @@ actions.teacher = () => {
 };
 const heading = () => (teacher ? "我的小组" : "我的阅读");
 const header = (title) =>
-  `<header>${title ? btn("back", icon("M20 12H4m7-7-7 7 7 7") + heading(), "link") : '<div class="brand">' + logo + "Reading Studio</div>"}<strong>${esc(title)}</strong>${btn("settings", "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</header>`;
+  `<header class="${title ? "readerHead" : "deskHead"}">${title ? `<button data-act="back" class="link crumb" aria-label="返回${heading()}">${logo}${icon("M20 12H4m7-7-7 7 7 7").replace("<svg", '<svg class="backArrow"')}<span>${heading()}</span></button>` + `<button class="paperName" data-act="paperInfo" title="${esc(title)}">${esc(title)}</button>` : '<div class="brand">' + logo + 'Reading Studio</div><span class="roleName">' + (teacher ? "教师端" : "学生端") + "</span>"}<div class="headActions">${btn("settings", glyph("settings") + "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</div></header>`;
+actions.paperInfo = async () => {
+  const ctx = state,
+    info = ctx.guide
+      ? (await catalog()).find((x) => x.id === item.doc.id)
+      : null;
+  if (ctx !== state) return;
+  modal(
+    "阅读材料",
+    `<h3>${esc(item.doc.title)}</h3>${info ? `<p>${esc(info.authors)}</p><p>${esc(info.journal)} · ${info.year}</p><small>DOI ${esc(info.doi)}</small>` : ""}<p>${reader?.count || state.pages.length} 页</p>${taskLine()}`,
+  );
+};
 actions.settings = async () => {
   const s = live ? await api("settings") : {};
   modal(
@@ -229,8 +283,11 @@ actions.back = () => {
 async function dashboard() {
   document.title = heading() + " · Reading Studio";
   const controls =
-    btn("choose", teacher ? "创建阅读小组" : "开始个人阅读", "primary") +
-    (teacher ? "" : btn("join", "加入小组"));
+    btn(
+      "choose",
+      glyph("plus") + (teacher ? "创建阅读小组" : "开始个人阅读"),
+      "primary",
+    ) + (teacher ? "" : btn("join", glyph("小组") + "加入小组"));
   const list = (await api("list")).filter((g) =>
     teacher ? !live || g.teacher : g.me,
   );
@@ -239,7 +296,26 @@ async function dashboard() {
   rooms = teacher ? list : [...read("solo"), ...list];
   main.innerHTML =
     header("") +
-    `<section><nav><h1>${heading()}</h1>${rooms.length ? '<div class="row">' + controls + "</div>" : ""}</nav>${rooms.length ? rooms.map(recordCard).join("") : `<div class="empty"><div class="emptyIcon">${icon(teacher ? "M2 21v-2a6 6 0 0112 0v2M4 7a4 4 0 108 0 4 4 0 10-8 0M18 7v8m-4-4h8" : "M4 2h12l4 4v16H4ZM8 9h8m-8 4h8m-8 4h5")}</div><h2>${teacher ? "还没有阅读小组" : "还没有阅读记录"}</h2><p>${teacher ? (live ? "选一份材料，写下任务，再邀请学生共读。" : "选一份材料，写下任务，在这台设备上试用师生共读。") : "上传 PDF 自己读，或用老师发来的小组码加入共读。"}</p><div class="row">${controls}</div></div>`}</section>`;
+    `<section class="desk ${rooms.length ? "" : "empty"}">
+ <div class="deskHero">${folio()}<div><h1>${heading()}</h1>
+ <p>${rooms.length ? (teacher ? "查看各组进度，跟进学生的观点与修订。" : "打开一篇论文，继续上次的阅读。") : teacher ? (live ? "选择论文，布置阅读任务，邀请学生一起讨论。" : "选择论文、设置任务，在当前浏览器体验师生共读。") : "上传 PDF 开始研读，或加入老师的阅读小组。"}</p>
+ <div class="deskActions">${controls}</div></div></div>
+ ${rooms.length ? `<div class="collection"><div class="collectionBar"><h2>${teacher ? "阅读小组" : "阅读记录"} <small>${rooms.length}</small></h2><label>${glyph("查原文")}<input type="search" id="libraryQuery" aria-label="搜索阅读记录" placeholder="${teacher ? "搜索小组或论文" : "搜索论文或小组"}"></label></div><div id="records"></div></div>` : ""}</section>`;
+  if (rooms.length) {
+    const filter = () => {
+      const term = $("#libraryQuery").value.trim().toLowerCase();
+      $("#records").innerHTML =
+        rooms
+          .map((g, i) =>
+            [g.name, g.doc.title].join(" ").toLowerCase().includes(term)
+              ? recordCard(g, i)
+              : "",
+          )
+          .join("") || "<p>没有匹配的记录，请换个关键词。</p>";
+    };
+    $("#libraryQuery").oninput = filter;
+    filter();
+  }
 }
 actions.open = (i) => work(rooms[i]);
 actions.choose = () => {
@@ -455,17 +531,18 @@ async function work(g, startWithQA = false) {
   quote = data().contexts[tab]?.quote || null;
   main.innerHTML =
     header(g.doc.title) +
-    `<div class="work"><div id="pdf">正在打开材料…</div><div id="split" title="拖动调整侧栏"></div><aside></aside><div id="outline" hidden></div><div id="tools" hidden></div></div>`;
+    `<div class="work"><div id="pdf">正在打开材料…</div><div id="split" title="拖动调整侧栏"></div><nav class="rail" aria-label="阅读工具"></nav><aside id="panel"></aside><div id="outline" hidden></div><div id="tools" hidden></div></div>`;
   $("#split").onpointerdown = (e) => {
     e.target.setPointerCapture(e.pointerId);
     e.target.onpointermove = (v) =>
       $(".work").style.setProperty(
         "--side",
-        Math.max(335, Math.min(innerWidth * 0.5, innerWidth - v.clientX)) +
+        Math.max(335, Math.min(innerWidth * 0.5, innerWidth - v.clientX - 74)) +
           "px",
       );
     e.target.onlostpointercapture = () => (e.target.onpointermove = null);
   };
+  $("#split").ondblclick = () => $(".work").style.removeProperty("--side");
   panel();
   if (hasShelf()) {
     fetch("./static/answers.json?v=2")
@@ -480,10 +557,11 @@ async function work(g, startWithQA = false) {
         if (state === ctx && tab === "问 AI") panel();
       });
   }
-  const { openFlow } = await import("./flow.js?v=12");
+  const { openFlow } = await import("./flow.js?v=14");
   if (ctx !== state) return;
   try {
     const flow = await openFlow($("#pdf"), g.doc.id, {
+      glyph,
       saved: ctx.pos,
       hide: hideTools,
       warn: notice,
@@ -540,6 +618,7 @@ async function work(g, startWithQA = false) {
           );
       },
       thread(ids) {
+        ctx.queue = false;
         ctx.filter = ids;
         switchTo("讨论");
         $("#stream")?.scrollIntoView({ block: "nearest" });
@@ -552,6 +631,7 @@ async function work(g, startWithQA = false) {
         const positionKey = key() + "/pos";
         ctx.savePos = setTimeout(() => save(positionKey, p), 110);
         star();
+        if (prev !== p.page) syncPage();
         if (
           prev !== p.page &&
           tab === "问 AI" &&
@@ -590,8 +670,13 @@ document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest("#tools")) hideTools();
 });
 function star() {
-  if ($("#star"))
-    $("#star").textContent = data().marks.includes(state.pos.page) ? "★" : "☆";
+  const b = $("#star");
+  if (!b) return;
+  const marked = data().marks.includes(state.pos.page);
+  if (b.getAttribute("aria-pressed") === String(marked)) return;
+  b.setAttribute("aria-pressed", marked);
+  b.title = marked ? "取消书签" : "收藏本页";
+  b.setAttribute("aria-label", b.title);
 }
 actions.bookmark = () => {
   const n = state.pos.page,
@@ -606,11 +691,23 @@ actions.prev = () => reader.show(state.pos.page - 1);
 actions.next = () => reader.show(state.pos.page + 1);
 actions.less = () => reader.zoom(-0.2);
 actions.more = () => reader.zoom(0.2);
+actions.fit = () => reader?.zoom(1 - (state.pos.zoom || 1));
 actions.focus = () => {
-  $("#focus").textContent = $(".work").classList.toggle("focus")
-    ? "退出专注"
-    : "专注";
+  const full = $(".work").classList.toggle("focus");
+  $("#focus").innerHTML =
+    glyph(full ? "close" : "expand") +
+    "<span>" +
+    (full ? "退出专注" : "专注") +
+    "</span>";
+  $("#focus").setAttribute("aria-label", full ? "退出专注" : "专注阅读");
 };
+function expand(on) {
+  $(".work").classList.toggle("expanded", on);
+  const b = $("[data-act=expand]");
+  b.setAttribute("aria-expanded", String(on));
+  b.innerHTML = glyph(on ? "close" : "expand") + (on ? "返回原文" : "展开");
+}
+actions.expand = () => expand(!$(".work.expanded"));
 actions.jump = (n, b) => {
   if (!reader) {
     notice("正在打开 PDF，请稍后再定位。");
@@ -628,6 +725,7 @@ actions.jump = (n, b) => {
       );
     }
   }
+  if ($(".work.expanded")) expand(false);
   reader.show(+n, b?.dataset.text);
   if (innerWidth <= 740) $("#pdf").scrollIntoView();
 };
@@ -643,12 +741,14 @@ document.addEventListener("keydown", (e) => {
     if (!$("#outline").hidden) {
       $("#outline").hidden = true;
       $(".pdf-controls [data-act=nav]")?.focus();
-    } else if ($(".work.focus")) actions.focus();
+    } else if ($(".work.expanded")) expand(false);
+    else if ($(".work.focus")) actions.focus();
   }
   if (
     (e.metaKey || e.ctrlKey) &&
     e.key.toLowerCase() === "f" &&
     reader &&
+    !$(".work.expanded") &&
     !e.target.closest("textarea,input,aside")
   ) {
     e.preventDefault();
@@ -820,9 +920,9 @@ function guide() {
     start = txt.search(/abstract|摘要/i);
   return (
     taskLine() +
-    `<h3>从哪里开始读？</h3><p>${esc(g?.brief || (!pages.length ? "正在提取文本…" : txt ? txt.slice(Math.max(0, start), Math.max(0, start) + 340) : "没有可提取的文字，可用书签和笔记阅读。"))}</p><small>${g ? "编辑导读" : "首页原文节选"}</small>
- ${hasShelf() ? btn("tab:问 AI", "体验 AI 论文问答 →", "openShelf") : ""}<h4>阅读路线</h4><div class="chips">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
- ${[...new Set(routes[idx].filter(Boolean))].map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}
+    `<div class="brief"><small>${g ? "研究问题" : "首页原文节选"}</small><p>${esc(g?.brief || (!pages.length ? "正在提取文本…" : txt ? txt.slice(Math.max(0, start), Math.max(0, start) + 340) : "没有可提取的文字，可用书签和笔记阅读。"))}</p></div>
+ ${hasShelf() ? btn("tab:问 AI", "查看 8 个论文问答 →", "openShelf") : ""}<h4>阅读路线</h4><div class="chips routes">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
+ <div class="stops">${[...new Set(routes[idx].filter(Boolean))].map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}</div>
  <h4>${g ? "核心概念" : "文中高频词"}</h4>${(state.terms || g?.terms || []).map((t, i) => btn("term:" + i, esc(t), "term")).join("")}
  <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${!live ? "" : btn("overview", "AI 梳理全文", "link")}`
   );
@@ -873,19 +973,36 @@ function panel() {
     "问 AI": chat,
     成果: results,
   };
-  side.innerHTML =
-    `<nav>${tabs.map((t) => btn("tab:" + t, t === "问 AI" && !live && !hasShelf() ? "查原文" : t, t === tab ? "active" : "")).join("")}</nav>` +
-    render[tab]();
-  side
-    .querySelectorAll("nav button")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", b.classList.contains("active")),
-    );
+  const label = (t) => (t === "问 AI" && !live && !hasShelf() ? "查原文" : t);
+  const rail = $(".rail");
+  if (!rail.children.length)
+    rail.innerHTML = tabs
+      .map((t) =>
+        btn("tab:" + t, glyph(label(t)) + "<span>" + label(t) + "</span>"),
+      )
+      .join("");
+  for (const b of rail.children) {
+    const active = b.dataset.act === "tab:" + tab;
+    b.setAttribute("aria-pressed", String(active));
+    b.classList.toggle("active", active);
+  }
+  const title = {
+    导读: "论文导读",
+    "问 AI": hasShelf() ? "论文问答" : live ? "AI 助读" : "查找原文",
+    讨论: teacher ? "讨论与审阅" : "小组讨论",
+    笔记: "我的笔记",
+    小组: "小组管理",
+    成果: teacher ? "小组成果" : "阅读成果",
+  }[tab];
+  side.setAttribute("aria-label", title);
+  side.innerHTML = `<div class="panelHead"><h2>${title}</h2>${btn("expand", "", "link")}</div><div class="panelBody">${render[tab]()}</div>`;
+  expand(!!$(".work.expanded"));
   if (data().prompts?.[tab] && $("#draft") && quote)
     $("#draft").insertAdjacentHTML(
       "beforebegin",
       `<p class="promptLine">${esc(data().prompts[tab])}</p>`,
     );
+  syncPage();
   side.scrollTop = scroll;
   if ($("#draft"))
     $("#draft").oninput = (e) => {
@@ -950,7 +1067,7 @@ function readingShelf() {
   const entry = shelf()[state.active],
     chosen = state.related;
   const history = data().chat;
-  const heading = `<div class="shelfTitle"><strong>论文问答</strong>${entry ? btn("shelf", "全部 8 问", "link") : "<small>8 个问题</small>"}</div>`;
+  const heading = `<div class="shelfTitle"><strong>${entry ? "已读 " + history.filter((x) => x.prepared != null).length + " / " + shelf().length : "按问题阅读"}</strong>${entry ? btn("shelf", "全部 8 问", "link") : "<small>8 个问题</small>"}</div>`;
   const search = `<div class="sampleSearch"><input id="draft" type="search" aria-label="搜索预生成问题或原文" placeholder="输入问题或关键词" value="${esc(drafts[tab])}">${btn("submit", "查找", "primary")}</div>`;
   const note =
     '<small class="origin">以下回答由 AI 根据论文预先生成。输入问题可匹配已有问答或查找原文。</small>';
@@ -1099,7 +1216,7 @@ actions.localFind = async () => {
 };
 function chat() {
   if (!live && (!hasShelf() || state.loadError))
-    return `<h3>查找原文</h3><p>${state.loadError ? "论文问答暂时无法加载。" : "公开版的 AI 问答仅适用于三篇测试论文。"}输入论文中的词句，点击页码回到原文。</p><div class="sampleSearch"><input id="draft" type="search" aria-label="原文关键词" placeholder="输入原文关键词" value="${esc(drafts[tab])}">${btn("submit", "查找", "primary")}</div>${state.found ? `<small>找到 ${state.found.length} 页</small>` + state.found.map(excerpt).join("") : ""}`;
+    return `<p>${state.loadError ? "论文问答暂时无法加载。" : "公开版的 AI 问答仅适用于三篇测试论文。"}输入论文中的词句，点击页码回到原文。</p><div class="sampleSearch"><input id="draft" type="search" aria-label="原文关键词" placeholder="输入原文关键词" value="${esc(drafts[tab])}">${btn("submit", "查找", "primary")}</div>${state.found ? `<small>找到 ${state.found.length} 页</small>` + state.found.map(excerpt).join("") : ""}`;
   if (hasShelf() && !state.loadError) return readingShelf();
   const scope =
     state.scope === "选文" && !quote
@@ -1232,18 +1349,50 @@ async function ask(mode, question, only = false) {
 }
 actions.findRefs = () =>
   ask(null, check(val("draft"), "请输入一个问题或关键词。"), true);
+function syncPage() {
+  const page = state.pos.page;
+  if (tab === "导读") {
+    const stops = Array.from(document.querySelectorAll(".stops .chapter"));
+    const pageOf = (b) => Number(b.dataset.act.split(":")[1]);
+    const current = Math.max(...stops.map(pageOf).filter((n) => n <= page));
+    for (const b of stops)
+      b.setAttribute(
+        "aria-current",
+        pageOf(b) === current ? "location" : "false",
+      );
+  }
+  if (tab === "笔记" && $("#noteFilter")) {
+    const f = $("#noteFilter");
+    f.textContent = labelPage(page);
+    f.setAttribute("aria-pressed", !!state.pageOnly);
+    $("#allNotes").setAttribute("aria-pressed", !state.pageOnly);
+    let visible = 0;
+    for (const node of document.querySelectorAll("article[data-note-page]")) {
+      node.hidden = !!state.pageOnly && Number(node.dataset.notePage) !== page;
+      if (!node.hidden) visible++;
+    }
+    $("#noNotes").hidden = visible > 0;
+    $("#noNotes").textContent = state.pageOnly
+      ? "本页还没有标注。拖选原文即可添加。"
+      : "保存的笔记、高亮和反思会显示在这里。";
+  }
+}
+actions.notesView = (v) => {
+  state.pageOnly = v === "page";
+  syncPage();
+};
 function notebook() {
   return (
     `${quote ? excerpt(quote) + btn("clear", "移除选文", "link") : "<p>选取原文，或直接记录想法。</p>"}
  ${box("draft", "这段话改变了你的哪一个判断？", drafts[tab])}
  ${btn("submit", state.edit != null ? "保存修订" : "保存笔记", "primary")}${state.edit != null ? btn("cancelEdit", "取消", "link") : ""}
- <h3>个人记录 · ${notes.length}</h3><small>只保存在此浏览器</small>` +
+ <div class="noteBar"><button id="allNotes" data-act="notesView:all">全部 · ${notes.length}</button><button id="noteFilter" data-act="notesView:page">本页</button></div><small>仅保存在当前浏览器</small><p id="noNotes" hidden></p>` +
     notes
       .map(
         (
           n,
           i,
-        ) => `<article>${n.reflect ? "<b>反思</b>" : ""}${excerpt(n)}<div class="prose">${esc(n.body)}</div>
+        ) => `<article data-note-page="${n.page || 0}">${n.reflect ? "<b>反思</b>" : ""}${excerpt(n)}<div class="prose">${esc(n.body)}</div>
  ${!live && !hasShelf() ? "" : btn("check:" + i, hasShelf() ? "对照问答" : "检查观点", "link")}${btn("edit:" + i, "修订", "link")}${item.code && n.text ? btn("discuss:" + i, "带到讨论", "link") : ""}
  ${n.history?.length ? `<details><summary>之前的版本</summary>${n.history.map((v) => excerpt(v) + esc(v.body)).join("<hr>")}</details>` : ""}</article>`,
       )
@@ -1306,10 +1455,10 @@ function discussion() {
  ${reply ? `<p>${state.revise ? "修订" : "回复"} #${reply} · ${esc(all[reply - 1].author)} ${btn("reply:0", "取消", "link")}</p>` : ""}
  ${box("draft", teacher ? "提出一个值得讨论的问题…" : reply ? "回应同伴，或解释你为何改变看法…" : "拖选一句原文，再写下你的判断…", drafts[tab])}
  ${btn("submit", label, "primary")}${btn("refresh", "刷新", "link")}${btn("compare", "对比观点", "link")}
- <div id="stream">${ids ? btn("all", "查看全部讨论", "link") : ""}${empty ? "<p>还没有同伴提交</p>" : ""}
+ <div id="stream">${ids ? (state.queue ? "<b>待审阅 · " + ids.length + "</b>" : "") + btn("all", "查看全部讨论", "link") : ""}${empty ? "<p>还没有同伴提交</p>" : ""}
  ${all
    .map((p, i) =>
-     ids && !ids.includes(i + 1) && !ids.includes(p.ref)
+     ids && !ids.includes(i + 1) && (state.queue || !ids.includes(p.ref))
        ? ""
        : `<article><b>#${i + 1}　${esc(p.author)}</b> <small>${p.sample ? "模拟 · " : ""}${p.kind} ${p.ref ? "#" + p.ref : ""}</small>${excerpt(p)}<div class="prose">${esc(p.body)}</div>${btn("reply:" + (i + 1), teacher ? "审阅" : "回应", "link")}${mine(p) && ["观点", "修订"].includes(p.kind) ? btn("revise:" + (i + 1), "修订观点", "link") + (!live && !hasShelf() ? "" : btn("critique:" + (i + 1), hasShelf() ? "对照问答" : "检查观点", "link")) : ""}</article>`,
    )
@@ -1371,6 +1520,7 @@ actions.refresh = async () => {
     g = await api("get", { code: item.code });
   if (ctx !== state) return;
   item = g;
+  if (state.queue && state.filter) state.filter = pending(item);
   reader?.refreshMarks();
   panel();
   notice("已刷新");
@@ -1382,6 +1532,7 @@ actions.submit = async () => {
       ? actions.localFind()
       : ask(null, body);
   if (tab === "笔记") {
+    if (quote?.page !== state.pos.page) state.pageOnly = false;
     if (state.edit != null) {
       const n = notes[state.edit],
         { history = [], ...old } = n;
@@ -1431,7 +1582,8 @@ async function publish(kind, body) {
   item = g;
   if (kind === "反思") data().reflection = "";
   else drafts["讨论"] = "";
-  state.filter = null;
+  state.filter =
+    state.queue && state.filter && pending(g).length ? pending(g) : null;
   if (kind !== "反思") {
     state.revise = false;
     reply = quote = null;
@@ -1446,9 +1598,14 @@ async function publish(kind, body) {
 }
 function groupInfo() {
   const count = new Set(views().map((p) => p.author)).size;
-  return `<h3>${live ? "邀请学生" : "在本机体验加入"}</h3><div class="task">小组码　<strong id="invite">${item.code}</strong> ${btn("copy", "复制", "link")}</div><small>${live ? scope : "复制小组码，在同一浏览器返回首页，选择「我是学生」→「加入小组」，用这个码替换体验码。其他设备无法加入。"}</small>
- ${taskLine()}${btn("task", "设计任务", "link")}${btn("refresh", "刷新进度", "link")}
- <h3>提交进度${item.members.length ? ` · ${count} / ${item.members.length} 人提交观点` : ""}</h3>
+  const queue = pending(item);
+  return `<div class="groupTitle"><h3>${esc(item.name)}</h3>${btn("refresh", "刷新进度", "link")}</div>
+  <div class="stats"><div><b>${item.members.length}</b>组员</div><div><b>${count}</b>已提交</div><div><b>${queue.length}</b>待审阅</div></div>
+  ${queue.length ? btn("pending", "审阅待处理观点 →", "openShelf") : ""}
+  <div class="invite"><span>小组码</span><strong id="invite">${item.code}</strong>${btn("copy", "复制", "link")}</div>
+  <small>${live ? scope : "仅限当前浏览器。复制小组码，从首页进入学生端，在「加入小组」中替换体验码。"}</small>
+  <div class="groupTitle"><h4>阅读任务</h4>${btn("task", "编辑任务", "link")}</div><p>${esc(item.task)}</p>
+  <h4>提交进度${item.members.length ? ` · ${count} / ${item.members.length} 人提交观点` : ""}</h4>
  ${
    item.members
      .map((n) => {
@@ -1459,6 +1616,13 @@ function groupInfo() {
  }
  ${btn("tab:讨论", "查看讨论与审阅 →", "link")}${btn("analyze", "分析课堂讨论", "link")}`;
 }
+actions.pending = () => {
+  if (!teacher) return;
+  state.queue = true;
+  state.filter = pending(item);
+  switchTo("讨论");
+  $("#stream").scrollIntoView({ block: "start" });
+};
 actions.copy = async () => {
   await navigator.clipboard.writeText(item.code);
   notice("已复制小组码");

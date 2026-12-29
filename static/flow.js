@@ -26,10 +26,10 @@ export async function openFlow(root, id, h) {
     observer,
     timer;
   root.innerHTML = `<div class="pdf-controls">
- <button data-act="nav" title="目录、书签与搜索">☰ 目录</button>
+ <button data-act="nav" aria-label="目录、书签与搜索" title="目录、书签与搜索">${h.glyph("nav")}<span>目录</span></button>
  <div class="pdf-control-group"><button data-act="prev" aria-label="上一页">‹</button><input id="pdf-page-input" aria-label="页码" type="number" min="1" max="${count}" value="${current}"> / ${count} <button data-act="next" aria-label="下一页">›</button></div>
- <div class="pdf-control-group pdf-zoom"><button data-act="less" aria-label="缩小" aria-label="缩小">−</button><span id="scale"></span><button data-act="more" aria-label="放大" aria-label="放大">＋</button></div>
- <button data-act="bookmark" id="star" title="收藏本页">☆</button><button data-act="focus" id="focus">专注</button></div><div id="meter"></div><div class="pdf-scroll" tabindex="0" role="region" aria-label="PDF 原文" tabindex="0" role="region" aria-label="PDF 原文"></div>`;
+ <div class="pdf-control-group pdf-zoom"><button data-act="less" aria-label="缩小">−</button><button data-act="fit" id="scale" title="恢复适合宽度" ></button><button data-act="more" aria-label="放大">＋</button></div>
+ <button data-act="bookmark" id="star" title="收藏本页">${h.glyph("mark")}</button><button data-act="focus" id="focus" aria-label="专注阅读">${h.glyph("expand")}<span>专注</span></button></div><div id="meter"></div><div class="pdf-scroll" tabindex="0" role="region" aria-label="PDF 原文"></div>`;
   const sc = root.querySelector(".pdf-scroll"),
     input = root.querySelector("input");
   for (let n = 1; n <= count; n++) {
@@ -172,7 +172,12 @@ export async function openFlow(root, id, h) {
     }
     current = lo;
     if (document.activeElement !== input) input.value = current;
-    root.querySelector("#scale").textContent = Math.round(zoom * 100) + "%";
+    const scaleButton = root.querySelector("#scale");
+    scaleButton.textContent = Math.round(zoom * 100) + "%";
+    scaleButton.setAttribute(
+      "aria-label",
+      scaleButton.textContent + "，恢复适合宽度",
+    );
     root.querySelector("#meter").style.width = (current / count) * 100 + "%";
     h.position({
       page: current,
