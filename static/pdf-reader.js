@@ -315,3 +315,10 @@ export function mountReader(root, doc, callbacks = {}) {
     },
   };
 }
+
+export async function loadPaper(id){
+  if(!id.startsWith("local-"))return getDocument({...options,url:pdfUrl(id)}).promise
+  const record=await localFile(id)
+  if(!record)throw Error("当前浏览器找不到材料，请重新导入 PDF。")
+  return getDocument({...options,data:new Uint8Array(await record.file.arrayBuffer())}).promise
+}

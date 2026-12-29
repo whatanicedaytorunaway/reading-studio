@@ -563,3 +563,297 @@ dialog h3 {
     max-width: 120px;
   }
 }
+.work {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 5px var(
+      --side,
+      clamp(368px, 31vw, 500px)
+    );
+}
+#split {
+  cursor: col-resize;
+  touch-action: none;
+  background: #e5e9e6;
+}
+#split:hover {
+  background: #709185;
+}
+.work.focus {
+  grid-template-columns: 1fr;
+}
+.focus aside,
+.focus #split {
+  display: none;
+}
+.pdf-scroll {
+  display: block;
+  position: relative;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  background: #e6ebe7;
+}
+.pdf-sheet {
+  margin: 0 auto 16px;
+  flex: none;
+}
+.pdf-sheet:empty:before {
+  content: attr(data-page);
+  position: absolute;
+  inset: 40px;
+  text-align: center;
+  color: #b5bcb6;
+}
+#meter {
+  background: #b88036;
+  height: 3px;
+  flex-shrink: 0;
+}
+#focus {
+  margin-left: auto;
+}
+#star {
+  font-size: 20px;
+  color: #ad602b;
+}
+#outline {
+  position: absolute;
+  top: 48px;
+  left: 10px;
+  width: min(315px, 93vw);
+  max-height: 75dvh;
+  overflow: auto;
+  z-index: 5;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
+  box-shadow: 0 12px 55px #183c3425;
+}
+#outline nav {
+  justify-content: space-between;
+}
+#tools {
+  position: fixed;
+  z-index: 7;
+  padding: 5px;
+  background: #153f38;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #142d2644;
+  max-width: 98vw;
+}
+#tools button {
+  padding: 7px 9px;
+  font-size: 14px;
+  color: white;
+  background: transparent;
+  border: none;
+}
+#tools button:hover {
+  background: #38635a;
+}
+.flag {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  background: #216456;
+  color: white;
+  padding: 3px 6px;
+  font-size: 11px;
+  border-radius: 7px 0 0 7px;
+}
+.flag:hover {
+  background: #173b31;
+}
+.pdf-mark.peer {
+  background: #81b9dd44;
+  border-bottom: 2px solid #599fc3;
+}
+.chapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 10px 4px;
+  gap: 8px;
+}
+h4 {
+  margin: 17px 0 6px;
+}
+aside h3 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+aside p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+aside nav {
+  background: #fdfdf9;
+  padding: 12px 0;
+}
+aside nav button {
+  white-space: nowrap;
+}
+aside textarea {
+  padding: 12px;
+  font-size: 15px;
+}
+aside textarea:focus,
+input:focus {
+  outline: 2px solid #4f9384;
+  outline-offset: 1px;
+}
+aside details,
+dialog details {
+  font-size: 14px;
+  padding: 9px 0;
+}
+article {
+  white-space: normal;
+}
+.prose,
+.task p,
+#analysis {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term {
+  display: block;
+  border: none;
+  background: none;
+  padding: 4px 0;
+  font-size: 14px;
+  text-align: left;
+}
+.chips,
+.steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.chips button,
+.steps span,
+.cite {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.steps span {
+  background: #edf2ec;
+  border-radius: 5px;
+}
+.cite {
+  background: #e9f3ec;
+  color: #1d594b;
+  padding: 1px 6px;
+  margin: 2px;
+}
+#answer {
+  white-space: normal;
+}
+#summary {
+  min-height: 235px;
+}
+aside .primary {
+  font-size: 14px;
+  padding: 9px 14px;
+}
+aside article h4 {
+  margin: 6px 0;
+}
+@media (max-width: 740px) {
+  #split {
+    display: none;
+  }
+  .work.focus #pdf {
+    height: calc(100dvh - 58px);
+  }
+  .pdf-controls button {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+  .pdf-controls {
+    gap: 4px;
+  }
+  .pdf-controls input[type="number"] {
+    width: 34px;
+  }
+  #tools button {
+    font-size: 13px;
+    padding: 6px;
+  }
+  aside {
+    padding: 0 14px 36px;
+  }
+  #pdf {
+    min-height: 350px;
+  }
+  aside nav {
+    z-index: 3;
+  }
+}
+.flag {
+  right: -11px;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 3px 4px;
+  box-shadow: 0 2px 6px #1233;
+  user-select: none;
+}
+.pdf-scroll.dragging .flag {
+  pointer-events: none;
+}
+.pdf-sheet .textLayer {
+  user-select: text;
+}
+#tools button {
+  touch-action: manipulation;
+}
+#tools {
+  white-space: nowrap;
+  overflow: auto;
+}
+aside #answer blockquote {
+  max-height: 135px;
+}
+.answerRefs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+#printout {
+  display: none;
+}
+@media print {
+  body:has(#printout) > :not(#printout) {
+    display: none !important;
+  }
+  #printout {
+    display: block;
+    color: #222;
+    background: white;
+    font: 11pt/1.6 serif;
+    overflow-wrap: anywhere;
+  }
+  #printout p {
+    white-space: pre-wrap;
+    color: #222;
+    margin: 12pt 0;
+  }
+  #printout h1 {
+    font-size: 18pt;
+  }
+  #printout h2 {
+    font-size: 14pt;
+    margin-top: 16pt;
+    break-after: avoid;
+  }
+}
