@@ -394,7 +394,7 @@ async function work(g, startWithQA = false) {
   };
   panel();
   if (hasShelf()) {
-    fetch("./static/answers.json?v=1")
+    fetch("./static/answers.json?v=2")
       .then((r) => r.json())
       .then((pack) => {
         if (state !== ctx) return;
