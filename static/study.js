@@ -1,57 +1,61 @@
+import { L } from "./locale.js?v=16";
 export const guides = {
   "study-strategies": {
-    brief:
+    brief: L(
       "一堂简短的学习策略课，能让学生改变学习习惯吗？作者比较两个学年的前后问卷，再考察策略使用与课程成绩的关系。先分清行为改变与成绩变化。",
+    ),
     terms: [
-      "spacing · 间隔学习",
-      "self-testing · 自我测试",
-      "self-report · 自我报告",
+      L("spacing · 间隔学习"),
+      L("self-testing · 自我测试"),
+      L("self-report · 自我报告"),
     ],
     toc: [
-      [1, "摘要与背景"],
-      [4, "研究问题与方法"],
-      [7, "问卷结果"],
-      [9, "间隔学习 · 图 2"],
-      [11, "自我测试"],
-      [13, "课程成绩 · 表 5"],
-      [14, "讨论"],
-      [16, "研究局限"],
-      [18, "参考文献"],
+      [1, L("摘要与背景")],
+      [4, L("研究问题与方法")],
+      [7, L("问卷结果")],
+      [9, L("间隔学习 · 图 2")],
+      [11, L("自我测试")],
+      [13, L("课程成绩 · 表 5")],
+      [14, L("讨论")],
+      [16, L("研究局限")],
+      [18, L("参考文献")],
     ],
     route: [1, 4, 9, 14, 16],
   },
   intentionality: {
-    brief:
+    brief: L(
       "同一个动作，换一种描述会改变我们对行为意图的判断吗？五项研究比较具体动作与抽象目标，考察情境及心理状态的影响。",
+    ),
     terms: [
-      "intentionality · 意向性",
-      "motive · 动机",
-      "action identification · 行动识别",
+      L("intentionality · 意向性"),
+      L("motive · 动机"),
+      L("action identification · 行动识别"),
     ],
     toc: [
-      [1, "摘要与理论"],
-      [5, "实验方法"],
-      [8, "第二项研究"],
-      [12, "综合讨论"],
-      [16, "参考文献"],
+      [1, L("摘要与理论")],
+      [5, L("实验方法")],
+      [8, L("第二项研究")],
+      [12, L("综合讨论")],
+      [16, L("参考文献")],
     ],
     route: [1, 5, 8, 12],
   },
   "proxy-learning": {
-    brief:
+    brief: L(
       "当系统优化的代理指标无法反映用户真正关心的属性时，学习会失效吗？作者通过数学分析和强化学习模拟研究表征不完整的后果。",
+    ),
     terms: [
-      "proxy · 代理指标",
-      "representation · 表征",
-      "reinforcement learning · 强化学习",
+      L("proxy · 代理指标"),
+      L("representation · 表征"),
+      L("reinforcement learning · 强化学习"),
     ],
     toc: [
-      [1, "摘要与问题"],
-      [4, "公平性"],
-      [9, "数学模型"],
-      [22, "分析与模拟"],
-      [29, "讨论与结论"],
-      [31, "参考文献"],
+      [1, L("摘要与问题")],
+      [4, L("公平性")],
+      [9, L("数学模型")],
+      [22, L("分析与模拟")],
+      [29, L("讨论与结论")],
+      [31, L("参考文献")],
     ],
     route: [1, 9, 22, 29],
   },
@@ -147,6 +151,15 @@ export function terms(pages) {
     .map((r) => r[0]);
 }
 export function retrieve(pages, query, mode, q, page) {
+  // Keep the original search words and add variants for bilingual retrieval.
+  const variants = query.replace(
+    /[隨機組績測試結論間隔響實驗圖標徵為調查樣學習]/g,
+    (c) =>
+      "随机组绩测试结论间隔响实验图标征为调查样学习"[
+        "隨機組績測試結論間隔響實驗圖標徵為調查樣學習".indexOf(c)
+      ],
+  );
+  if (variants !== query) query += " " + variants;
   const result = [],
     pool = [];
   function add(r) {
@@ -186,7 +199,7 @@ export function retrieve(pages, query, mode, q, page) {
       ? Array.from(w.slice(1), (_, i) => w.slice(i, i + 2))
       : [w],
   );
-  const ref = query.match(/(table|fig(?:ure)?|图|表)\s*(\d+)/i);
+  const ref = query.match(/(table|fig(?:ure)?|图|圖|表)\s*(\d+)/i);
   for (const [i, p] of pages.entries()) {
     if (mode === "本页" && i + 1 !== page) continue;
     for (let j = 0; j < p.length; j += 500) {
@@ -234,8 +247,16 @@ export function retrieve(pages, query, mode, q, page) {
         score += 10;
       if (/自我测试|自测|self-test/.test(query) && /self-? ?test/.test(s))
         score += 6;
-      if (/随机|分组/.test(query) && /randomly assign/.test(s)) score += 18;
-      if (/随机|分组/.test(query) && /did not randomly/.test(s)) score += 8;
+      if (
+        /随机|分组|random assignment|randomly assigned/i.test(query) &&
+        /randomly assign/.test(s)
+      )
+        score += 18;
+      if (
+        /随机|分组|random assignment|randomly assigned/i.test(query) &&
+        /did not randomly/.test(s)
+      )
+        score += 8;
       if ((s.match(/\d/g) || []).length > 75) score -= 12;
       if (j === 0 && i === 0) score += 0.2;
       pool.push({ score, text, page: i + 1 });

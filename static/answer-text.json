@@ -1,0 +1,392 @@
+{
+ "study-strategies": [
+  [
+   {
+    "question": "Did the intervention change habits or improve grades?",
+    "answer": "The authors ask whether students reported using the recommended strategies and whether these habits went with higher grades. [E1] In year two, maintaining self-testing correlated with better grades. Students reporting a new strategy only at the end did not show that same advantage. [E2]",
+    "think": "How would you report the behavior and grade results separately?",
+    "kind": "Overview",
+    "tags": "研究目的 核心结论 主要发现 研究问题 总结 干预效果 贡献 overview Overview"
+   },
+   {
+    "question": "干預改變了學習習慣，還是提高了成績？",
+    "answer": "這篇論文追問了兩件事。學生聽過學習策略建議後，會不會在問卷裡報告使用這些策略？使用策略的學生，課程成績是否也更好？[E1]\n\n兩者的結果不能合併成“講一次課就能提分”。例如，第二學年持續自測與成績正相關，但只在課末報告新採用策略的學生，沒有表現出同樣的成績優勢。[E2]",
+    "think": "如果你要向老師彙報，能否分別用一句話描述行為結果和成績結果？",
+    "kind": "概覽",
+    "tags": "研究目的 核心結論 主要發現 研究問題 總結 干預效果 貢獻 overview"
+   }
+  ],
+  [
+   {
+    "question": "How does spacing differ from self-testing?",
+    "answer": "Spacing is about **when** you study. Spread three sessions over different days. Self-testing is about **how** you practice. Close the book, answer a question and check your answer. [E1][E2] Daily rereading can be spaced without retrieval, while a single night of practice questions can include retrieval without spacing.",
+    "think": "Which habit did you use last week?",
+    "kind": "Concept",
+    "tags": "spacing self-testing self testing 间隔复习 集中学习 自测 术语 Concept"
+   },
+   {
+    "question": "間隔學習和自我測試有什麼區別？",
+    "answer": "間隔學習問的是**什麼時候學**，例如把三次練習分到不同天。自我測試問的是**怎樣練**，例如合上書回答一道題，再核對答案。論文用問卷區分了分散和集中學習，也介紹了用簡答題練習的研究。[E1][E2]\n\n一個人可以每天重讀課本，卻從不自測。也可以考前一晚刷完所有練習題，做了自測卻沒有分散時間。",
+    "think": "請設計一個既包含間隔學習又包含自測的三天計劃。",
+    "kind": "概念",
+    "tags": "spacing self-testing self testing 間隔複習 集中學習 自測 術語"
+   }
+  ],
+  [
+   {
+    "question": "How did the sections differ?",
+    "answer": "In spring 2016 and 2017, an author taught the intervention section and other instructors taught two comparison sections. [E1] The intervention also included weekly reminders. [E2] This comparison cannot isolate a single lesson from the instructor and reminders.",
+    "think": "What would you hold constant in a follow-up study?",
+    "kind": "Method",
+    "tags": "实验设计 研究方法 样本 课程 对照 干预措施 实验组 procedure methods Method"
+   },
+   {
+    "question": "實驗班與對照班究竟差在哪？",
+    "answer": "研究跟蹤了 2016 和 2017 兩個春季學期。每個學年都有三個分班，干預班由一名研究作者授課，兩個對照班由其他教師授課。[E1]\n\n干預還包括每週提醒。對照班沒有討論這些推薦習慣。[E2] 因此，若要單獨估計“一次講解”的作用，現有比較不足以區分講解、提醒和任課教師的影響。",
+    "think": "如果只能增加一個對照條件，你會讓哪組學生收到每週提醒？",
+    "kind": "方法",
+    "tags": "實驗設計 研究方法 樣本 課程 對照 干預措施 實驗組 procedure methods"
+   }
+  ],
+  [
+   {
+    "question": "Do Figures 2 and 3 show the same effect?",
+    "answer": "Figure 2 shows a significant difference in spacing across sections at the end of year one, but no significant difference in year two. [E1] In Figure 3A, self-testing fell slightly in the intervention section in year two and more in both comparison sections. [E2] A smaller decline is different from an increase over baseline.",
+    "think": "What comparison would justify saying a habit improved?",
+    "kind": "Figure",
+    "tags": "图2 图3 fig 2 fig 3 年度差异 统计显著 结果 Figure"
+   },
+   {
+    "question": "圖 2 和圖 3 都顯示干預有效嗎？",
+    "answer": "先看指標。圖 2 討論間隔學習，課末各班之間的差異在第一學年顯著，第二學年沒有達到顯著水平。[E1]\n\n圖 3A 看的是自測。第二學年干預班自測比例略降，兩個對照班降幅更大。[E2] 所以“相對對照班保持得更好”和“比自己的起點更高”是兩個判斷。還要注意，未達顯著不能證明各班完全相同。",
+    "think": "若只展示干預班自己的前後變化，你會漏掉哪一條資訊？",
+    "kind": "讀圖",
+    "tags": "圖2 圖3 fig 2 fig 3 年度差異 統計顯著 結果"
+   }
+  ],
+  [
+   {
+    "question": "Does starting self-testing raise grades?",
+    "answer": "Students who maintained self-testing had higher grades in year two. [E1] Newly adopting spacing or self-testing, measured by reporting it only after the course, did not correlate with higher final grades. [E2] The survey leaves the start date, frequency and quality of practice uncertain.",
+    "think": "What would you measure to tell whether students had enough practice?",
+    "kind": "Details",
+    "tags": "自我测试和成绩 成绩关联 分数 提分 grade performance 新采用 维持 Details"
+   },
+   {
+    "question": "開始自測就能提高成績嗎？",
+    "answer": "作者把持續使用和新採用策略分開了。第二學年，持續使用自測與更高的課程成績相關。[E1] 新採用則指只有課末問卷報告使用，論文沒有發現這一類學生的間隔學習或自測與更高成績相關。[E2]\n\n這不等於證明新策略無效。問卷無法告訴我們學生具體從哪天開始、練了多少次、練習質量如何。",
+    "think": "你能提出一個能區分練習時長與練習質量的測量方法嗎？",
+    "kind": "精讀",
+    "tags": "自我測試和成績 成績關聯 分數 提分 grade performance 新採用 維持"
+   }
+  ],
+  [
+   {
+    "question": "Was assignment random? Can we infer causation?",
+    "answer": "Students were not randomly assigned to sections. [E1] The intervention course had three midterms, compared with one in the other sections. [E2] A busier exam schedule could spread study sessions over time even without explicit instruction. That explanation speaks more directly to spacing than to self-testing.",
+    "think": "If you were to repeat the study, what else would you control?",
+    "kind": "Critique",
+    "tags": "随机分组 研究局限 因果推断 混杂因素 局限性 随机分配 random causality limitations Critique"
+   },
+   {
+    "question": "研究是否隨機分組？能推斷因果嗎？",
+    "answer": "沒有。作者明確寫道，學生沒有被隨機分到各班。[E1] 還有一個更具體的替代解釋，干預班有三次期中考試，對照班只有一次。[E2]\n\n考試密度本身就可能迫使學生分散複習。即使問卷完全準確，也很難把間隔學習的變化單獨歸因於學習策略指導。這個解釋對間隔學習尤其直接，對自測還需另外找證據。",
+    "think": "如果各班考試安排一致，還有什麼差異需要控制？",
+    "kind": "質疑",
+    "tags": "隨機分組 研究侷限 因果推斷 混雜因素 侷限性 隨機分配 random causality limitations"
+   }
+  ],
+  [
+   {
+    "question": "Can we trust self-reported study habits?",
+    "answer": "Students may overreport habits their instructor recommends or misjudge their own behavior. [E1] Differences in course platform clicks between students reporting spacing and cramming provide some independent support for timing. [E2] A click cannot establish concentration or retrieval practice.",
+    "think": "What could you observe directly to check self-testing?",
+    "kind": "Evidence",
+    "tags": "self-report 问卷 偏差 社会期许 自我报告 可靠性 LMS Evidence"
+   },
+   {
+    "question": "學生自報的學習行為可信嗎？",
+    "answer": "教師明確推薦了一種做法，學生可能為了迎合教師而高報使用頻率。作者也承認學生未必準確瞭解自己的習慣。[E1]\n\n但論文還提到，自報間隔學習與集中突擊的兩組學生，在學習平臺點選記錄上也有差異。[E2] 這給時間安排提供了間接佐證，仍不能證明每次點選都在認真學習，或學生確實完成了自測。",
+    "think": "如果能增加一種學習記錄，你會選擇時間戳、練習答案還是訪談？為什麼？",
+    "kind": "證據",
+    "tags": "self-report 問卷 偏差 社會期許 自我報告 可靠性 LMS"
+   }
+  ],
+  [
+   {
+    "question": "What would you change before trying this in class?",
+    "answer": "I would compare a lesson alone with a lesson plus weekly reminders, keeping instructors and exams constant. The original intervention included follow-up reminders [E1] and could not fully separate instructor and course effects. [E2] Track sustained practice and performance on a common assessment separately.",
+    "think": "Which measure would show where the intervention stopped working?",
+    "kind": "Discussion",
+    "tags": "实践 教学 应用 推广 复现 改进 讨论 Discussion"
+   },
+   {
+    "question": "要把這個干預帶進自己的課堂，先改什麼？",
+    "answer": "我的建議是先固定教師和考試安排，比較“講解一次”和“講解加每週提醒”。依據是原研究中干預班同時收到了持續提醒，[E1] 教師和課程形式的影響也無法完全分開。[E2]\n\n把結果分成兩層記錄，先看自測行為能否維持，再看相同考核中的表現。這樣即使成績沒有變化，也能判斷干預在哪一步遇到了困難。這是後續研究建議。",
+    "think": "你願意把什麼結果當作保留這項課堂活動的最低依據？",
+    "kind": "討論",
+    "tags": "實踐 教學 應用 推廣 復現 改進 討論"
+   }
+  ]
+ ],
+ "intentionality": [
+  [
+   {
+    "question": "Can the same act seem more intentional when described differently?",
+    "answer": "Signing a check and helping children can describe the same donation. One names an observable act and the other a goal. [E1] Across five studies, judgments about broader goals depended more on motive and context. [E2] The data concern observers’ judgments, not direct access to the actor’s intentions.",
+    "think": "What changes when you switch between the two descriptions?",
+    "kind": "Overview",
+    "tags": "研究问题 研究目的 核心 总结 结论 主要发现 意图 intentionality Overview"
+   },
+   {
+    "question": "同一件事，為什麼換個說法就改變了“故意”的判斷？",
+    "answer": "“他故意簽了支票嗎？”和“他故意幫助了孩子嗎？”可以描述同一次捐款。前者指向能觀察的具體動作，後者把動作解釋為某種目標。[E1]\n\n作者用五項研究考察這種區分。人們往往容易把具體動作看作有意，而判斷抽象目標時，更依賴行為者的動機和所處情境。[E2] 研究測量的是旁觀者的判斷。",
+    "think": "把“他關上窗戶”和“他想幫同學保暖”放進同一情境，你還缺什麼資訊？",
+    "kind": "概覽",
+    "tags": "研究問題 研究目的 核心 總結 結論 主要發現 意圖 intentionality"
+   }
+  ],
+  [
+   {
+    "question": "What makes a description concrete or abstract?",
+    "answer": "A lower-level description says what someone did. A higher-level description says what the action accomplished. Consider picking up a pen and helping children. [E1] Pulling a lever and changing an object’s color make a useful comparison because both descriptions can be morally neutral. [E2]",
+    "think": "Can you describe one of your own actions at both levels?",
+    "kind": "Concept",
+    "tags": "action identification low-level high-level concrete abstract 抽象 具体 层级 行动识别 Concept"
+   },
+   {
+    "question": "低層與高層行為描述怎樣區分？",
+    "answer": "可以用兩個問題來區分。低層描述回答“做了哪個動作”，高層描述回答“這個動作實現了什麼”。作者舉過拿起筆和幫助有需要的孩子這類例子。[E1]\n\n第 14 頁的例子更容易排除道德色彩的干擾。拉動操縱桿是具體動作，改變物件顏色是較高層的結果。[E2] 兩個層級都可以是道德中性的。",
+    "think": "當你把“按下發送鍵”改為“向同學道歉”時，增加了什麼假設？",
+    "kind": "概念",
+    "tags": "action identification low-level high-level concrete abstract 抽象 具體 層級 行動識別"
+   }
+  ],
+  [
+   {
+    "question": "How did the donation study separate context and wording?",
+    "answer": "The researchers varied pressure on the businessman and asked readers about specific actions and the broader act of helping. [E1] They counterbalanced the order of the two sets of questions. [E2] Compare how much each rating changes with pressure. Averaging across descriptions would hide that difference.",
+    "think": "Which comparison would test the effect of description level?",
+    "kind": "Method",
+    "tags": "实验设计 研究方法 捐款 商人 受迫 强迫 study 1 coercion 量表 Method"
+   },
+   {
+    "question": "捐款實驗怎樣讓情境和措辭分開變化？",
+    "answer": "研究者改變故事中商人受到的壓力，同時讓讀者分別評價具體動作和較抽象的助人行為。[E1] 在不同問卷版本里，兩組問題的先後順序也作了平衡。[E2]\n\n關鍵比較是，壓力改變時，兩類描述的評分是否下降得一樣多。只比較“受迫”和“自願”兩組的平均值，會看不到描述層級帶來的差別。",
+    "think": "在這個實驗裡，哪個變化來自故事，哪個變化來自研究者的提問？",
+    "kind": "方法",
+    "tags": "實驗設計 研究方法 捐款 商人 受迫 強迫 study 1 coercion 量表"
+   }
+  ],
+  [
+   {
+    "question": "Were concrete actions completely unaffected by context?",
+    "answer": "No. In Study 1, higher-level ratings fell from 5.68 to 2.44 as coercion increased, a drop of 3.24. [E1] Lower-level ratings fell from 6.18 to 4.76, a smaller but significant drop of 1.42. [E2] The difference concerns degree of sensitivity.",
+    "think": "Which phrase in the abstract would you qualify?",
+    "kind": "Results",
+    "tags": "交互作用 图1 fig 1 显著 低层 情境 评分 差异 Results"
+   },
+   {
+    "question": "能說具體動作完全不受情境影響嗎？",
+    "answer": "不能。第一項研究中，壓力從低到高時，高層描述的平均評分從 5.68 降到 2.44，下降 3.24 分。[E1] 低層描述從 6.18 降到 4.76，也下降了 1.42 分，而且這一下降達到統計顯著。[E2]\n\n因此更穩妥的表述是，兩種描述對情境的敏感程度不同。只看摘要，容易漏掉這個例外。",
+    "think": "試著把“完全不受影響”改成一句同時容納兩組數值的結論。",
+    "kind": "讀數",
+    "tags": "互動作用 圖1 fig 1 顯著 低層 情境 評分 差異"
+   }
+  ],
+  [
+   {
+    "question": "Why did Study 2 use an everyday conflict?",
+    "answer": "A refused favor provided a less extreme context and a way to study aggression rather than helping. [E1] A possible revenge motive raised higher-level ratings. Concrete action ratings stayed near six, with no significant difference detected. [E2] Relative sensitivity recurs, but the size of the gap changes.",
+    "think": "What is stable across the two studies?",
+    "kind": "Compare",
+    "tags": "study 2 研究二 报复 动机 motive revenge 图2 重复 实验 Compare"
+   },
+   {
+    "question": "第二項研究為何換成一次日常衝突？",
+    "answer": "作者擔心第一項研究的強迫情節過於極端，也想知道結果能否從親社會行為延伸到攻擊行為。第二項研究用一次請求被拒來改變情境。[E1]\n\n當情境暗示報復動機時，高層行為的故意評分更高。低層動作在兩種情境下均接近 6 分，沒有檢測到顯著差異。[E2] 對照第一項研究，穩定的是相對敏感度，具體差值並不固定。",
+    "think": "兩項研究同時換了行為和情境強度，能否確定哪項變化造成差異？",
+    "kind": "對照",
+    "tags": "study 2 研究二 報復 動機 motive revenge 圖2 重複 實驗"
+   }
+  ],
+  [
+   {
+    "question": "Could moral judgment explain the pattern?",
+    "answer": "If praise and blame were the only reason to consider motive, the gap should disappear in a neutral setting. [E1] A supplementary study used a lever and a color change, yet broader judgments still depended more on context and motive. [E2] This weakens a purely moral explanation without ruling out moral influences elsewhere.",
+    "think": "What would make a stronger neutral comparison?",
+    "kind": "Critique",
+    "tags": "道德 表扬 责备 中性 study 4 研究四 局限 替代解释 Critique"
+   },
+   {
+    "question": "高層判斷更復雜，會不會只是因為涉及道德評價？",
+    "answer": "這是作者認真考慮過的替代解釋。若只有涉及讚揚或責備時人們才更仔細推斷動機，那麼把兩層描述都換成道德中性的事件，差異應該消失。[E1]\n\n補充研究用拉桿與改變物件顏色做檢驗，仍觀察到高層判斷更多使用情境和動機資訊。[E2] 這一結果削弱了單靠道德性解釋差異的說法，不能據此斷言道德因素在所有場景都無關。",
+    "think": "即使兩種描述都很中性，它們的熟悉程度和可預測性相同嗎？",
+    "kind": "質疑",
+    "tags": "道德 表揚 責備 中性 study 4 研究四 侷限 替代解釋"
+   }
+  ],
+  [
+   {
+    "question": "Does a longer causal chain make the outcome seem less intentional?",
+    "answer": "Study 3 varied chain length and whether the actor meant to help or harm. [E1] Judgments at the higher level were more sensitive to motive. The study detected no significant effect of chain length on intentionality judgments. [E2] Extra steps alone are a poor explanation of these results.",
+    "think": "How would you distinguish a null result from proof of no effect?",
+    "kind": "Evidence",
+    "tags": "因果链 causal chain study 3 第三项研究 结果 距离 Evidence"
+   },
+   {
+    "question": "結果離動作越遠，就越不像故意的嗎？",
+    "answer": "第三項研究把兩件事分開操縱，動作到結果之間的因果鏈長短，以及行為者出於幫助還是傷害的動機。[E1]\n\n研究觀察到動機與描述層級的互動，高層判斷對動機更敏感。作者沒有檢測到因果鏈操縱對意向判斷的顯著影響。[E2] 因此，這組資料很難僅用“中間多了幾步”來解釋。",
+    "think": "沒有檢出差異，和已經證明兩個條件等效，需要怎樣不同的證據？",
+    "kind": "證據",
+    "tags": "因果鏈 causal chain study 3 第三項研究 結果 距離"
+   }
+  ],
+  [
+   {
+    "question": "Can an intentionality bias coexist with rational inference?",
+    "answer": "Observers might quickly treat a familiar movement as deliberate while using motive to infer the more distant goal. [E1][E2] For example, someone could intentionally close a door without intentionally keeping someone out. The two statements make different claims.",
+    "think": "How would you split a disputed claim into movement and purpose?",
+    "kind": "Discussion",
+    "tags": "intentionality bias 偏差 偏见 系统推理 讨论 理论 贡献 Discussion"
+   },
+   {
+    "question": "“意向性偏差”和“理性推斷”矛盾嗎？",
+    "answer": "兩種觀點可能在解釋不同層級的問題。看到熟悉的動作，觀察者可以很快推斷這是有意的。判斷更遠的目標時，同一個動作可能服務於不同目的，需要更多動機資訊。[E1][E2]\n\n討論時可以把一句話拆成兩句。比如“他故意把門關上”與“他故意讓別人進不來”。同意第一句並不要求同意第二句。這個例子是幫助理解的類比。",
+    "think": "如果實驗只問第二句，會怎樣改變你對兩種理論的判斷？",
+    "kind": "討論",
+    "tags": "intentionality bias 偏差 偏見 系統推理 討論 理論 貢獻"
+   }
+  ]
+ ],
+ "proxy-learning": [
+  [
+   {
+    "question": "Why might more accurate learning produce worse recommendations?",
+    "answer": "A recommender observes clicks but may miss how a user navigates or which item attributes matter. The authors model both gaps. [E1] Under particular assumptions, learning can match or underperform random recommendations even when internal metrics look strong. [E2]",
+    "think": "Whose definition of success is being measured?",
+    "kind": "Overview",
+    "tags": "研究问题 核心 主要发现 贡献 结论 总结 代理学习 为什么随机 Overview"
+   },
+   {
+    "question": "為什麼學得越來越準，推薦卻可能越來越差？",
+    "answer": "推薦系統能看到點選，卻未必知道使用者為什麼點選。作者構造了兩種錯位，一種遺漏使用者的行為方式，另一種遺漏真正影響選擇的物品類別。[E1]\n\n在這些模型的特定條件下，演算法可能只達到隨機推薦的表現，甚至更差。尤其棘手的是，系統自己記錄的指標仍可能看起來很好。[E2] 讀這篇文章時，先分清誰在評價“好”。",
+    "think": "如果點選記錄完全準確，推薦系統還可能從哪裡得到錯誤結論？",
+    "kind": "概覽",
+    "tags": "研究問題 核心 主要發現 貢獻 結論 總結 代理學習 為什麼隨機"
+   }
+  ],
+  [
+   {
+    "question": "How does a proxy differ from a user’s goal?",
+    "answer": "A user wants a satisfying result. The system might measure how often the first result gets clicked. [E1] A successful search and an immediate disappointment can both generate that click. Even accurate logs cannot separate those experiences using that measure alone. [E2]",
+    "think": "What additional observation would distinguish those searches?",
+    "kind": "Concept",
+    "tags": "proxy 目标函数 代理变量 满意度 点击率 metric satisfaction Concept"
+   },
+   {
+    "question": "代理指標和使用者真正想要的東西差在哪？",
+    "answer": "使用者想找到滿意的答案，系統卻需要一個可計算的量。文章舉的例子是，使用者點選搜尋結果第一項的比例。[E1]\n\n假設你點開第一條就解決了問題，我點開後立刻發現它不相關。只記錄“是否點選第一項”會讓我們留下相同的資料。這是一個說明指標侷限的例子。即使記錄沒有錯誤，兩個體驗仍無法區分。[E2]",
+    "think": "多記錄停留時間能消除歧義嗎？試舉一個停留很久但並不滿意的場景。",
+    "kind": "概念",
+    "tags": "proxy 目標函式 代理變數 滿意度 點選率 metric satisfaction"
+   }
+  ],
+  [
+   {
+    "question": "What can a system learn incorrectly from sequential clicks?",
+    "answer": "In this model the user clicks in order until they reach a desired item or the end. [E1] If only C appeals in a list A, B, C, the system still sees three clicks. Without a representation of order, it can mistake passing through A and B for liking them. [E2]",
+    "think": "What would you predict if C appeared first?",
+    "kind": "Mechanism",
+    "tags": "顺序 点击 click 停止 搜索 第一个 position 3.2 Mechanism"
+   },
+   {
+    "question": "使用者一路點選到喜歡的專案，演算法會學錯什麼？",
+    "answer": "在這個模型裡，使用者從頭逐項點選，找到喜歡的專案才停止。如果一直找不到，就一直點到列表末尾。[E1]\n\n設列表是 A、B、C，使用者只喜歡 C。系統仍會看到三次點選。A 和 B 得到的正反饋可能只來自排列位置。若模型不能表示順序的重要性，就很難從這些點選中區分“經過”和“喜歡”。[E2]",
+    "think": "把 C 移到第一位，點選總量與使用者體驗可能朝什麼方向變化？",
+    "kind": "機制",
+    "tags": "順序 點選 click 停止 搜尋 第一個 position 3.2"
+   }
+  ],
+  [
+   {
+    "question": "How does a hidden category get depleted?",
+    "answer": "Imagine sorting films by genre when a viewer cares about the composer. The paper represents a hidden attribute that cuts across categories as α. [E1] As desirable items in a popular category are consumed, their remaining proportion falls while the estimated appeal can keep rising. [E2]",
+    "think": "When would earlier clicks become misleading?",
+    "kind": "Mechanism",
+    "tags": "hidden silent category 隐藏分类 电影 alpha α 表征不完整 类别耗尽 3.3 Mechanism"
+   },
+   {
+    "question": "什麼是隱藏類別？為什麼越推薦越容易耗盡它？",
+    "answer": "設平臺按電影型別分類，使用者卻只喜歡某位配樂師的作品。這是一個類比。文中把跨越平臺分類、決定使用者點選的隱藏屬性記為 α。[E1]\n\n某個型別裡受歡迎的作品多，系統會增加曝光。隨著這些作品被消耗，該型別剩餘作品中符合偏好的比例下降，系統的估計卻可能繼續升高。[E2] 過去的點選記錄因此會誤導未來分配。",
+    "think": "如果喜歡的作品能夠持續補充，這個機制還會同樣強嗎？",
+    "kind": "機制",
+    "tags": "hidden silent category 隱藏分類 電影 alpha α 表徵不完整 類別耗盡 3.3"
+   }
+  ],
+  [
+   {
+    "question": "How should we read the random baseline in Figure 8?",
+    "answer": "The random policy ignores clicks when choosing categories. Under partial replenishment the curves in 8(a) nearly meet late in the run. Panel 8(b) plots the difference, briefly negative, then favoring random for a time and finally approaching zero. [E1] With full replenishment the authors report similar performance. [E2]",
+    "think": "Which assumption must you state before comparing policies?",
+    "kind": "Figure",
+    "tags": "figure 8 fig 8 图8 图10 UCB 随机推荐 累积奖励 补充 simulation 模拟 Figure"
+   },
+   {
+    "question": "圖 8 的隨機基線怎麼讀？換了條件還成立嗎？",
+    "answer": "圖 8 的隨機基線在選擇類別時忽略點選反饋。在資源部分補充的條件下，上圖 8(a) 的兩條曲線後期幾乎重合。下圖 8(b) 單獨畫出差值。初期差值短暫為負，之後隨機策略一度領先，最後差距又接近零。[E1]\n\n再看第 28 頁的完全補充情形，作者報告兩者表現接近。[E2] 這說明比較結論依賴資源是否補充，不能把某次模擬的排序直接推廣到所有推薦系統。",
+    "think": "如果只能展示一張圖說明模型的適用邊界，你會把哪兩種條件放在一起？",
+    "kind": "讀圖",
+    "tags": "figure 8 fig 8 圖8 圖10 UCB 隨機推薦 累積獎勵 補充 simulation 模擬"
+   }
+  ],
+  [
+   {
+    "question": "How does an incomplete representation differ from missing data?",
+    "answer": "A missing rating leaves a blank in an existing field. An incomplete representation might omit the attribute users care about altogether. [E1] If order affects choice but is never recorded, collecting more order-free examples may preserve the ambiguity. [E2]",
+    "think": "Would your proposed fix change the sample size or the representation?",
+    "kind": "Details",
+    "tags": "representation representational incompleteness 表示 数据质量 缺失值 特征 完整性 局限 Details"
+   },
+   {
+    "question": "表徵不完整和資料缺失有什麼不同？",
+    "answer": "資料缺失可以是本來要記錄的評分留空。表徵不完整則可能是系統根本沒有記錄使用者在意的屬性。原文把可修正的錯誤、可補回的缺失項，與表徵本身的侷限區分開來。[E1]\n\n如果推薦模型裡沒有“順序影響選擇”這一維度，繼續收集同一種無順序資訊的資料，未必能消除歧義。[E2] 這也解釋了為什麼增加樣本量和改進表徵是兩個不同的決策。",
+    "think": "回看你常用的應用，有沒有一種對你重要、卻從未被詢問的偏好？",
+    "kind": "精讀",
+    "tags": "representation representational incompleteness 表示 資料質量 缺失值 特徵 完整性 侷限"
+   }
+  ],
+  [
+   {
+    "question": "Does the paper prove reinforcement learning is worse than random?",
+    "answer": "Mathematical analysis and simulations supply counterexamples to a universal claim of superiority. [E1] The authors did not test every recommender and possible improvement. [E2] Estimating how often this happens in practice would require real users and independent outcome measures.",
+    "think": "Which universal claim can one counterexample disprove?",
+    "kind": "Critique",
+    "tags": "reinforcement learning 强化学习 随机 基准 范围 质疑 方法 证明 研究设计 Critique"
+   },
+   {
+    "question": "論文證明了強化學習不如隨機推薦嗎？",
+    "answer": "論文通過數學分析和模擬構造了失敗案例。[E1] 一個反例足以說明“只要能從反饋中學習，就一定比隨機策略好”不總成立，卻無法說明所有強化學習方法通常表現更差。\n\n作者明確限定了研究範圍，沒有逐一考察每種推薦器及其改進方案。[E2] 若想判斷現實系統中這類失敗有多普遍，還需要來自真實使用者和獨立結果指標的證據。",
+    "think": "哪種真實使用者行為最可能違反文中模型的假設？你會如何測試？",
+    "kind": "質疑",
+    "tags": "reinforcement learning 強化學習 隨機 基準 範圍 質疑 方法 證明 研究設計"
+   }
+  ],
+  [
+   {
+    "question": "Could Reading Studio reward the wrong behavior?",
+    "answer": "Treating the last page reached as comprehension might reward fast scrolling. The paper shows how internal measures can miss the actual experience. [E1] I would use page position as a participation clue and ask readers to explain a passage, respond to a counterexample and describe a revision. [E2] This analogy is a design proposal. The paper did not test this site.",
+    "think": "How could a measure of understanding itself be gamed?",
+    "kind": "Apply",
+    "tags": "应用 教育 学习效果 讨论 启示 评价 阅读进度 时间 Apply"
+   },
+   {
+    "question": "Reading Studio 自己也會被代理指標誤導嗎？",
+    "answer": "會有這種風險。把翻到最後一頁當成讀懂論文，可能獎勵快速滾動。文章提醒我們，系統內部指標表現好時，真實體驗仍可能沒有改善。[E1]\n\n我的設計建議是，把進度只當作參與線索，再請學生用原文解釋一個結論、回應一個反例，並說明自己改了什麼。即使這樣，也要抽查答案質量，避免把字數當成理解程度。[E2] 這個教學場景是類比，論文沒有測試本網站。",
+    "think": "如果兩位學生都提交了三條觀點，你會用什麼證據區分他們的理解深度？",
+    "kind": "遷移",
+    "tags": "應用 教育 學習效果 討論 啟示 評價 閱讀進度 時間"
+   }
+  ]
+ ]
+}

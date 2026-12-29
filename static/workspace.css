@@ -1,14 +1,14 @@
 /* Library */
 main:has(.desk) {
   min-height: 100dvh;
-  background: linear-gradient(115deg, #fdfdfd, #f6f8fe);
+  background: linear-gradient(115deg, #fcfaf5, #f7ecdd);
 }
 .deskHead,
 .readerHead {
   padding: 0 5vw;
   height: 74px;
   background: #fff;
-  border-bottom: 1px solid #e4e7ee;
+  border-bottom: 1px solid #f7f2ea;
 }
 .headActions,
 .headActions button,
@@ -39,7 +39,7 @@ main:has(.desk) {
 }
 .roleName {
   font-size: 13px;
-  color: #596172;
+  color: #65594f;
   border-left: 1px solid var(--line);
   margin-left: 6px;
   padding-left: 18px;
@@ -160,8 +160,8 @@ main:has(.desk) {
   color: var(--blue);
   width: 48px;
   height: 55px;
-  border: 1px solid #dae3ff;
-  background: #eef3ff;
+  border: 1px solid #e5ddd1;
+  background: #faebdc;
   border-radius: 8px;
   flex-shrink: 0;
 }
@@ -205,9 +205,9 @@ dialog nav h2 {
   font-size: 21px;
 }
 dialog .upload {
-  background: #f7f9ff;
-  color: #203fae;
-  border-color: #afc0f1;
+  background: #f7f2ea;
+  color: #933f2c;
+  border-color: #d4a785;
   padding: 32px 12px;
 }
 dialog .upload small {
@@ -245,7 +245,7 @@ header.readerHead:has(+ .work) {
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
-  color: #394050;
+  color: #3c342d;
   font-size: 14px;
   padding: 2px 16px;
   font-weight: 500;
@@ -258,7 +258,7 @@ header.readerHead:has(+ .work) {
 .work {
   --side: clamp(350px, 31.5vw, 540px);
   height: calc(100dvh - 60px);
-  background: #eef1f7;
+  background: #eeeae2;
   grid-template-columns:
     minmax(0, 1fr) 10px minmax(0, min(var(--side), 46vw))
     76px;
@@ -278,7 +278,7 @@ header.readerHead:has(+ .work) {
   width: 3px;
   height: 44px;
   border-radius: 5px;
-  background: #cdd4e1;
+  background: #e5ddd1;
 }
 #split:hover:before {
   background: var(--blue);
@@ -291,7 +291,7 @@ header.readerHead:has(+ .work) {
   padding: 14px 0;
   overflow: auto;
   background: white;
-  border-left: 1px solid #e2e7ef;
+  border-left: 1px solid #f7f2ea;
 }
 .rail button {
   width: 58px;
@@ -301,7 +301,7 @@ header.readerHead:has(+ .work) {
   justify-content: center;
   flex-direction: column;
   gap: 4px;
-  color: #4b566c;
+  color: #65594f;
   font-size: 12px;
   font-weight: 500;
   border: none;
@@ -313,18 +313,18 @@ header.readerHead:has(+ .work) {
   height: 21px;
 }
 .rail .active {
-  color: #2047d0;
-  background: #eaf0ff;
+  color: #933f2c;
+  background: #faebdc;
   font-weight: 610;
 }
 .work aside {
   grid-area: 1/3;
   min-width: 0;
-  border: 1px solid #e1e6ef;
+  border: 1px solid #e5ddd1;
   margin: 12px 10px 12px 0;
   border-radius: 15px;
   background: white;
-  box-shadow: 0 3px 12px #15296006;
+  box-shadow: 0 3px 12px #933f2c06;
   padding: 0;
   scroll-padding-top: 72px;
   overscroll-behavior: contain;
@@ -355,7 +355,7 @@ header.readerHead:has(+ .work) {
   top: 0;
   padding: 15px 22px;
   background: #fff;
-  border-bottom: 1px solid #e9ecf2;
+  border-bottom: 1px solid #f7f2ea;
   justify-content: space-between;
 }
 .panelHead h2 {
@@ -383,14 +383,14 @@ header.readerHead:has(+ .work) {
   margin: 24px 0 10px;
 }
 .panelBody p {
-  color: #495366;
+  color: #65594f;
 }
 .panelBody textarea {
   margin: 14px 0 12px;
   padding: 14px;
   min-height: 132px;
-  border-color: #d7deea;
-  background: #fbfcfe;
+  border-color: #e5ddd1;
+  background: #f7f2ea;
 }
 .expanded textarea {
   min-height: 230px;
@@ -402,21 +402,21 @@ header.readerHead:has(+ .work) {
 .panelBody .task,
 .brief {
   margin: 0 0 16px;
-  background: linear-gradient(120deg, #edf2ff, #f6f8ff);
+  background: linear-gradient(120deg, #f7ecdd, #f7f2ea);
   border: none;
   border-radius: 10px;
   padding: 16px;
 }
 .brief small {
   display: block;
-  color: #244bc6;
+  color: #933f2c;
   font-size: 13px;
   font-weight: 560;
   margin-bottom: 6px;
 }
 .brief p,
 .task p {
-  color: #2d3952;
+  color: #3c342d;
 }
 .panelBody .openShelf {
   background: none;
@@ -428,14 +428,14 @@ header.readerHead:has(+ .work) {
 .routes {
   display: flex;
   gap: 3px;
-  background: #f1f3f8;
+  background: #f7f2ea;
   border-radius: 9px;
   padding: 3px;
 }
 .routes button {
   flex: 1;
   background: none;
-  color: #50596e;
+  color: #65594f;
   font-weight: 500;
   border: none;
   padding: 8px 2px;
@@ -445,7 +445,7 @@ header.readerHead:has(+ .work) {
 .routes .active {
   color: var(--blue);
   background: white;
-  box-shadow: 0 1px 4px #202e4e1c;
+  box-shadow: 0 1px 4px #3c342d1c;
   border-radius: 7px;
 }
 .stops {
@@ -457,7 +457,7 @@ header.readerHead:has(+ .work) {
   align-items: center;
   gap: 11px;
   font-size: 14px;
-  color: #293248;
+  color: #3c342d;
   min-height: 46px;
   padding: 8px 3px;
   font-weight: 500;
@@ -466,7 +466,7 @@ header.readerHead:has(+ .work) {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
   font-size: 12px;
-  color: #3155d3;
+  color: #933f2c;
   letter-spacing: 0.02em;
 }
 .stops .chapter small {
@@ -477,28 +477,28 @@ header.readerHead:has(+ .work) {
 }
 .panelBody .term {
   font-size: 13px;
-  border: 1px solid #e5e9f3;
-  color: #364a77;
-  background: #fafbff;
+  border: 1px solid #f7f2ea;
+  color: #3c342d;
+  background: #f7f2ea;
   padding: 6px 10px;
   margin: 3px 5px 3px 0;
   border-radius: 6px;
 }
 .panelBody article {
   border-radius: 10px;
-  border-color: #e2e7ef;
+  border-color: #f7f2ea;
   margin: 16px 0;
   padding: 16px;
 }
 .panelBody blockquote {
-  border-color: #829af6;
+  border-color: #c67e53;
   border-radius: 0 8px 8px 0;
-  background: #f4f6fc;
-  color: #303b55;
+  background: #f7f2ea;
+  color: #3c342d;
   line-height: 1.68;
 }
 .panelBody blockquote button {
-  color: #2448c6;
+  color: #933f2c;
   font-size: 13px;
 }
 .panelBody .shelfTitle strong {
@@ -506,8 +506,8 @@ header.readerHead:has(+ .work) {
   font-weight: 560;
 }
 .panelBody .sampleQ small {
-  background: #edf2ff;
-  color: #3153c2;
+  background: #f7ecdd;
+  color: #933f2c;
 }
 .panelBody .sampleQ {
   line-height: 1.7;
@@ -540,7 +540,7 @@ header.readerHead:has(+ .work) {
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: #f3f6fc;
+  background: #f7f2ea;
   border-radius: 10px;
   padding: 16px 0;
   margin: 15px 0;
@@ -548,14 +548,14 @@ header.readerHead:has(+ .work) {
 .stats div {
   text-align: center;
   font-size: 13px;
-  color: #515d73;
+  color: #65594f;
 }
 .stats div + div {
-  border-left: 1px solid #dce3f0;
+  border-left: 1px solid #e5ddd1;
 }
 .stats b {
   display: block;
-  color: #182139;
+  color: #3c342d;
   font-size: 25px;
   font-weight: 560;
   line-height: 1.35;
@@ -585,7 +585,7 @@ header.readerHead:has(+ .work) {
 }
 #stream article {
   border: 0;
-  border-bottom: 1px solid #e6eaf1;
+  border-bottom: 1px solid #f7f2ea;
   border-radius: 0;
   padding: 4px 0 14px;
 }
@@ -596,12 +596,12 @@ header.readerHead:has(+ .work) {
   margin-top: 9px;
 }
 .pdf-scroll {
-  background: #eef1f7;
+  background: #eeeae2;
 }
 .pdf-sheet {
   box-shadow:
-    0 3px 14px #21375a0e,
-    0 0 0 1px #2234530c;
+    0 3px 14px #3c342d0e,
+    0 0 0 1px #3c342d0c;
 }
 #pdf {
   container-type: inline-size;
@@ -626,7 +626,7 @@ header.readerHead:has(+ .work) {
 }
 .pdf-control-group {
   background: #fff;
-  border: 1px solid #e0e5ef;
+  border: 1px solid #e5ddd1;
   border-radius: 9px;
   padding: 0 2px;
   gap: 0;
@@ -639,11 +639,11 @@ header.readerHead:has(+ .work) {
 }
 #star {
   margin-left: auto;
-  color: #384467;
+  color: #3c342d;
 }
 #star[aria-pressed="true"] svg {
-  fill: #355ae0;
-  color: #355ae0;
+  fill: #933f2c;
+  color: #933f2c;
 }
 .pdf-controls :is([data-act="prev"], [data-act="next"]) {
   font-size: 19px;
@@ -655,7 +655,7 @@ header.readerHead:has(+ .work) {
 }
 #pdf-page-input {
   border: none;
-  background: #f2f4fa;
+  background: #f7f2ea;
   padding: 1px;
   width: 34px;
   height: 25px;
@@ -900,7 +900,7 @@ main:has(.desk) {
     display: block;
     width: 22px;
     height: 22px;
-    color: #263752;
+    color: #3c342d;
   }
   .deskHero .folio {
     width: 70vw;
@@ -954,17 +954,17 @@ main:has(.desk) {
   font-weight: 500;
   border: none;
   padding: 6px 12px;
-  color: #495366;
+  color: #65594f;
 }
 .noteBar [aria-pressed="true"] {
   color: var(--blue);
-  background: #edf2ff;
+  background: #f7ecdd;
 }
 #noNotes {
   margin-top: 22px;
   text-align: center;
   padding: 22px 10px;
-  background: #f7f9fd;
+  background: #f7f2ea;
   border-radius: 10px;
 }
 .panelBody article[hidden] {
@@ -984,14 +984,14 @@ button.symbol,
   border: 0;
   border-radius: 9px;
   background: none;
-  color: #505b70;
+  color: #65594f;
   vertical-align: middle;
 }
 button.symbol:hover,
 .panelHead button.symbol:hover,
 .headActions button.symbol:hover {
-  color: #1f46ce;
-  background: #edf2ff;
+  color: #933f2c;
+  background: #f7ecdd;
 }
 button.symbol svg,
 .headActions button.symbol svg,
@@ -1016,7 +1016,7 @@ button.symbol svg,
   overflow: hidden;
   padding: 24px 22px;
   border-radius: 16px;
-  background: linear-gradient(126deg, #f1f4ff, #e9efff 89%);
+  background: linear-gradient(126deg, #f7f2ea, #faebdc 89%);
   margin: 0 0 22px;
 }
 .firstRead:after {
@@ -1031,7 +1031,7 @@ button.symbol svg,
   border-radius: 50%;
   background: repeating-radial-gradient(
     ellipse closest-side,
-    #829bfa70 0 0.75px,
+    #c67e5370 0 0.75px,
     transparent 1px 6px
   );
   mask-image: linear-gradient(10deg, transparent 6%, #000 75%);
@@ -1041,7 +1041,7 @@ button.symbol svg,
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #2248c0;
+  color: #933f2c;
   font-weight: 560;
 }
 .firstRead small:before {
@@ -1049,7 +1049,7 @@ button.symbol svg,
   width: 4px;
   height: 13px;
   border-radius: 3px;
-  background: #4162e1;
+  background: #933f2c;
 }
 .panelBody .firstRead h3 {
   margin: 16px 0 10px;
@@ -1062,7 +1062,7 @@ button.symbol svg,
 }
 .panelBody .firstRead p {
   font-size: 14px;
-  color: #45516c;
+  color: #65594f;
   line-height: 1.75;
   text-wrap: pretty;
 }
@@ -1082,7 +1082,7 @@ button.symbol svg,
 }
 .panelBody .guideFold {
   padding: 0;
-  border-bottom: 1px solid #e8ebf0;
+  border-bottom: 1px solid #f7f2ea;
 }
 .guideFold summary {
   display: flex;
@@ -1090,7 +1090,7 @@ button.symbol svg,
   gap: 12px;
   padding: 18px 2px;
   font-size: 15px;
-  color: #283144;
+  color: #3c342d;
   font-weight: 510;
   list-style: none;
 }
@@ -1098,7 +1098,7 @@ button.symbol svg,
   display: none;
 }
 .guideFold summary svg {
-  color: #596880;
+  color: #65594f;
 }
 .guideFold summary svg:last-child {
   margin-left: auto;
@@ -1117,7 +1117,7 @@ button.symbol svg,
   margin-top: 12px;
 }
 .goalFold summary {
-  color: #404b61;
+  color: #65594f;
 }
 .goalFold[open] ~ #goalPreview {
   display: none;
@@ -1143,5 +1143,209 @@ button.symbol svg,
   }
   .guideFold summary {
     padding: 13px 2px;
+  }
+}
+/* Paper, ink, and marginalia */
+.landing,
+main:has(.desk) {
+  background:
+    radial-gradient(ellipse at 76% 82%, #f5ead9, transparent 57%),
+    linear-gradient(115deg, #fdfbf7 15%, #faf6ee 80%, #f7eddd);
+}
+.landing h1 {
+  font-weight: 515;
+  color: #302520;
+}
+.intro > svg,
+.brand svg,
+.readerHead .crumb > svg {
+  color: #713336;
+}
+.landing p {
+  color: #615346;
+}
+.roles .primary,
+.deskActions .primary,
+.panelBody .primary,
+dialog .primary {
+  background: #a34229;
+  color: white;
+  box-shadow: 0 2px 5px #67321517;
+}
+.primary:hover,
+.roles .primary:hover,
+.deskActions .primary:hover,
+.panelBody .primary:hover,
+dialog .primary:hover {
+  background: #84321e;
+}
+.roles button:not(.primary) {
+  background: #fffdf9c9;
+  border-color: #d7cbbc;
+  color: #45332b;
+}
+.roles button:not(.primary):hover {
+  background: #fff;
+  border-color: #af765b;
+}
+.localePicker {
+  position: absolute;
+  top: clamp(20px, 4.3vh, 50px);
+  right: clamp(20px, 5vw, 94px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #55463c;
+  font-size: 14px;
+}
+.localePicker svg {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+}
+.localePicker svg:last-child {
+  left: auto;
+  right: 11px;
+  width: 15px;
+}
+.localePicker select {
+  appearance: none;
+  cursor: pointer;
+  background: #fffdf9b8;
+  border-color: #ded3c5;
+  border-radius: 22px;
+  padding: 8px 32px 8px 39px;
+  line-height: 1.5;
+  font-weight: 480;
+  color: inherit;
+}
+.localePicker select:hover {
+  border-color: #b3896f;
+}
+.readerHead,
+.deskHead,
+.rail,
+.panelHead,
+.work aside,
+dialog {
+  background: #fffefa;
+}
+.panelBody .firstRead {
+  background: linear-gradient(126deg, #fbf0e1, #f6e8d7);
+}
+.firstRead small {
+  color: #893a27;
+}
+.firstRead small:before {
+  background: #b55132;
+}
+.panelBody .firstRead h3 {
+  color: #3b281f;
+}
+.panelBody .task,
+.panelBody .think,
+.panelBody .promptLine,
+.panelBody blockquote {
+  background: #f7f2e7;
+  color: #4e4134;
+}
+.panelBody blockquote {
+  border-color: #bc843a;
+}
+.rail .active,
+.noteBar [aria-pressed="true"] {
+  background: #f8e9de;
+  color: #913b26;
+}
+.panelBody .sampleQ small,
+.stats,
+.panelBody .term {
+  background: #f4efe6;
+  color: #684731;
+}
+.pdf-mark.mint {
+  background: #f1b74085;
+}
+.pdf-scroll,
+.work {
+  background: #eeeae2;
+}
+.pdf-sheet {
+  background: white;
+}
+#meter {
+  background: #b46140;
+}
+:lang(en) .roles button {
+  min-width: 142px;
+}
+:lang(en) .landing p {
+  max-width: 26em;
+}
+:lang(en) .rail button {
+  font-size: 12px;
+}
+:lang(en) .panelBody .firstRead h3 {
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+:lang(en) .deskActions button {
+  white-space: normal;
+}
+:lang(en) .panelBody .chips {
+  flex-wrap: wrap;
+}
+:lang(en) .panelBody .routes {
+  flex-wrap: nowrap;
+}
+:lang(en) #tools {
+  max-width: calc(100vw - 10px);
+}
+:lang(en) .panelBody .link {
+  font-size: 13px;
+}
+@media (max-width: 740px) {
+  .localePicker {
+    top: 16px;
+    right: 6vw;
+    font-size: 13px;
+  }
+  .landing {
+    padding-top: max(84px, 12svh);
+  }
+  .landing p br {
+    display: none;
+  }
+  :lang(en) .landing p {
+    font-size: 16px;
+    max-width: 22em;
+  }
+  :lang(en) .roles button {
+    min-width: 0;
+  }
+  :lang(en) .deskActions {
+    flex-wrap: wrap;
+  }
+  :lang(en) .deskActions button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  :lang(en) .collectionBar h2 {
+    font-size: 14px;
+  }
+  :lang(en) .roleName {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing {
+    padding-top: 32px;
+  }
+  .localePicker {
+    top: 10px;
+    right: 14px;
   }
 }

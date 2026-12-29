@@ -12,7 +12,7 @@
   gap: 5px 9px;
   padding: 5px 8px;
   border-bottom: 1px solid var(--line);
-  background: #fbfcfe;
+  background: #f7f2ea;
 }
 .pdf-control-group {
   display: inline-flex;
@@ -71,7 +71,7 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 5px;
-  box-shadow: 0 4px 12px #18253815;
+  box-shadow: 0 4px 12px #3c342d15;
 }
 .pdf-search-fields input {
   flex: 1;
@@ -98,14 +98,14 @@
   overflow: auto;
   display: grid;
   justify-items: center;
-  background: #e8edf4;
+  background: #f7f2ea;
   padding: 11px;
 }
 .pdf-sheet {
   position: relative;
   min-width: 0;
   background: white;
-  box-shadow: 0 1px 4px #18253823;
+  box-shadow: 0 1px 4px #3c342d23;
   justify-self: start;
 }
 .pdf-sheet canvas {
@@ -125,10 +125,10 @@
   background: #ffc92c88;
 }
 .pdf-mark.mint {
-  background: #80abff80;
+  background: #ecac3a80;
 }
 .pdf-mark.lavender {
-  background: #ad87de8a;
+  background: #c794a48a;
 }
 .textLayer {
   position: absolute;
@@ -166,18 +166,18 @@
   display: contents;
 }
 .textLayer ::selection {
-  background: #75a0db88;
+  background: #ecac3a88;
   color: transparent;
 }
 .textLayer br::selection {
   background: transparent;
 }
 :root {
-  --ink: #191c24;
-  --muted: #526078;
-  --sub: #44536a;
-  --line: #dce2ed;
-  --blue: #244bd3;
+  --ink: #2b2420;
+  --muted: #65594f;
+  --sub: #65594f;
+  --line: #e5ddd1;
+  --blue: #a34029;
   --accent: #bb542c;
   color: var(--ink);
   font:
@@ -186,7 +186,7 @@
     BlinkMacSystemFont,
     "PingFang SC",
     sans-serif;
-  background: #f7f8fb;
+  background: #f7f2ea;
 }
 * {
   box-sizing: border-box;
@@ -228,8 +228,8 @@ a {
   color: var(--blue);
 }
 button:hover {
-  background: #eff4ff;
-  border-color: #b0c1fa;
+  background: #f7f2ea;
+  border-color: #d4a785;
 }
 button:disabled {
   opacity: 0.5;
@@ -241,7 +241,7 @@ button:disabled {
   border-color: transparent;
 }
 .primary:hover {
-  background: #1a40b5;
+  background: #7e3020;
 }
 .link {
   border: 0;
@@ -267,7 +267,7 @@ nav,
   justify-content: center;
 }
 header {
-  background: #ffffff;
+  background: #fffefa;
   border-bottom: 1px solid var(--line);
   padding: 0 4vw;
   height: 68px;
@@ -295,7 +295,7 @@ section nav {
 .empty {
   text-align: center;
   padding: 9vh 18px;
-  background: #ffffff;
+  background: #fffefa;
   border: 1px solid var(--line);
   border-radius: 20px;
 }
@@ -331,10 +331,10 @@ dialog {
   border-radius: 18px;
   width: min(510px, 94%);
   padding: 28px;
-  box-shadow: 0 20px 100px #17223c33;
+  box-shadow: 0 20px 100px #3c342d33;
 }
 dialog::backdrop {
-  background: #17223c59;
+  background: #3c342d59;
   backdrop-filter: blur(4px);
 }
 dialog nav {
@@ -361,9 +361,9 @@ textarea {
 .upload {
   cursor: pointer;
   text-align: center;
-  background: #f5f8ff;
+  background: #f7f2ea;
   padding: 25px 10px;
-  border: 1px dashed #91a7ed;
+  border: 1px dashed #c67e53;
   border-radius: 12px;
   font-size: 17px;
 }
@@ -377,7 +377,7 @@ dialog .primary {
 #chosen,
 .task {
   padding: 12px 14px;
-  background: #f0f4ff;
+  background: #f7f2ea;
   border-radius: 10px;
   margin: 12px 0;
   overflow-wrap: anywhere;
@@ -411,7 +411,7 @@ dialog .primary {
   flex: 1;
   max-height: none;
   min-height: 0;
-  background: #e9edf4;
+  background: #eeeae2;
   padding: 16px;
 }
 .pdf-controls {
@@ -423,7 +423,7 @@ dialog .primary {
   padding: 2px 9px;
 }
 aside {
-  background: #ffffff;
+  background: #fffefa;
   border-left: 1px solid var(--line);
   overflow: auto;
   padding: 0 20px 48px;
@@ -432,7 +432,7 @@ aside {
 aside nav {
   position: sticky;
   top: 0;
-  background: #ffffff;
+  background: #fffefa;
   gap: 4px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
@@ -447,7 +447,7 @@ aside nav button {
   font-size: 14px;
 }
 .active {
-  background: #e8eeff;
+  background: #faebdc;
 }
 blockquote {
   margin: 12px 0;
@@ -535,10 +535,10 @@ dialog h3 {
 #split {
   cursor: col-resize;
   touch-action: none;
-  background: #e9edf4;
+  background: #eeeae2;
 }
 #split:hover {
-  background: #7792e9;
+  background: #c67e53;
 }
 .work.focus {
   grid-template-columns: 1fr;
@@ -552,7 +552,7 @@ dialog h3 {
   position: relative;
   overflow-anchor: none;
   overscroll-behavior: contain;
-  background: #e9edf4;
+  background: #eeeae2;
 }
 .pdf-sheet {
   margin: 0 auto 16px;
@@ -563,7 +563,7 @@ dialog h3 {
   position: absolute;
   inset: 40px;
   text-align: center;
-  color: #afb8ca;
+  color: #c7b6a2;
 }
 #meter {
   background: #b88036;
@@ -585,11 +585,11 @@ dialog h3 {
   max-height: 75dvh;
   overflow: auto;
   z-index: 5;
-  background: #ffffff;
+  background: #fffefa;
   border: 1px solid var(--line);
   border-radius: 15px;
   padding: 17px;
-  box-shadow: 0 12px 55px #17214025;
+  box-shadow: 0 12px 55px #3c342d25;
 }
 #outline nav {
   justify-content: space-between;
@@ -598,9 +598,9 @@ dialog h3 {
   position: fixed;
   z-index: 7;
   padding: 5px;
-  background: #202b45;
+  background: #3c342d;
   border-radius: 12px;
-  box-shadow: 0 4px 16px #17223c44;
+  box-shadow: 0 4px 16px #3c342d44;
   max-width: 98vw;
 }
 #tools button {
@@ -611,24 +611,24 @@ dialog h3 {
   border: none;
 }
 #tools button:hover {
-  background: #445273;
+  background: #65594f;
 }
 .flag {
   position: absolute;
   right: 0;
   z-index: 2;
-  background: #355ac7;
+  background: #933f2c;
   color: white;
   padding: 3px 6px;
   font-size: 11px;
   border-radius: 7px 0 0 7px;
 }
 .flag:hover {
-  background: #183694;
+  background: #7e3020;
 }
 .pdf-mark.peer {
-  background: #81b9dd44;
-  border-bottom: 2px solid #599fc3;
+  background: #b88b6444;
+  border-bottom: 2px solid #b88b64;
 }
 .chapter {
   display: flex;
@@ -656,7 +656,7 @@ aside p {
   line-height: 1.8;
 }
 aside nav {
-  background: #ffffff;
+  background: #fffefa;
   padding: 12px 0;
 }
 aside nav button {
@@ -668,7 +668,7 @@ aside textarea {
 }
 aside textarea:focus,
 input:focus {
-  outline: 2px solid #365fea;
+  outline: 2px solid #933f2c;
   outline-offset: 1px;
 }
 aside details,
@@ -707,12 +707,12 @@ article {
   font-size: 13px;
 }
 .steps span {
-  background: #eff3fb;
+  background: #f7f2ea;
   border-radius: 5px;
 }
 .cite {
-  background: #eaf0ff;
-  color: #2349bb;
+  background: #faebdc;
+  color: #933f2c;
   padding: 1px 6px;
   margin: 2px;
 }
@@ -866,25 +866,25 @@ aside #answer blockquote {
 }
 .sampleQ span:last-child {
   margin-left: auto;
-  color: #4261b1;
+  color: #933f2c;
 }
 .openShelf {
   display: block;
   margin: 14px 0 6px;
   width: 100%;
-  background: #edf2ff;
-  border: 1px solid #c9d6ff;
+  background: #f7ecdd;
+  border: 1px solid #e5ddd1;
   font-size: 14px;
 }
 .think,
 .promptLine {
-  background: #eff3ff;
+  background: #f7f2ea;
   padding: 12px 14px;
   border-radius: 12px;
   font-size: 14px;
 }
 .think p {
-  color: #293c61;
+  color: #3c342d;
   margin-top: 4px;
 }
 .think button {
@@ -893,7 +893,7 @@ aside #answer blockquote {
 }
 /* Page hierarchy and keyboard navigation */
 :focus-visible {
-  outline: 3px solid #4166df;
+  outline: 3px solid #933f2c;
   outline-offset: 2px;
 }
 :focus:not(:focus-visible),
@@ -907,7 +907,7 @@ aside #answer blockquote {
   margin: 0 !important;
 }
 .primary {
-  box-shadow: 0 3px 8px #2047bd1a;
+  box-shadow: 0 3px 8px #933f2c1a;
 }
 .brand {
   font-weight: 600;
@@ -924,7 +924,7 @@ section {
 }
 .empty,
 .card {
-  box-shadow: 0 5px 18px #26396505;
+  box-shadow: 0 5px 18px #3c342d05;
 }
 .emptyIcon {
   margin: 0 auto 28px;
@@ -933,7 +933,7 @@ section {
   width: 74px;
   height: 74px;
   border-radius: 24px;
-  background: #edf2ff;
+  background: #f7ecdd;
   color: var(--blue);
 }
 .emptyIcon svg {
@@ -968,7 +968,7 @@ section {
 }
 .upload.over,
 .upload:hover {
-  background: #e6edff;
+  background: #faebdc;
   border-color: var(--blue);
 }
 .dropHint {
@@ -1003,12 +1003,12 @@ dialog nav {
 }
 #chosen,
 .task {
-  border-left: 3px solid #6884ec;
+  border-left: 3px solid #c67e53;
   border-radius: 4px 10px 10px 4px;
 }
 .task p,
 .promptLine {
-  color: #364763;
+  color: #3c342d;
 }
 .work {
   --side: clamp(380px, 32vw, 500px);
@@ -1021,13 +1021,13 @@ dialog nav {
   white-space: nowrap;
 }
 .pdf-controls button {
-  color: #344463;
+  color: #3c342d;
   min-height: 34px;
   min-width: 32px;
   border-color: transparent;
 }
 .pdf-controls button:hover {
-  background: #eff3fe;
+  background: #f7f2ea;
   color: var(--blue);
 }
 .pdf-controls input[type="number"] {
@@ -1042,7 +1042,7 @@ dialog nav {
   gap: 4px;
 }
 #meter {
-  background: #5172e5;
+  background: #933f2c;
   flex-shrink: 0;
 }
 #pdf {
@@ -1053,7 +1053,7 @@ dialog nav {
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  box-shadow: 0 4px 24px #16244a24;
+  box-shadow: 0 4px 24px #3c342d24;
   z-index: 4;
   border-radius: 30px;
   font-size: 14px;
@@ -1067,7 +1067,7 @@ aside nav {
 aside nav button {
   padding: 14px 0;
   border-radius: 0;
-  color: #536078;
+  color: #65594f;
   border-bottom: 3px solid transparent;
 }
 aside nav .active {
@@ -1236,7 +1236,7 @@ header [data-act="back"] svg {
 header strong {
   font-weight: 480;
   letter-spacing: -0.015em;
-  color: #414854;
+  color: #65594f;
   border-left: 1px solid var(--line);
   padding-left: 18px;
 }
@@ -1266,7 +1266,7 @@ section h1 {
   letter-spacing: -0.018em;
 }
 aside .prose {
-  color: #272d38;
+  color: #3c342d;
 }
 aside nav button,
 aside .sampleQ {
@@ -1277,7 +1277,7 @@ aside .sampleQ {
   isolation: isolate;
   overflow: hidden;
   min-height: 100dvh;
-  background: linear-gradient(108deg, #fcfcfc 25%, #f7f9fe 63%, #edf2ff);
+  background: linear-gradient(108deg, #fcfaf5 25%, #fcfaf5 63%, #f7ecdd);
   display: flex;
   align-items: center;
   padding: 64px 0 10vh 9vw;
@@ -1295,7 +1295,7 @@ aside .sampleQ {
   width: 44vw;
 }
 .intro > svg {
-  color: #294fe0;
+  color: #a34029;
   width: clamp(38px, 3.4vw, 58px);
   height: auto;
   display: block;
@@ -1308,13 +1308,13 @@ aside .sampleQ {
   line-height: 1.14;
   margin: 30px 0 19px;
   white-space: nowrap;
-  color: #12151d;
+  color: #2b2420;
 }
 .landing p {
   font-size: clamp(16px, 1.23vw, 22px);
   line-height: 1.85;
   max-width: 26em;
-  color: #4e5668;
+  color: #65594f;
 }
 .roles {
   display: flex;
@@ -1331,10 +1331,10 @@ aside .sampleQ {
   font-weight: 500;
   border-radius: 8px;
   padding: 14px 20px;
-  color: #212632;
-  background: #ffffff90;
-  border-color: #cdd3de;
-  box-shadow: 0 2px 4px #223d7506;
+  color: #3c342d;
+  background: #fffefa90;
+  border-color: #e5ddd1;
+  box-shadow: 0 2px 4px #933f2c06;
   transition:
     background 0.18s,
     border-color 0.18s;
@@ -1345,17 +1345,17 @@ aside .sampleQ {
   stroke-linecap: round;
 }
 .roles .primary {
-  background: #234add;
+  background: #a34029;
   color: white;
   border-color: transparent;
-  box-shadow: 0 3px 8px #234add18;
+  box-shadow: 0 3px 8px #a3402918;
 }
 .roles button:hover {
   background: #fff;
-  border-color: #697da7;
+  border-color: #65594f;
 }
 .roles .primary:hover {
-  background: #173bbe;
+  background: #7e3020;
   border-color: transparent;
 }
 @media (max-width: 900px) {

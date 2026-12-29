@@ -1,0 +1,1766 @@
+{
+ "请在同一服务地址的独立浏览器中输入小组码。持码即可加入，请妥善分享。": [
+  "Enter the code in another browser on the same server. Anyone with the code can join, so share it carefully.",
+  "請在同一服務地址的獨立瀏覽器中輸入小組碼。持碼即可加入，請妥善分享。"
+ ],
+ "公开版小组只保存在当前浏览器。跨设备共读需要部署服务端。": [
+  "Public groups are stored only in this browser. Sharing across devices requires a server.",
+  "公開版小組只儲存在當前瀏覽器。跨裝置共讀需要部署服務端。"
+ ],
+ "关闭": [
+  "Close",
+  "關閉"
+ ],
+ "请使用其他显示名。": [
+  "Please choose another display name.",
+  "請使用其他顯示名。"
+ ],
+ "找不到这个小组，请检查小组码。": [
+  "Group not found. Check the code.",
+  "找不到這個小組，請檢查小組碼。"
+ ],
+ "姓名已使用，请换一个显示名。": [
+  "That name is taken. Choose another display name.",
+  "姓名已使用，請換一個顯示名。"
+ ],
+ "当前会话无权操作。请用独立浏览器加入老师创建的小组。": [
+  "Access denied. Use a separate browser session to join as a student.",
+  "當前會話無權操作。請用獨立瀏覽器加入老師建立的小組。"
+ ],
+ "操作失败，请检查输入后重试。": [
+  "Could not complete the action. Check your input and try again.",
+  "操作失敗，請檢查輸入後重試。"
+ ],
+ "AI 未连接。公开版无法调用模型，你仍可保存笔记或提交观点。": [
+  "AI is offline. You can still save notes and post to your group.",
+  "AI 未連線。公開版無法呼叫模型，你仍可儲存筆記或提交觀點。"
+ ],
+ "本浏览器中没有这个小组，请核对小组码。": [
+  "Group not found in this browser. Check the code.",
+  "本瀏覽器中沒有這個小組，請核對小組碼。"
+ ],
+ "老师": [
+  "Teacher",
+  "老師"
+ ],
+ "STEM 学生如何备考？": [
+  "How do STEM students study?",
+  "STEM 學生如何備考？"
+ ],
+ "行为描述如何改变意图判断？": [
+  "Does wording change how we judge intent?",
+  "行為描述如何改變意圖判斷？"
+ ],
+ "代理指标何时失效？": [
+  "When do proxy measures fail?",
+  "代理指標何時失效？"
+ ],
+ "笔记": [
+  "Notes",
+  "筆記"
+ ],
+ "讨论": [
+  "Discuss",
+  "討論"
+ ],
+ "位成员": [
+  "members",
+  "位成員"
+ ],
+ "观点": [
+  "Claim",
+  "觀點"
+ ],
+ "修订": [
+  "Revision",
+  "修訂"
+ ],
+ "人提交": [
+  "submitted",
+  "人提交"
+ ],
+ "条待审阅": [
+  "to review",
+  "條待審閱"
+ ],
+ "上次读到第": [
+  "Last read on p.",
+  "上次讀到第"
+ ],
+ "页": [
+  "pages",
+  "頁"
+ ],
+ "未开始": [
+  "Not started",
+  "未開始"
+ ],
+ "条记录": [
+  "entries",
+  "條記錄"
+ ],
+ "草稿": [
+  "draft",
+  "草稿"
+ ],
+ "小组": [
+  "Group",
+  "小組"
+ ],
+ "导读": [
+  "Guide",
+  "導讀"
+ ],
+ "阅读小组": [
+  "Reading group",
+  "閱讀小組"
+ ],
+ "个人阅读": [
+  "Independent reading",
+  "個人閱讀"
+ ],
+ "管理小组": [
+  "Manage group",
+  "管理小組"
+ ],
+ "继续阅读": [
+  "Resume",
+  "繼續閱讀"
+ ],
+ "审阅": [
+  "Review",
+  "審閱"
+ ],
+ "问 AI": [
+  "Ask AI",
+  "問 AI"
+ ],
+ "Reading Studio · 共读": [
+  "Reading Studio",
+  "Reading Studio · 共讀"
+ ],
+ "我是学生": [
+  "Student",
+  "我是學生"
+ ],
+ "我是老师": [
+  "Teacher",
+  "我是老師"
+ ],
+ "借助 AI 研读论文，回到原文核对证据，": [
+  "Read papers with AI, check the evidence and refine",
+  "藉助 AI 研讀論文，回到原文核對證據，"
+ ],
+ "在同伴讨论中修正自己的理解。": [
+  "your thinking through discussion.",
+  "在同伴討論中修正自己的理解。"
+ ],
+ "我的小组": [
+  "My groups",
+  "我的小組"
+ ],
+ "我的阅读": [
+  "My reading",
+  "我的閱讀"
+ ],
+ "返回": [
+  "Back to",
+  "返回"
+ ],
+ "教师端": [
+  "Teacher",
+  "教師端"
+ ],
+ "学生端": [
+  "Student",
+  "學生端"
+ ],
+ "设置": [
+  "Settings",
+  "設定"
+ ],
+ "返回首页": [
+  "Home",
+  "返回首頁"
+ ],
+ "阅读材料": [
+  "Paper details",
+  "閱讀材料"
+ ],
+ "未配置": [
+  "Not configured",
+  "未配置"
+ ],
+ "服务端模型 ·": [
+  "Server model ·",
+  "服務端模型 ·"
+ ],
+ "。管理员在 .env 设置 OPENAI_BASE_URL、OPENAI_MODEL 和可选的 OPENAI_API_KEY 后重启。仅本机地址可用 HTTP。": [
+  ". Configure OPENAI_BASE_URL, OPENAI_MODEL and optionally OPENAI_API_KEY in the server .env file, then restart. HTTP is limited to localhost.",
+  "。管理員在 .env 設定 OPENAI_BASE_URL、OPENAI_MODEL 和可選的 OPENAI_API_KEY 後重啟。僅本機地址可用 HTTP。"
+ ],
+ "公开版三篇测试论文有预生成问答。自由提问需在本地部署版配置模型。": [
+  "The three sample papers include prepared answers. Connect a model on a local server for open-ended questions.",
+  "公開版三篇測試論文有預生成問答。自由提問需在本地部署版配置模型。"
+ ],
+ "请求 AI 时会发送相关原文、问题及近期对话，观点检查和小组分析会发送相应笔记或提交。": [
+  "AI requests include relevant excerpts, your question and recent conversation. Reviews and group analysis also send the relevant notes or posts.",
+  "請求 AI 時會發送相關原文、問題及近期對話，觀點檢查和小組分析會發送相應筆記或提交。"
+ ],
+ "查找预生成问答时，问题不会发送给模型。清除网站数据会删除本机记录，请先导出成果。": [
+  "Searching prepared answers sends nothing to a model. Clearing site data removes your records. Export your work first.",
+  "查詢預生成問答時，問題不會發送給模型。清除網站資料會刪除本機記錄，請先匯出成果。"
+ ],
+ "模型连接": [
+  "Model connection",
+  "模型連線"
+ ],
+ "数据保存": [
+  "Data storage",
+  "資料儲存"
+ ],
+ "个人 PDF、笔记和私人反思留在此浏览器。": [
+  "Personal PDFs, notes and private reflections stay in this browser.",
+  "個人 PDF、筆記和私人反思留在此瀏覽器。"
+ ],
+ "创建阅读小组": [
+  "Create a group",
+  "建立閱讀小組"
+ ],
+ "开始个人阅读": [
+  "Start reading",
+  "開始個人閱讀"
+ ],
+ "加入小组": [
+  "Join a group",
+  "加入小組"
+ ],
+ "查看各组进度，跟进学生的观点与修订。": [
+  "Track submissions and review how students revise their ideas.",
+  "檢視各組進度，跟進學生的觀點與修訂。"
+ ],
+ "打开一篇论文，继续上次的阅读。": [
+  "Open a paper to pick up where you left off.",
+  "開啟一篇論文，繼續上次的閱讀。"
+ ],
+ "选择论文，布置阅读任务，邀请学生一起讨论。": [
+  "Choose a paper, set a task and invite students.",
+  "選擇論文，佈置閱讀任務，邀請學生一起討論。"
+ ],
+ "选择论文、设置任务，在当前浏览器体验师生共读。": [
+  "Choose a paper and set a task to try group reading in this browser.",
+  "選擇論文、設定任務，在當前瀏覽器體驗師生共讀。"
+ ],
+ "上传 PDF 开始研读，或加入老师的阅读小组。": [
+  "Upload a PDF or join your teacher’s reading group.",
+  "上傳 PDF 開始研讀，或加入老師的閱讀小組。"
+ ],
+ "阅读记录": [
+  "Reading history",
+  "閱讀記錄"
+ ],
+ "查原文": [
+  "Search",
+  "查原文"
+ ],
+ "搜索小组或论文": [
+  "Find groups or papers",
+  "搜尋小組或論文"
+ ],
+ "搜索论文或小组": [
+  "Find papers or groups",
+  "搜尋論文或小組"
+ ],
+ "搜索阅读记录": [
+  "Search reading history",
+  "搜尋閱讀記錄"
+ ],
+ "没有匹配的记录，请换个关键词。": [
+  "No matches. Try another keyword.",
+  "沒有匹配的記錄，請換個關鍵詞。"
+ ],
+ "小组名称": [
+  "Group name",
+  "小組名稱"
+ ],
+ "例如，教育研究共读组": [
+  "e.g. Education research seminar",
+  "例如，教育研究共讀組"
+ ],
+ "上传至小组服务器": [
+  "Uploaded to the group server",
+  "上傳至小組伺服器"
+ ],
+ "保存在此浏览器": [
+  "Stored in this browser",
+  "儲存在此瀏覽器"
+ ],
+ "用测试论文试试": [
+  "Try a sample paper",
+  "用測試論文試試"
+ ],
+ "根据材料拟定任务": [
+  "Suggest a reading task",
+  "根據材料擬定任務"
+ ],
+ "阅读任务": [
+  "Reading task",
+  "閱讀任務"
+ ],
+ "请引用一句结论，解释研究设计能支持什么判断。": [
+  "Quote a conclusion and explain what the study design supports.",
+  "請引用一句結論，解釋研究設計能支援什麼判斷。"
+ ],
+ "创建并邀请": [
+  "Create and invite",
+  "建立並邀請"
+ ],
+ "创建并查看小组码": [
+  "Create and get code",
+  "建立並檢視小組碼"
+ ],
+ "确认并阅读": [
+  "Open paper",
+  "確認並閱讀"
+ ],
+ "↑　上传 PDF": [
+  "↑ Upload PDF",
+  "↑　上傳 PDF"
+ ],
+ "或拖到这里": [
+  "or drop it here",
+  "或拖到這裡"
+ ],
+ "最多 30 MB ·": [
+  "Up to 30 MB ·",
+  "最多 30 MB ·"
+ ],
+ "请一次只放入一份 PDF。": [
+  "Drop one PDF at a time.",
+  "請一次只放入一份 PDF。"
+ ],
+ "正在检查 PDF…": [
+  "Checking PDF…",
+  "正在檢查 PDF…"
+ ],
+ "请先选择一份材料。": [
+  "Choose a paper first.",
+  "請先選擇一份材料。"
+ ],
+ "请填写小组名。": [
+  "Enter a group name.",
+  "請填寫小組名。"
+ ],
+ "请填写阅读任务。": [
+  "Add a reading task.",
+  "請填寫閱讀任務。"
+ ],
+ "查看小组": [
+  "Preview group",
+  "檢視小組"
+ ],
+ "小组码": [
+  "Group code",
+  "小組碼"
+ ],
+ "已填入体验码，含 4 位模拟同伴。也可以替换为老师分享的小组码。": [
+  "The example code joins a practice group with four simulated peers. Replace it with your teacher’s code to join their group.",
+  "已填入體驗碼，含 4 位模擬同伴。也可以替換為老師分享的小組碼。"
+ ],
+ "请填写小组码。": [
+  "Enter a group code.",
+  "請填寫小組碼。"
+ ],
+ "请检查小组码格式。": [
+  "Check the format of the group code.",
+  "請檢查小組碼格式。"
+ ],
+ "确认加入": [
+  "Confirm and join",
+  "確認加入"
+ ],
+ "体验组的成员和讨论示例为预先编写，个人操作只保存在此浏览器。": [
+  "Sample members and discussions are scripted. Your activity stays in this browser.",
+  "體驗組的成員和討論示例為預先編寫，個人操作只儲存在此瀏覽器。"
+ ],
+ "读者": [
+  "Reader",
+  "讀者"
+ ],
+ "组内显示姓名": [
+  "Display name",
+  "組內顯示姓名"
+ ],
+ "请填写姓名。": [
+  "Enter a name.",
+  "請填寫姓名。"
+ ],
+ "请使用学生姓名。": [
+  "Enter a student name.",
+  "請使用學生姓名。"
+ ],
+ "已有新版本，请刷新后合并。": [
+  "A newer version is available. Refresh and merge your changes.",
+  "已有新版本，請重新整理後合併。"
+ ],
+ "第": [
+  "p.",
+  "第"
+ ],
+ "正在打开材料…": [
+  "Opening paper…",
+  "正在開啟材料…"
+ ],
+ "拖动调整侧栏": [
+  "Drag to resize the panel",
+  "拖動調整側欄"
+ ],
+ "阅读工具": [
+  "Reading tools",
+  "閱讀工具"
+ ],
+ "要用这段原文替换当前草稿的引文吗？": [
+  "Replace the quotation in your draft with this passage?",
+  "要用這段原文替換當前草稿的引文嗎？"
+ ],
+ "选文": [
+  "Selection",
+  "選文"
+ ],
+ "相关问答": [
+  "Related Q&A",
+  "相關問答"
+ ],
+ "翻译": [
+  "Translate",
+  "翻譯"
+ ],
+ "解释": [
+  "Explain",
+  "解釋"
+ ],
+ "分析": [
+  "Analyze",
+  "分析"
+ ],
+ "高亮": [
+  "Highlight",
+  "高亮"
+ ],
+ "本页": [
+  "This page",
+  "本頁"
+ ],
+ "打开失败。": [
+  "Unable to open.",
+  "開啟失敗。"
+ ],
+ "取消书签": [
+  "Remove bookmark",
+  "取消書籤"
+ ],
+ "收藏本页": [
+  "Bookmark page",
+  "收藏本頁"
+ ],
+ "退出专注": [
+  "Exit focus",
+  "退出專注"
+ ],
+ "专注": [
+  "Focus",
+  "專注"
+ ],
+ "专注阅读": [
+  "Focus mode",
+  "專注閱讀"
+ ],
+ "返回原文": [
+  "Back to paper",
+  "返回原文"
+ ],
+ "展开面板": [
+  "Expand panel",
+  "展開面板"
+ ],
+ "正在打开 PDF，请稍后再定位。": [
+  "Opening the PDF. Try again in a moment.",
+  "正在開啟 PDF，請稍後再定位。"
+ ],
+ "↩ 返回第": [
+  "↩ Back to p.",
+  "↩ 返回第"
+ ],
+ "未识别章节，可按页浏览": [
+  "No sections detected. Browse by page.",
+  "未識別章節，可按頁瀏覽"
+ ],
+ "正在识别章节…": [
+  "Finding sections…",
+  "正在識別章節…"
+ ],
+ "收起": [
+  "Collapse",
+  "收起"
+ ],
+ "★ 书签": [
+  "★ Bookmark",
+  "★ 書籤"
+ ],
+ "点击 ☆ 收藏当前页": [
+  "Use the bookmark icon to save the current page.",
+  "點選 ☆ 收藏當前頁"
+ ],
+ "显示共同批注": [
+  "Show group annotations",
+  "顯示共同批註"
+ ],
+ "隐藏共同批注": [
+  "Hide group annotations",
+  "隱藏共同批註"
+ ],
+ "论文导航": [
+  "Navigate paper",
+  "論文導航"
+ ],
+ "搜索原文": [
+  "Search paper",
+  "搜尋原文"
+ ],
+ "章节": [
+  "Sections",
+  "章節"
+ ],
+ "书签与标注": [
+  "Bookmarks and annotations",
+  "書籤與標註"
+ ],
+ "未找到原文": [
+  "No matching text",
+  "未找到原文"
+ ],
+ "全文": [
+  "Full paper",
+  "全文"
+ ],
+ "这段选文": [
+  "this passage",
+  "這段選文"
+ ],
+ "已保存": [
+  "Saved",
+  "已儲存"
+ ],
+ "反思": [
+  "Reflection",
+  "反思"
+ ],
+ "学习习惯改变了，成绩就会提高吗？": [
+  "Do better study habits lead to higher grades?",
+  "學習習慣改變了，成績就會提高嗎？"
+ ],
+ "先看作者提出的研究问题，找出他们用什么衡量学习习惯。": [
+  "Look at the research question. How did the authors measure study habits?",
+  "先看作者提出的研究問題，找出他們用什麼衡量學習習慣。"
+ ],
+ "换个说法，会改变我们对意图的判断吗？": [
+  "Can wording change how we judge intent?",
+  "換個說法，會改變我們對意圖的判斷嗎？"
+ ],
+ "先看支票实验。留意作者如何用不同措辞描述同一个动作。": [
+  "Start with the check-writing experiment. How many ways do the authors describe the same action?",
+  "先看支票實驗。留意作者如何用不同措辭描述同一個動作。"
+ ],
+ "点击更多，真的代表更满意吗？": [
+  "Do more clicks mean greater satisfaction?",
+  "點選更多，真的代表更滿意嗎？"
+ ],
+ "先看作者用什么衡量满意度，再想想这个指标遗漏了什么。": [
+  "Find the authors’ measure of satisfaction. What might it miss?",
+  "先看作者用什麼衡量滿意度，再想想這個指標遺漏了什麼。"
+ ],
+ "作者想回答什么问题？": [
+  "What question are the authors asking?",
+  "作者想回答什麼問題？"
+ ],
+ "从摘要或引言中选一句关键原文，记下你的理解。": [
+  "Select a sentence from the abstract or introduction and note your interpretation.",
+  "從摘要或引言中選一句關鍵原文，記下你的理解。"
+ ],
+ "查看第": [
+  "Read p.",
+  "檢視第"
+ ],
+ "页原文": [
+  "",
+  "頁原文"
+ ],
+ "用 AI 梳理全文": [
+  "Outline with AI",
+  "用 AI 梳理全文"
+ ],
+ "在原文中查找": [
+  "Search the paper",
+  "在原文中查詢"
+ ],
+ "小组任务": [
+  "Group task",
+  "小組任務"
+ ],
+ "从这里开始": [
+  "Start here",
+  "從這裡開始"
+ ],
+ "tab:讨论": [
+  "tab:讨论",
+  "tab:討論"
+ ],
+ "参与讨论": [
+  "Join discussion",
+  "參與討論"
+ ],
+ "阅读路线": [
+  "Reading path",
+  "閱讀路線"
+ ],
+ "速读": [
+  "Skim",
+  "速讀"
+ ],
+ "精读": [
+  "In depth",
+  "精讀"
+ ],
+ "逆序阅读": [
+  "Reverse",
+  "逆序閱讀"
+ ],
+ "打开目录": [
+  "Open contents",
+  "開啟目錄"
+ ],
+ "核心概念": [
+  "Key concepts",
+  "核心概念"
+ ],
+ "文中高频词": [
+  "Frequent terms",
+  "文中高頻詞"
+ ],
+ "AI 梳理全文": [
+  "Outline with AI",
+  "AI 梳理全文"
+ ],
+ "文中如何使用": [
+  "How does the paper use",
+  "文中如何使用"
+ ],
+ "这个概念？": [
+  "as a concept?",
+  "這個概念？"
+ ],
+ "概览": [
+  "Overview",
+  "概覽"
+ ],
+ "梳理研究问题、方法、结论和局限。": [
+  "Outline the question, methods, findings and limitations.",
+  "梳理研究問題、方法、結論和侷限。"
+ ],
+ "成果": [
+  "Report",
+  "成果"
+ ],
+ "论文导读": [
+  "Reading guide",
+  "論文導讀"
+ ],
+ "论文问答": [
+  "Paper Q&A",
+  "論文問答"
+ ],
+ "AI 助读": [
+  "AI reader",
+  "AI 助讀"
+ ],
+ "查找原文": [
+  "Search paper",
+  "查詢原文"
+ ],
+ "讨论与审阅": [
+  "Discussion and review",
+  "討論與審閱"
+ ],
+ "小组讨论": [
+  "Group discussion",
+  "小組討論"
+ ],
+ "我的笔记": [
+  "My notes",
+  "我的筆記"
+ ],
+ "小组管理": [
+  "Manage group",
+  "小組管理"
+ ],
+ "小组成果": [
+  "Group report",
+  "小組成果"
+ ],
+ "阅读成果": [
+  "Reading report",
+  "閱讀成果"
+ ],
+ "问答暂时不可用，可继续检索原文。": [
+  "Q&A is unavailable. You can still search the paper.",
+  "問答暫時不可用，可繼續檢索原文。"
+ ],
+ "正在读取论文问答…": [
+  "Loading questions…",
+  "正在讀取論文問答…"
+ ],
+ "已读": [
+  "Read",
+  "已讀"
+ ],
+ "按问题阅读": [
+  "Explore questions",
+  "按問題閱讀"
+ ],
+ "全部 8 问": [
+  "All 8 questions",
+  "全部 8 問"
+ ],
+ "8 个问题": [
+  "8 questions",
+  "8 個問題"
+ ],
+ "查找": [
+  "Search",
+  "查詢"
+ ],
+ "搜索预生成问题或原文": [
+  "Search prepared questions or the paper",
+  "搜尋預生成問題或原文"
+ ],
+ "输入问题或关键词": [
+  "Ask a question or enter keywords",
+  "輸入問題或關鍵詞"
+ ],
+ "以下回答由 AI 根据论文预先生成。输入问题可匹配已有问答或查找原文。": [
+  "AI prepared these answers from the paper in advance. Search the existing questions or find passages in the text.",
+  "以下回答由 AI 根據論文預先生成。輸入問題可匹配已有問答或查詢原文。"
+ ],
+ "写下我的看法": [
+  "Write my view",
+  "寫下我的看法"
+ ],
+ "带到讨论": [
+  "Discuss with group",
+  "帶到討論"
+ ],
+ "换你判断": [
+  "Your turn",
+  "換你判斷"
+ ],
+ "继续追问": [
+  "Follow up",
+  "繼續追問"
+ ],
+ "‹ 全部问题": [
+  "‹ All questions",
+  "‹ 全部問題"
+ ],
+ "相关的预生成回答": [
+  "Related prepared answers",
+  "相關的預生成回答"
+ ],
+ "没有匹配的预生成回答。试试检索原文中的英文术语。": [
+  "No prepared answer matched. Try searching for a term from the paper.",
+  "沒有匹配的預生成回答。試試檢索原文中的英文術語。"
+ ],
+ "移除选文": [
+  "Clear selection",
+  "移除選文"
+ ],
+ "同页问答": [
+  "Questions on this page",
+  "同頁問答"
+ ],
+ "这页还没有预设问题，可查看全文问答": [
+  "No questions for this page. Explore the full list below.",
+  "這頁還沒有預設問題，可檢視全文問答"
+ ],
+ "原文检索 ·": [
+  "Paper search ·",
+  "原文檢索 ·"
+ ],
+ "段候选": [
+  "matches",
+  "段候選"
+ ],
+ "AI 预生成": [
+  "Prepared with AI",
+  "AI 預生成"
+ ],
+ "已恢复草稿。请先保存，再带入新证据。": [
+  "Draft restored. Save it before adding new evidence.",
+  "已恢復草稿。請先儲存，再帶入新證據。"
+ ],
+ "我的判断是……因为原文中……": [
+  "My interpretation is… because the evidence shows…",
+  "我的判斷是……因為原文中……"
+ ],
+ "〔未匹配〕": [
+  "[unmatched]",
+  "〔未匹配〕"
+ ],
+ "原文页": [
+  "Sources",
+  "原文頁"
+ ],
+ "检索页": [
+  "Retrieved pages",
+  "檢索頁"
+ ],
+ "带入笔记": [
+  "Add to notes",
+  "帶入筆記"
+ ],
+ "核对原文 ·": [
+  "Check evidence ·",
+  "核對原文 ·"
+ ],
+ "段": [
+  "excerpts",
+  "段"
+ ],
+ "请填写原文关键词。": [
+  "Enter a search term.",
+  "請填寫原文關鍵詞。"
+ ],
+ "正在打开 PDF，请稍后重试。": [
+  "Opening the PDF. Try again shortly.",
+  "正在開啟 PDF，請稍後重試。"
+ ],
+ "论文问答暂时无法加载。": [
+  "Could not load the questions.",
+  "論文問答暫時無法載入。"
+ ],
+ "公开版的 AI 问答仅适用于三篇测试论文。": [
+  "Prepared AI answers are available only for the three sample papers.",
+  "公開版的 AI 問答僅適用於三篇測試論文。"
+ ],
+ "找到": [
+  "Found",
+  "找到"
+ ],
+ "输入论文中的词句，点击页码回到原文。": [
+  "Search for words in the paper. Select a page number to see the passage.",
+  "輸入論文中的詞句，點選頁碼回到原文。"
+ ],
+ "原文关键词": [
+  "Search terms",
+  "原文關鍵詞"
+ ],
+ "输入原文关键词": [
+  "Enter words from the paper",
+  "輸入原文關鍵詞"
+ ],
+ "按问题检索全文，点击页码核对证据。": [
+  "Search the full text and select a page number to check the evidence.",
+  "按問題檢索全文，點選頁碼核對證據。"
+ ],
+ "研究设计有哪些局限？": [
+  "What are the limitations of this design?",
+  "研究設計有哪些侷限？"
+ ],
+ "哪里还没读懂？": [
+  "What would you like to clarify?",
+  "哪裡還沒讀懂？"
+ ],
+ "正在处理…": [
+  "Working…",
+  "正在處理…"
+ ],
+ "发送问题": [
+  "Ask",
+  "傳送問題"
+ ],
+ "只查原文": [
+  "Find passages",
+  "只查原文"
+ ],
+ "拆解这句话的逻辑和指代": [
+  "Explain the reasoning and references in this sentence.",
+  "拆解這句話的邏輯和指代"
+ ],
+ "这段证据支持因果推断吗？": [
+  "Does this evidence support a causal inference?",
+  "這段證據支援因果推斷嗎？"
+ ],
+ "用一个例子解释这段话": [
+  "Explain this passage with an example.",
+  "用一個例子解釋這段話"
+ ],
+ "研究如何分组？样本是否随机？": [
+  "How were groups formed? Was the sample random?",
+  "研究如何分組？樣本是否隨機？"
+ ],
+ "哪些证据支持主要结论？": [
+  "What evidence supports the main conclusion?",
+  "哪些證據支援主要結論？"
+ ],
+ "作者承认了哪些局限？": [
+  "What limitations do the authors acknowledge?",
+  "作者承認了哪些侷限？"
+ ],
+ "试试这些问题": [
+  "Try a question",
+  "試試這些問題"
+ ],
+ "模型请求包含相关片段和近期对话。回答需核对。": [
+  "Relevant passages and recent messages go to the model. Check the answer against the paper.",
+  "模型請求包含相關片段和近期對話。回答需核對。"
+ ],
+ "请先保存当前笔记，再带入回答。": [
+  "Save your current note before adding an answer.",
+  "請先儲存當前筆記，再帶入回答。"
+ ],
+ "AI 预生成 ·": [
+  "Prepared with AI ·",
+  "AI 預生成 ·"
+ ],
+ "AI 参考 ·": [
+  "AI suggestion ·",
+  "AI 參考 ·"
+ ],
+ "（第": [
+  "(p.",
+  "（第"
+ ],
+ "页）": [
+  ")",
+  "頁）"
+ ],
+ "] 第": [
+  "] p.",
+  "] 第"
+ ],
+ "检查": [
+  "Check",
+  "檢查"
+ ],
+ "请等待上一个问题完成。": [
+  "Wait for the previous question to finish.",
+  "請等待上一個問題完成。"
+ ],
+ "PDF 正在打开。": [
+  "Opening PDF…",
+  "PDF 正在開啟。"
+ ],
+ "没有可检索的文字，扫描件需要先做 OCR。": [
+  "No searchable text. Scanned PDFs need OCR.",
+  "沒有可檢索的文字，掃描件需要先做 OCR。"
+ ],
+ "AI 未连接。公开版仅提供原文检索，未生成回答。": [
+  "AI is offline. Only passages were retrieved. No answer was generated.",
+  "AI 未連線。公開版僅提供原文檢索，未生成回答。"
+ ],
+ "请输入一个问题或关键词。": [
+  "Enter a question or keyword.",
+  "請輸入一個問題或關鍵詞。"
+ ],
+ "本页还没有标注。拖选原文即可添加。": [
+  "No annotations here yet. Select text to add one.",
+  "本頁還沒有標註。拖選原文即可新增。"
+ ],
+ "保存的笔记、高亮和反思会显示在这里。": [
+  "Your notes, highlights and reflections will appear here.",
+  "儲存的筆記、高亮和反思會顯示在這裡。"
+ ],
+ "选取原文，或直接记录想法。": [
+  "Select a passage or write a note.",
+  "選取原文，或直接記錄想法。"
+ ],
+ "这段话改变了你的哪一个判断？": [
+  "What changed your mind about this passage?",
+  "這段話改變了你的哪一個判斷？"
+ ],
+ "保存修订": [
+  "Save revision",
+  "儲存修訂"
+ ],
+ "保存笔记": [
+  "Save note",
+  "儲存筆記"
+ ],
+ "取消": [
+  "Cancel",
+  "取消"
+ ],
+ "全部 ·": [
+  "All ·",
+  "全部 ·"
+ ],
+ "仅保存在当前浏览器": [
+  "Only in this browser",
+  "僅儲存在當前瀏覽器"
+ ],
+ "对照问答": [
+  "Compare with Q&A",
+  "對照問答"
+ ],
+ "检查观点": [
+  "Check claim",
+  "檢查觀點"
+ ],
+ "之前的版本": [
+  "Earlier versions",
+  "之前的版本"
+ ],
+ "」里有未保存的草稿。确定替换这份草稿吗？": [
+  "has an unsaved draft. Replace it?",
+  "」裡有未儲存的草稿。確定替換這份草稿嗎？"
+ ],
+ "检查我的观点，找出证据不足之处并追问：": [
+  "Check this claim for gaps in evidence and ask a follow-up question.",
+  "檢查我的觀點，找出證據不足之處並追問："
+ ],
+ "提交修订": [
+  "Submit revision",
+  "提交修訂"
+ ],
+ "发布审阅": [
+  "Post review",
+  "釋出審閱"
+ ],
+ "发送回应": [
+  "Reply",
+  "傳送回應"
+ ],
+ "发起讨论": [
+  "Start discussion",
+  "發起討論"
+ ],
+ "提交观点": [
+  "Post claim",
+  "提交觀點"
+ ],
+ "回复": [
+  "Reply to",
+  "回覆"
+ ],
+ "提出一个值得讨论的问题…": [
+  "Ask a question for the group…",
+  "提出一個值得討論的問題…"
+ ],
+ "回应同伴，或解释你为何改变看法…": [
+  "Respond to a peer or explain why you changed your view…",
+  "回應同伴，或解釋你為何改變看法…"
+ ],
+ "拖选一句原文，再写下你的判断…": [
+  "Select evidence in the paper, then write your interpretation…",
+  "拖選一句原文，再寫下你的判斷…"
+ ],
+ "刷新": [
+  "Refresh",
+  "重新整理"
+ ],
+ "对比观点": [
+  "Compare views",
+  "對比觀點"
+ ],
+ "待审阅 ·": [
+  "To review ·",
+  "待審閱 ·"
+ ],
+ "查看全部讨论": [
+  "All posts",
+  "檢視全部討論"
+ ],
+ "还没有同伴提交": [
+  "No peer submissions yet",
+  "還沒有同伴提交"
+ ],
+ "模拟 ·": [
+  "Simulated ·",
+  "模擬 ·"
+ ],
+ "回应": [
+  "Reply",
+  "回應"
+ ],
+ "修订观点": [
+  "Revise claim",
+  "修訂觀點"
+ ],
+ "检查我的观点并提出反例或追问：": [
+  "Check my view and suggest a counterexample or a question.",
+  "檢查我的觀點並提出反例或追問："
+ ],
+ "观点对比": [
+  "Compare views",
+  "觀點對比"
+ ],
+ "暂无带证据的观点。": [
+  "No claims with evidence yet.",
+  "暫無帶證據的觀點。"
+ ],
+ "分析分歧": [
+  "Analyze differences",
+  "分析分歧"
+ ],
+ "比较每个判断所用的证据。哪些分歧来自不同的研究问题？": [
+  "Compare the evidence behind each claim. Are people answering different questions?",
+  "比較每個判斷所用的證據。哪些分歧來自不同的研究問題？"
+ ],
+ "已刷新": [
+  "Updated",
+  "已重新整理"
+ ],
+ "请填写内容。": [
+  "Enter some text first.",
+  "請填寫內容。"
+ ],
+ "引导": [
+  "Prompt",
+  "引導"
+ ],
+ "请先选择一段原文作为依据。": [
+  "Select a passage as evidence first.",
+  "請先選擇一段原文作為依據。"
+ ],
+ "已提交到小组": [
+  "Posted to the group",
+  "已提交到小組"
+ ],
+ "刷新进度": [
+  "Refresh progress",
+  "重新整理進度"
+ ],
+ "审阅待处理观点 →": [
+  "Review pending claims →",
+  "審閱待處理觀點 →"
+ ],
+ "复制小组码": [
+  "Copy group code",
+  "複製小組碼"
+ ],
+ "仅限当前浏览器。复制小组码，从首页进入学生端，在「加入小组」中替换体验码。": [
+  "Only in this browser. Copy the code, return home, choose Student and replace the example code under Join a group.",
+  "僅限當前瀏覽器。複製小組碼，從首頁進入學生端，在「加入小組」中替換體驗碼。"
+ ],
+ "编辑任务": [
+  "Edit task",
+  "編輯任務"
+ ],
+ "人提交观点": [
+  "submitted a claim",
+  "人提交觀點"
+ ],
+ "最近查看": [
+  "Last viewed",
+  "最近檢視"
+ ],
+ "还没有学生加入": [
+  "No students yet",
+  "還沒有學生加入"
+ ],
+ "查看讨论与审阅 →": [
+  "Open discussion and review →",
+  "檢視討論與審閱 →"
+ ],
+ "分析课堂讨论": [
+  "Analyze discussion",
+  "分析課堂討論"
+ ],
+ "组员": [
+  "Members",
+  "組員"
+ ],
+ "已提交": [
+  "Submitted",
+  "已提交"
+ ],
+ "待审阅": [
+  "To review",
+  "待審閱"
+ ],
+ "提交进度": [
+  "Progress",
+  "提交進度"
+ ],
+ "已复制小组码": [
+  "Group code copied",
+  "已複製小組碼"
+ ],
+ "设计阅读任务": [
+  "Design a reading task",
+  "設計閱讀任務"
+ ],
+ "设置阅读目标和讨论问题": [
+  "Set a goal and discussion question",
+  "設定閱讀目標和討論問題"
+ ],
+ "更新任务": [
+  "Update task",
+  "更新任務"
+ ],
+ "请输入任务。": [
+  "Enter a task.",
+  "請輸入任務。"
+ ],
+ "请先选择材料。": [
+  "Choose a paper first.",
+  "請先選擇材料。"
+ ],
+ "一个核心概念": [
+  "one key concept",
+  "一個核心概念"
+ ],
+ "1. 用自己的话解释": [
+  "1. Explain in your own words",
+  "1. 用自己的話解釋"
+ ],
+ "2. 从方法或结果中引用原文，说明它支持什么结论。": [
+  "2. Quote a method or result and explain what it supports.",
+  "2. 從方法或結果中引用原文，說明它支援什麼結論。"
+ ],
+ "3. 比较同伴观点，写出一个局限并修订判断。": [
+  "3. Compare views, identify a limitation and revise your claim.",
+  "3. 比較同伴觀點，寫出一個侷限並修訂判斷。"
+ ],
+ "正在整理材料…": [
+  "Preparing material…",
+  "正在整理材料…"
+ ],
+ "可编辑的教学模板": [
+  "Editable teaching template",
+  "可編輯的教學模板"
+ ],
+ "研究问题 证据 方法 结果": [
+  "research question evidence methods results",
+  "研究問題 證據 方法 結果"
+ ],
+ "任务": [
+  "Task",
+  "任務"
+ ],
+ "设计三道阅读题": [
+  "Design three reading questions.",
+  "設計三道閱讀題"
+ ],
+ "请附上页码和原句。": [
+  "Include a page number and a quotation.",
+  "請附上頁碼和原句。"
+ ],
+ "3. 与同伴对照，找出不同解释并修订判断。": [
+  "3. Compare interpretations with a peer and revise your claim.",
+  "3. 與同伴對照，找出不同解釋並修訂判斷。"
+ ],
+ "AI 辅助草案，请核对后采用": [
+  "AI draft. Review before using.",
+  "AI 輔助草案，請核對後採用"
+ ],
+ "模型不可用，提供教学模板": [
+  "Model unavailable. Using a teaching template.",
+  "模型不可用，提供教學模板"
+ ],
+ "采用草案": [
+  "Use draft",
+  "採用草案"
+ ],
+ "（模拟）": [
+  "(simulated)",
+  "（模擬）"
+ ],
+ "页「": [
+  "“",
+  "頁「"
+ ],
+ "无": [
+  "None",
+  "無"
+ ],
+ "共有": [
+  "Total",
+  "共有"
+ ],
+ "条观点及修订，引用": [
+  "claims and revisions citing",
+  "條觀點及修訂，引用"
+ ],
+ "页。": [
+  "pages.",
+  "頁。"
+ ],
+ "未收到回复的观点：": [
+  "Unanswered claims:",
+  "未收到回覆的觀點："
+ ],
+ "尚无提交": [
+  "No submissions yet",
+  "尚無提交"
+ ],
+ "总结": [
+  "Summary",
+  "總結"
+ ],
+ "共同发现（请组员确认后填写）": [
+  "Shared findings for the group to confirm",
+  "共同發現（請組員確認後填寫）"
+ ],
+ "问题与材料覆盖": [
+  "Questions and sources",
+  "問題與材料覆蓋"
+ ],
+ "观点对照": [
+  "Compare claims",
+  "觀點對照"
+ ],
+ "同伴回应和教师反馈": [
+  "Peer replies and teacher feedback",
+  "同伴回應和教師反饋"
+ ],
+ "修订与反思": [
+  "Revisions and reflections",
+  "修訂與反思"
+ ],
+ "仍需验证：不同结论是否用了可比较的证据？": [
+  "Check whether different conclusions rely on comparable evidence.",
+  "仍需驗證：不同結論是否用了可比較的證據？"
+ ],
+ "还没有小组提交。": [
+  "No group submissions yet.",
+  "還沒有小組提交。"
+ ],
+ "讨论分析": [
+  "Discussion analysis",
+  "討論分析"
+ ],
+ "共同总结草案": [
+  "Group report draft",
+  "共同總結草案"
+ ],
+ "正在分析组内提交…": [
+  "Analyzing submissions…",
+  "正在分析組內提交…"
+ ],
+ "提交内容超过模型窗口，已保留全部提交索引。": [
+  "Submissions exceed the model context. All posts are indexed below.",
+  "提交內容超過模型視窗，已保留全部提交索引。"
+ ],
+ "AI 建议 ·": [
+  "AI suggestion ·",
+  "AI 建議 ·"
+ ],
+ "AI 追问（请结合原文核实）": [
+  "AI follow-up (check against the paper)",
+  "AI 追問（請結合原文核實）"
+ ],
+ "公开版按原始提交整理，未调用 AI。": [
+  "Compiled from group submissions without an AI model.",
+  "公開版按原始提交整理，未呼叫 AI。"
+ ],
+ "放入共同草稿": [
+  "Add to group draft",
+  "放入共同草稿"
+ ],
+ "目标": [
+  "Goal",
+  "目標"
+ ],
+ "个人成果": [
+  "My report",
+  "個人成果"
+ ],
+ "整理小组提交": [
+  "Summarize posts",
+  "整理小組提交"
+ ],
+ "记录共同发现、分歧和待验证的问题…": [
+  "Shared findings, disagreements and open questions…",
+  "記錄共同發現、分歧和待驗證的問題…"
+ ],
+ "提交新版本": [
+  "Submit version",
+  "提交新版本"
+ ],
+ "导出报告": [
+  "Export report",
+  "匯出報告"
+ ],
+ "打印 / PDF": [
+  "Print / PDF",
+  "列印 / PDF"
+ ],
+ "版本": [
+  "Version",
+  "版本"
+ ],
+ "· 当时共": [
+  "·",
+  "· 當時共"
+ ],
+ "条提交": [
+  "posts",
+  "條提交"
+ ],
+ "小组共同报告": [
+  "Group report",
+  "小組共同報告"
+ ],
+ "每次提交保存一个版本，组员可以接续编辑。私人笔记不会自动分享。": [
+  "Each submission saves a version for others to edit. Private notes stay private.",
+  "每次提交儲存一個版本，組員可以接續編輯。私人筆記不會自動分享。"
+ ],
+ "原始贡献": [
+  "Contributions",
+  "原始貢獻"
+ ],
+ "读完后，你想回答什么问题？": [
+  "What question do you want to answer?",
+  "讀完後，你想回答什麼問題？"
+ ],
+ "回看我的": [
+  "Review my",
+  "回看我的"
+ ],
+ "我原来怎样理解？哪条证据或哪位同伴让我修正或坚持了判断？": [
+  "What did I think before? Which passage or peer helped me revise or defend my view?",
+  "我原來怎樣理解？哪條證據或哪位同伴讓我修正或堅持了判斷？"
+ ],
+ "保存私人反思": [
+  "Save privately",
+  "儲存私人反思"
+ ],
+ "提交到小组": [
+  "Share with group",
+  "提交到小組"
+ ],
+ "用自己的话总结论文贡献、疑问和下一步…": [
+  "Summarize the contribution, open questions and next steps in your own words…",
+  "用自己的話總結論文貢獻、疑問和下一步…"
+ ],
+ "预览报告": [
+  "Preview",
+  "預覽報告"
+ ],
+ "导出 Markdown": [
+  "Export Markdown",
+  "匯出 Markdown"
+ ],
+ "我的阅读目标": [
+  "My reading goal",
+  "我的閱讀目標"
+ ],
+ "自动保存": [
+  "Saved automatically",
+  "自動儲存"
+ ],
+ "回顾我的判断": [
+  "Revisit my interpretation",
+  "回顧我的判斷"
+ ],
+ "阅读报告": [
+  "Reading report",
+  "閱讀報告"
+ ],
+ "整理目标、笔记及版本、AI 对话、讨论与反思。": [
+  "Includes your goal, notes and revisions, AI conversations, discussion and reflections.",
+  "整理目標、筆記及版本、AI 對話、討論與反思。"
+ ],
+ "请填写反思。": [
+  "Enter a reflection.",
+  "請填寫反思。"
+ ],
+ "请填写共同报告。": [
+  "Write a group report first.",
+  "請填寫共同報告。"
+ ],
+ "请将共同报告缩短至 15000 字符以内。": [
+  "Keep the group report under 15,000 characters.",
+  "請將共同報告縮短至 15000 字元以內。"
+ ],
+ "已保存小组版本": [
+  "Group version saved",
+  "已儲存小組版本"
+ ],
+ "## 小组报告": [
+  "## Group report",
+  "## 小組報告"
+ ],
+ "## 我的目标": [
+  "## My goal",
+  "## 我的目標"
+ ],
+ "## 我的总结": [
+  "## My summary",
+  "## 我的總結"
+ ],
+ "## 个人笔记与反思": [
+  "## Notes and reflections",
+  "## 個人筆記與反思"
+ ],
+ "原观点 ·": [
+  "Original ·",
+  "原觀點 ·"
+ ],
+ "修订后 ·": [
+  "Revised ·",
+  "修訂後 ·"
+ ],
+ "## AI 阅读记录": [
+  "## AI reading history",
+  "## AI 閱讀記錄"
+ ],
+ "## 小组讨论": [
+  "## Group discussion",
+  "## 小組討論"
+ ],
+ "个人": [
+  "Personal",
+  "個人"
+ ],
+ "阅读报告.md": [
+  "-reading-report.md",
+  "閱讀報告.md"
+ ],
+ "目录、书签与搜索": [
+  "Contents, bookmarks and search",
+  "目錄、書籤與搜尋"
+ ],
+ "目录": [
+  "Contents",
+  "目錄"
+ ],
+ "上一页": [
+  "Previous page",
+  "上一頁"
+ ],
+ "页码": [
+  "Page number",
+  "頁碼"
+ ],
+ "下一页": [
+  "Next page",
+  "下一頁"
+ ],
+ "缩小": [
+  "Zoom out",
+  "縮小"
+ ],
+ "恢复适合宽度": [
+  "Fit width",
+  "恢復適合寬度"
+ ],
+ "放大": [
+  "Zoom in",
+  "放大"
+ ],
+ "PDF 原文": [
+  "PDF document",
+  "PDF 原文"
+ ],
+ "查看这段原文的讨论": [
+  "View discussion for this passage",
+  "檢視這段原文的討論"
+ ],
+ "此页渲染失败，请尝试缩放。": [
+  "Unable to render this page. Try zooming.",
+  "此頁渲染失敗，請嘗試縮放。"
+ ],
+ "，恢复适合宽度": [
+  ", fit width",
+  "，恢復適合寬度"
+ ],
+ "已定位到页，未能精确匹配选文。": [
+  "Page located. The exact passage could not be matched.",
+  "已定位到頁，未能精確匹配選文。"
+ ],
+ "请按页选取引文，以保留准确页码。": [
+  "Select text on one page at a time to keep page numbers accurate.",
+  "請按頁選取引文，以保留準確頁碼。"
+ ],
+ "请将选文缩短到 1500 字符以内。": [
+  "Limit selections to 1,500 characters.",
+  "請將選文縮短到 1500 字元以內。"
+ ],
+ "一堂简短的学习策略课，能让学生改变学习习惯吗？作者比较两个学年的前后问卷，再考察策略使用与课程成绩的关系。先分清行为改变与成绩变化。": [
+  "The authors compare study strategies and grades across two academic years.",
+  "一堂簡短的學習策略課，能讓學生改變學習習慣嗎？作者比較兩個學年的前後問卷，再考察策略使用與課程成績的關係。先分清行為改變與成績變化。"
+ ],
+ "spacing · 间隔学习": [
+  "Spacing",
+  "spacing · 間隔學習"
+ ],
+ "self-testing · 自我测试": [
+  "Self-testing",
+  "self-testing · 自我測試"
+ ],
+ "self-report · 自我报告": [
+  "Self-report",
+  "self-report · 自我報告"
+ ],
+ "摘要与背景": [
+  "Abstract and background",
+  "摘要與背景"
+ ],
+ "研究问题与方法": [
+  "Question and methods",
+  "研究問題與方法"
+ ],
+ "问卷结果": [
+  "Survey results",
+  "問卷結果"
+ ],
+ "间隔学习 · 图 2": [
+  "Spacing · Figure 2",
+  "間隔學習 · 圖 2"
+ ],
+ "自我测试": [
+  "Self-testing",
+  "自我測試"
+ ],
+ "课程成绩 · 表 5": [
+  "Course grades · Table 5",
+  "課程成績 · 表 5"
+ ],
+ "研究局限": [
+  "Limitations",
+  "研究侷限"
+ ],
+ "参考文献": [
+  "References",
+  "參考文獻"
+ ],
+ "同一个动作，换一种描述会改变我们对行为意图的判断吗？五项研究比较具体动作与抽象目标，考察情境及心理状态的影响。": [
+  "Five studies examine whether descriptions of actions affect judgments of intent.",
+  "同一個動作，換一種描述會改變我們對行為意圖的判斷嗎？五項研究比較具體動作與抽象目標，考察情境及心理狀態的影響。"
+ ],
+ "intentionality · 意向性": [
+  "Intentionality",
+  "intentionality · 意向性"
+ ],
+ "motive · 动机": [
+  "Motive",
+  "motive · 動機"
+ ],
+ "action identification · 行动识别": [
+  "Action identification",
+  "action identification · 行動識別"
+ ],
+ "摘要与理论": [
+  "Abstract and theory",
+  "摘要與理論"
+ ],
+ "实验方法": [
+  "Experimental method",
+  "實驗方法"
+ ],
+ "第二项研究": [
+  "Study 2",
+  "第二項研究"
+ ],
+ "综合讨论": [
+  "General discussion",
+  "綜合討論"
+ ],
+ "当系统优化的代理指标无法反映用户真正关心的属性时，学习会失效吗？作者通过数学分析和强化学习模拟研究表征不完整的后果。": [
+  "The authors model what happens when a proxy misses features users care about.",
+  "當系統最佳化的代理指標無法反映使用者真正關心的屬性時，學習會失效嗎？作者通過數學分析和強化學習模擬研究表徵不完整的後果。"
+ ],
+ "proxy · 代理指标": [
+  "Proxy",
+  "proxy · 代理指標"
+ ],
+ "representation · 表征": [
+  "Representation",
+  "representation · 表徵"
+ ],
+ "reinforcement learning · 强化学习": [
+  "Reinforcement learning",
+  "reinforcement learning · 強化學習"
+ ],
+ "摘要与问题": [
+  "Abstract and question",
+  "摘要與問題"
+ ],
+ "公平性": [
+  "Fairness",
+  "公平性"
+ ],
+ "数学模型": [
+  "Mathematical model",
+  "數學模型"
+ ],
+ "分析与模拟": [
+  "Analysis and simulations",
+  "分析與模擬"
+ ],
+ "讨论与结论": [
+  "Discussion and conclusions",
+  "討論與結論"
+ ],
+ "林悦": [
+  "Lin Yue",
+  "林悅"
+ ],
+ "第一年干预班的自测比例提高了。第二年也有同样的增长吗？": [
+  "In year one, more students in the intervention section reported self-testing. Was there a similar increase in year two?",
+  "第一年干預班的自測比例提高了。第二年也有同樣的增長嗎？"
+ ],
+ "张宁": [
+  "Zhang Ning",
+  "張寧"
+ ],
+ "图 2 讨论的是间隔学习。我会把两个学年分开看，第二年班级间差异没有达到显著水平。": [
+  "Figure 2 covers spacing. I would look at the two years separately. Section differences were not significant in the second year.",
+  "圖 2 討論的是間隔學習。我會把兩個學年分開看，第二年班級間差異沒有達到顯著水平。"
+ ],
+ "陈浩": [
+  "Chen Hao",
+  "陳浩"
+ ],
+ "班级并非随机分配。即使成绩不同，也要考虑选课差异。": [
+  "Sections were not assigned randomly. Enrollment choices might explain some of the differences in grades.",
+  "班級並非隨機分配。即使成績不同，也要考慮選課差異。"
+ ],
+ "王可": [
+  "Wang Ke",
+  "王可"
+ ],
+ "我之前想把一次讲解直接推广到所有课程。这里区分了新采用和持续使用，课堂可能还需要后续练习。": [
+  "I was ready to recommend a single lesson for every course. The distinction between starting and sustaining a habit makes me think students may need follow-up practice.",
+  "我之前想把一次講解直接推廣到所有課程。這裡區分了新採用和持續使用，課堂可能還需要後續練習。"
+ ],
+ "第二年干预班几乎没变，对照班却下降了。维持行为也算效果吗？": [
+  "The intervention section barely changed in year two, while the comparison section declined. Does maintenance count as an effect?",
+  "第二年干預班幾乎沒變，對照班卻下降了。維持行為也算效果嗎？"
+ ],
+ "学习科学与教育研究 · 体验组": [
+  "Learning sciences · Practice group",
+  "學習科學與教育研究 · 體驗組"
+ ],
+ "一次学习策略干预改变了什么？区分行为与成绩，用一句原文回应同伴。": [
+  "What changed after the intervention? Distinguish behavior from grades and reply to a peer with a quotation.",
+  "一次學習策略干預改變了什麼？區分行為與成績，用一句原文回應同伴。"
+ ],
+ "请选择材料。": [
+  "Choose a paper.",
+  "請選擇材料。"
+ ],
+ "AI 未连接，请在设置中查看配置方式。": [
+  "AI is offline. See Settings for connection details.",
+  "AI 未連線，請在設定中檢視連線方式。"
+ ],
+ "。": [
+  ".",
+  "。"
+ ],
+ "模型暂时无法回答，问题已保留。请检查服务端连接后重试。": [
+  "The model could not answer. Your question is saved. Check the connection and try again.",
+  "模型暫時無法回答，問題已保留。請檢查伺服器連線後重試。"
+ ]
+}

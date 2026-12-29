@@ -1,3 +1,4 @@
+import { L } from "./locale.js?v=16";
 import { TextLayer } from "./pdfjs/pdf.min.mjs";
 import { loadPaper } from "./pdf-reader.js?v=8";
 const plain = (s) =>
@@ -26,10 +27,10 @@ export async function openFlow(root, id, h) {
     observer,
     timer;
   root.innerHTML = `<div class="pdf-controls">
- <button data-act="nav" aria-label="目录、书签与搜索" title="目录、书签与搜索">${h.glyph("nav")}<span>目录</span></button>
- <div class="pdf-control-group"><button data-act="prev" aria-label="上一页">‹</button><input id="pdf-page-input" aria-label="页码" type="number" min="1" max="${count}" value="${current}"> / ${count} <button data-act="next" aria-label="下一页">›</button></div>
- <div class="pdf-control-group pdf-zoom"><button data-act="less" aria-label="缩小">−</button><button data-act="fit" id="scale" title="恢复适合宽度" ></button><button data-act="more" aria-label="放大">＋</button></div>
- <button data-act="bookmark" id="star" title="收藏本页">${h.glyph("mark")}</button><button data-act="focus" id="focus" aria-label="专注阅读">${h.glyph("expand")}<span>专注</span></button></div><div id="meter"></div><div class="pdf-scroll" tabindex="0" role="region" aria-label="PDF 原文"></div>`;
+ <button data-act="nav" aria-label="${L("目录、书签与搜索")}" title="${L("目录、书签与搜索")}">${h.glyph("nav")}<span>${L("目录")}</span></button>
+ <div class="pdf-control-group"><button data-act="prev" aria-label="${L("上一页")}">‹</button><input id="pdf-page-input" aria-label="${L("页码")}" type="number" min="1" max="${count}" value="${current}"> / ${count} <button data-act="next" aria-label="${L("下一页")}">›</button></div>
+ <div class="pdf-control-group pdf-zoom"><button data-act="less" aria-label="${L("缩小")}">−</button><button data-act="fit" id="scale" title="${L("恢复适合宽度")}" ></button><button data-act="more" aria-label="${L("放大")}">＋</button></div>
+ <button data-act="bookmark" id="star" title="${L("收藏本页")}">${h.glyph("mark")}</button><button data-act="focus" id="focus" aria-label="${L("专注阅读")}">${h.glyph("expand")}<span>${L("专注")}</span></button></div><div id="meter"></div><div class="pdf-scroll" tabindex="0" role="region" aria-label="${L("PDF 原文")}"></div>`;
   const sc = root.querySelector(".pdf-scroll"),
     input = root.querySelector("input");
   for (let n = 1; n <= count; n++) {
@@ -100,7 +101,7 @@ export async function openFlow(root, id, h) {
       const b = document.createElement("button");
       b.className = "flag";
       b.textContent = "◌ " + items.length;
-      b.title = "查看这段原文的讨论";
+      b.title = L("查看这段原文的讨论");
       b.style.top = top * 100 + "%";
       b.onclick = () => h.thread(items);
       el.append(b);
@@ -156,7 +157,8 @@ export async function openFlow(root, id, h) {
       await Promise.all([x.layer.render(), x.canvas.promise]);
       if (painted.get(el) === x) marks(n);
     })().catch(() => {
-      if (painted.get(el) === x) el.textContent = "此页渲染失败，请尝试缩放。";
+      if (painted.get(el) === x)
+        el.textContent = L("此页渲染失败，请尝试缩放。");
     });
     return x.promise;
   }
@@ -176,7 +178,7 @@ export async function openFlow(root, id, h) {
     scaleButton.textContent = Math.round(zoom * 100) + "%";
     scaleButton.setAttribute(
       "aria-label",
-      scaleButton.textContent + "，恢复适合宽度",
+      scaleButton.textContent + L("，恢复适合宽度"),
     );
     root.querySelector("#meter").style.width = (current / count) * 100 + "%";
     h.position({
@@ -206,7 +208,7 @@ export async function openFlow(root, id, h) {
         sc.getBoundingClientRect().top -
         sc.clientHeight * 0.26;
       track();
-    } else h.warn("已定位到页，未能精确匹配选文。");
+    } else h.warn(L("已定位到页，未能精确匹配选文。"));
   }
   function layout(n, off = 0) {
     for (const el of painted.keys()) release(el);
@@ -260,7 +262,7 @@ export async function openFlow(root, id, h) {
       layer = r.startContainer.parentElement?.closest(".textLayer");
     if (!layer || !sc.contains(layer)) return;
     if (!layer.contains(r.endContainer)) {
-      h.warn("请按页选取引文，以保留准确页码。");
+      h.warn(L("请按页选取引文，以保留准确页码。"));
       return;
     }
     const base = layer.getBoundingClientRect(),
@@ -274,7 +276,7 @@ export async function openFlow(root, id, h) {
         ]);
     const text = s.toString().trim().replace(/\s+/g, " ");
     if (text.length > 1500) {
-      h.warn("请将选文缩短到 1500 字符以内。");
+      h.warn(L("请将选文缩短到 1500 字符以内。"));
       return;
     }
     if (text && rects.length)
