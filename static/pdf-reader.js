@@ -1,5 +1,5 @@
 import { GlobalWorkerOptions, TextLayer, getDocument } from "./pdfjs/pdf.min.mjs";
-import { pdfUrl } from "./academic.js?edition=reader3b";
+const pdfUrl = id => id.startsWith("shared-") ? "./class/"+id.slice(7)+"/pdf" : "./static/papers/"+id+".pdf";
 import { t } from "./i18n.js?edition=reader3b";
 
 GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.mjs", import.meta.url).href;
@@ -53,7 +53,7 @@ export async function importPdf(file) {
     await localFile(id, { file, meta });
     return meta;
   } catch (error) {
-    if (error.name === "PasswordException") throw new Error(t("Password-protected PDFs are unavailable in this demo."));
+    if (error.name === "PasswordException") throw new Error(t("Password-protected PDFs are unavailable in this reader."));
     if (error.name === "InvalidPDFException") throw new Error(t("This file is not a valid PDF."));
     throw error;
   } finally {
@@ -299,6 +299,10 @@ export function mountReader(root, doc, callbacks = {}) {
   resize.observe(scrolling);
   track(open());
   return {
+    refreshMarks() {
+      const marks = sheet.querySelector(".pdf-marks");
+      if (marks) { marks.replaceChildren(); overlay(marks); }
+    },
     selection: () => selection,
     show,
     destroy() {
