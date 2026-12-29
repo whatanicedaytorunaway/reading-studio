@@ -165,7 +165,7 @@ actions.settings = async () => {
   const s = live ? await api("settings") : {};
   modal(
     "设置",
-    `<h3>模型连接</h3><p>${live ? `服务端模型 · ${esc(s.model) || "未配置"}。管理员在 .env 设置 OPENAI_BASE_URL、OPENAI_MODEL 和可选的 OPENAI_API_KEY 后重启。仅本机地址可用 HTTP。` : "GitHub Pages 无模型服务，请在本地部署版配置连接。"}</p><br><h3>数据保存</h3><p>个人 PDF、笔记和私人反思留在此浏览器。请求 AI 时会发送相关原文、问题及近期对话，观点检查和小组分析会发送相应笔记或提交。${scope}</p>`,
+    `<h3>模型连接</h3><p>${live ? `服务端模型 · ${esc(s.model) || "未配置"}。管理员在 .env 设置 OPENAI_BASE_URL、OPENAI_MODEL 和可选的 OPENAI_API_KEY 后重启。仅本机地址可用 HTTP。` : "公开版三篇测试论文有预生成问答。自由提问需在本地部署版配置模型。"}</p><br><h3>数据保存</h3><p>个人 PDF、笔记和私人反思留在此浏览器。请求 AI 时会发送相关原文、问题及近期对话，观点检查和小组分析会发送相应笔记或提交。${scope}</p>`,
   );
 };
 actions.back = () => {
@@ -355,13 +355,14 @@ function linkPage(n, title) {
     "chapter",
   );
 }
-async function work(g) {
+async function work(g, startWithQA = false) {
   item = g;
   reader = null;
   quote = reply = null;
   busy = false;
   notes = read(key());
   const ctx = (state = {
+    active: null,
     data: {
       drafts: {},
       chat: [],
@@ -377,7 +378,7 @@ async function work(g) {
     filter: null,
   });
   drafts = data().drafts;
-  tab = teacher ? "小组" : g.code ? "讨论" : "导读";
+  tab = teacher ? "小组" : g.code ? "讨论" : startWithQA ? "问 AI" : "导读";
   main.innerHTML =
     header(g.doc.title) +
     `<div class="work"><div id="pdf">正在打开材料…</div><div id="split" title="拖动调整侧栏"></div><aside></aside><div id="outline" hidden></div><div id="tools" hidden></div></div>`;
@@ -392,6 +393,19 @@ async function work(g) {
     e.target.onlostpointercapture = () => (e.target.onpointermove = null);
   };
   panel();
+  if (hasShelf()) {
+    fetch("./static/answers.json?v=1")
+      .then((r) => r.json())
+      .then((pack) => {
+        if (state !== ctx) return;
+        ctx.answers = pack[g.doc.id];
+        if (tab === "问 AI") panel();
+      })
+      .catch(() => {
+        ctx.loadError = true;
+        if (state === ctx && tab === "问 AI") panel();
+      });
+  }
   const { openFlow } = await import("./flow.js?v=8");
   if (ctx !== state) return;
   try {
@@ -407,11 +421,14 @@ async function work(g) {
         ctx.error = "";
         quote = q;
         ctx.scope = "选文";
+        if (hasShelf() && tab === "问 AI") {
+          ctx.related = q;
+          ctx.active = null;
+          ctx.ranked = null;
+        }
         const bar = $("#tools");
         bar.innerHTML = [
-          "翻译",
-          "解释",
-          "分析",
+          ...(hasShelf() ? ["相关问答"] : ["翻译", "解释", "分析"]),
           "高亮",
           "笔记",
           ...(g.code ? ["讨论"] : []),
@@ -511,6 +528,10 @@ actions.focus = () => {
     : "专注";
 };
 actions.jump = (n, b) => {
+  if (!reader) {
+    notice("正在打开 PDF，请稍后再定位。");
+    return;
+  }
   if (dialog.open) dialog.close();
   $("#outline").hidden = true;
   reader?.show(+n, b?.dataset.text);
@@ -585,6 +606,14 @@ actions.clear = () => {
 actions.tool = (t) => {
   hideTools();
   getSelection().removeAllRanges();
+  if (t === "相关问答") {
+    state.active = null;
+    state.related = quote;
+    state.ranked = null;
+    switchTo("问 AI");
+    $("aside").scrollTop = 0;
+    return;
+  }
   if (t === "高亮") return keep("高亮", quote);
   if (["笔记", "讨论"].includes(t)) {
     switchTo(t);
@@ -624,10 +653,10 @@ function guide() {
   return (
     taskLine() +
     `<h3>从哪里开始读？</h3><p>${esc(g?.brief || (!pages.length ? "正在提取文本…" : txt ? txt.slice(Math.max(0, start), Math.max(0, start) + 340) : "没有可提取的文字，可用书签和笔记阅读。"))}</p><small>${g ? "编辑导读" : "首页原文节选"}</small>
- <h4>阅读路线</h4><div class="chips">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
+ ${hasShelf() ? btn("tab:问 AI", "体验 AI 论文问答 →", "openShelf") : ""}<h4>阅读路线</h4><div class="chips">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
  ${[...new Set(routes[idx].filter(Boolean))].map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}
  <h4>${g ? "核心概念" : "文中高频词"}</h4>${(state.terms || g?.terms || []).map((t, i) => btn("term:" + i, esc(t), "term")).join("")}
- <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${btn("overview", "AI 梳理全文", "link")}`
+ <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${hasShelf() ? "" : btn("overview", "AI 梳理全文", "link")}`
   );
 }
 actions.route = (i) => {
@@ -638,6 +667,10 @@ actions.term = (i) => {
   const term = (state.terms || state.guide.terms)[i].split(" · ")[0];
   quote = null;
   state.scope = "全文";
+  if (hasShelf() && shelf().length) {
+    const idx = matches(term)[0];
+    return actions.prepared(idx ?? 0);
+  }
   drafts["问 AI"] = "文中如何使用 " + term + " 这个概念？";
   switchTo("问 AI");
 };
@@ -675,6 +708,13 @@ function panel() {
       drafts[tab] = e.target.value;
       storeState();
     };
+  if (hasShelf() && tab === "问 AI" && $("#draft"))
+    $("#draft").onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        $("aside [data-act=submit]").click();
+      }
+    };
   for (const k of ["goal", "report", "reflection", "summary"])
     if ($("#" + k))
       $("#" + k).oninput = (e) => {
@@ -682,13 +722,156 @@ function panel() {
         storeState();
       };
 }
+// The public shelf is scoped to known paper IDs. User PDFs never inherit sample answers.
+const hasShelf = () => !live && !!state?.guide;
+const shelf = () => state?.answers || [];
+const folded = (s) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
+function matches(query) {
+  const text = folded(query);
+  if (text.length < 2) return [];
+  const grams = [
+    ...new Set(Array.from(text.slice(1), (_, i) => text.slice(i, i + 2))),
+  ];
+  return shelf()
+    .map((a, i) => {
+      const corpus = folded(a.question + " " + a.tags);
+      let score = grams.filter((g) => corpus.includes(g)).length;
+      for (const term of a.tags.split(" ")) {
+        const word = folded(term);
+        if (word.length >= 2 && text.includes(word)) score += word.length * 2;
+      }
+      if (text === folded(a.question)) score += 100;
+      return { i, score };
+    })
+    .filter((x) => x.score >= Math.min(3, grams.length))
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.i);
+}
+function questionButton(i) {
+  const entry = shelf()[i];
+  const seen = data().chat.some((x) => x.prepared === i);
+  return btn(
+    "prepared:" + i,
+    `<small>${entry.kind}</small><span>${esc(entry.question)}</span><span aria-hidden="true">${seen ? "✓" : "›"}</span>`,
+    "sampleQ",
+  );
+}
+function readingShelf() {
+  if (!state.answers)
+    return `<p>${state.loadError ? "问答暂时不可用，可继续检索原文。" : "正在读取论文问答…"}</p>`;
+  const entry = shelf()[state.active],
+    chosen = state.related;
+  const history = data().chat;
+  const heading = `<div class="shelfTitle"><strong>论文问答</strong>${entry ? btn("shelf", "全部 8 问", "link") : "<small>8 个问题</small>"}</div>`;
+  const search = `<div class="sampleSearch"><input id="draft" type="search" aria-label="搜索预生成问题或原文" placeholder="输入问题或关键词" value="${esc(drafts[tab])}">${btn("submit", "查找", "primary")}</div>`;
+  const note =
+    '<small class="origin">以下回答由 AI 根据论文预先生成。输入问题可匹配已有问答或查找原文。</small>';
+  if (entry) {
+    const index = history.findIndex((x) => x.prepared === state.active);
+    return (
+      heading +
+      qaCard(history[index], index) +
+      `<div class="think"><b>换你判断</b><p>${esc(entry.think)}</p>${btn("respondSample", "写下我的看法", "link")}${item.code ? btn("sampleDiscuss", "带到讨论", "link") : ""}</div><h4>继续追问</h4>${questionButton(entry.next)}${search}`
+    );
+  }
+  const ranked = state.ranked;
+  const ids = shelf().map((_, i) => i);
+  const related = chosen
+    ? ids.filter((i) => shelf()[i].refs.some((r) => r.page === chosen.page))
+    : [];
+  const rest = ids.filter((i) => !related.includes(i));
+  const list = ranked
+    ? `${btn("shelf", "‹ 全部问题", "link")}<p>${ranked.length ? "相关的预生成回答" : "没有匹配的预生成回答。试试检索原文中的英文术语。"}</p>${ranked.map(questionButton).join("")}`
+    : (chosen
+        ? `${excerpt(chosen)}${btn("shelf", "移除选文", "link")}<h4>${related.length ? "同页问答" : "这页还没有预设问题，可查看全文问答"}</h4>${related.map(questionButton).join("")}`
+        : "") + rest.map(questionButton).join("");
+  return (
+    heading +
+    note +
+    search +
+    list +
+    `<div id="answer">${state.error ? esc(state.error) : ""}${state.found?.length ? `<details ${ranked && !ranked.length ? "open" : ""}><summary>原文检索 · ${state.found.length} 段候选</summary>${state.found.map(excerpt).join("")}</details>` : ""}</div>`
+  );
+}
+actions.shelf = () => {
+  state.active = null;
+  state.related = null;
+  state.ranked = null;
+  state.found = null;
+  state.error = "";
+  panel();
+  $("aside").scrollTop = 0;
+};
+actions.prepared = (i) => {
+  i = Number(i);
+  const a = shelf()[i];
+  if (!a) return;
+  state.active = i;
+  state.related = null;
+  state.ranked = null;
+  state.found = null;
+  state.error = "";
+  if (!data().chat.some((x) => x.prepared === i)) {
+    data().chat.push({
+      prepared: i,
+      mode: a.kind,
+      model: "AI 预生成",
+      question: a.question,
+      answer: a.answer,
+      refs: a.refs,
+    });
+    storeState();
+  }
+  switchTo("问 AI");
+  $("aside").scrollTop = 0;
+};
+function respondSample(t) {
+  const a = shelf()[state.active];
+  quote = a.refs[0];
+  state.edit = null;
+  state.revise = false;
+  reply = null;
+  switchTo(t);
+  const field = $("#draft");
+  field.insertAdjacentHTML(
+    "beforebegin",
+    `<p class="promptLine">${esc(a.think)}</p>`,
+  );
+  field.placeholder = "我的判断是……因为原文中……";
+  field.focus();
+}
+actions.respondSample = () => respondSample("笔记");
+actions.sampleDiscuss = () => respondSample("讨论");
+async function searchShelf(question) {
+  const ctx = state,
+    ranked = matches(question);
+  if (ranked.length && folded(question) === folded(shelf()[ranked[0]].question))
+    return actions.prepared(ranked[0]);
+  ctx.ranked = ranked;
+  ctx.related = null;
+  ctx.active = null;
+  ctx.found = null;
+  ctx.error = "";
+  panel();
+  $("aside").scrollTop = 0;
+  if (!reader) return;
+  const pages = await reader.ready;
+  if (state !== ctx || ctx.ranked !== ranked) return;
+  ctx.found = retrieve(pages, question, "全文", null, ctx.pos.page);
+  if (tab === "问 AI" && !$("#draft")?.matches(":focus")) panel();
+}
+
 function qaCard(x, i) {
   const text = esc(x.answer)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[E(\d+)\]/g, (_, n) =>
       x.refs[n - 1] ? cite(x.refs[n - 1]) : "〔未匹配〕",
     );
-  return `<article><small>${esc(x.mode)} · ${esc(x.model)}</small><h4>${esc(x.question)}</h4><div class="prose">${text}</div><div class="answerRefs"><small>检索页</small>${x.refs
+  return `<article><small>${esc(x.mode)} · ${esc(x.model)}</small><h4>${esc(x.question)}</h4><div class="prose">${text}</div><div class="answerRefs"><small>${x.prepared != null ? "原文页" : "检索页"}</small>${x.refs
     .filter((r, i, a) => a.findIndex((y) => y.page === r.page) === i)
     .map(cite)
     .join(
@@ -696,6 +879,7 @@ function qaCard(x, i) {
     )}</div><details><summary>核对原文 · ${x.refs.length} 段</summary>${x.refs.map((r, j) => `<small>E${j + 1}</small>` + excerpt(r)).join("")}</details>${btn("toNote:" + i, "带入笔记", "link")}</article>`;
 }
 function chat() {
+  if (hasShelf() && !state.loadError) return readingShelf();
   const scope =
     state.scope === "选文" && !quote
       ? "全文"
@@ -722,7 +906,15 @@ actions.scope = (s) => {
 actions.toNote = (i) => {
   const a = data().chat[i];
   state.edit = null;
-  drafts["笔记"] = [drafts["笔记"], "AI 参考 · " + a.question + "\n" + a.answer]
+  drafts["笔记"] = [
+    drafts["笔记"],
+    (a.prepared != null ? "AI 预生成 · " : "AI 参考 · ") +
+      a.question +
+      "\n" +
+      a.answer.replace(/\[E(\d+)\]/g, (_, n) =>
+        a.refs[n - 1] ? "（第 " + a.refs[n - 1].page + " 页）" : "",
+      ),
+  ]
     .filter(Boolean)
     .join("\n");
   quote = a.refs[0];
@@ -735,6 +927,17 @@ function pack(refs) {
     .join("\n");
 }
 async function ask(mode, question, only = false) {
+  if (hasShelf() && !state.loadError && !only) {
+    if (mode === "检查") {
+      state.related = quote;
+      state.active = null;
+      state.ranked = null;
+      panel();
+      $("aside").scrollTop = 0;
+      return;
+    }
+    return searchShelf(question);
+  }
   if (!quote && state.scope === "选文") state.scope = "全文";
   check(!busy, "请等待上一个问题完成。");
   check(reader, "PDF 正在打开。");
@@ -810,7 +1013,7 @@ function notebook() {
           n,
           i,
         ) => `<article>${n.reflect ? "<b>反思</b>" : ""}${excerpt(n)}<div class="prose">${esc(n.body)}</div>
- ${btn("check:" + i, "检查观点", "link")}${btn("edit:" + i, "修订", "link")}${item.code && n.text ? btn("discuss:" + i, "带到讨论", "link") : ""}
+ ${btn("check:" + i, hasShelf() ? "对照问答" : "检查观点", "link")}${btn("edit:" + i, "修订", "link")}${item.code && n.text ? btn("discuss:" + i, "带到讨论", "link") : ""}
  ${n.history?.length ? `<details><summary>之前的版本</summary>${n.history.map((v) => excerpt(v) + esc(v.body)).join("<hr>")}</details>` : ""}</article>`,
       )
       .join("")
@@ -869,7 +1072,7 @@ function discussion() {
    .map((p, i) =>
      ids && !ids.includes(i + 1) && !ids.includes(p.ref)
        ? ""
-       : `<article><b>#${i + 1}　${esc(p.author)}</b> <small>${p.sample ? "模拟 · " : ""}${p.kind} ${p.ref ? "#" + p.ref : ""}</small>${excerpt(p)}<div class="prose">${esc(p.body)}</div>${btn("reply:" + (i + 1), teacher ? "审阅" : "回应", "link")}${mine(p) && ["观点", "修订"].includes(p.kind) ? btn("revise:" + (i + 1), "修订观点", "link") + btn("critique:" + (i + 1), "检查观点", "link") : ""}</article>`,
+       : `<article><b>#${i + 1}　${esc(p.author)}</b> <small>${p.sample ? "模拟 · " : ""}${p.kind} ${p.ref ? "#" + p.ref : ""}</small>${excerpt(p)}<div class="prose">${esc(p.body)}</div>${btn("reply:" + (i + 1), teacher ? "审阅" : "回应", "link")}${mine(p) && ["观点", "修订"].includes(p.kind) ? btn("revise:" + (i + 1), "修订观点", "link") + btn("critique:" + (i + 1), hasShelf() ? "对照问答" : "检查观点", "link") : ""}</article>`,
    )
    .reverse()
    .join("")}</div>`
@@ -1334,4 +1537,21 @@ function download(shared) {
 }
 actions.download = () => download(false);
 actions.downloadGroup = () => download(true);
-actions.home();
+
+async function launch() {
+  const id = new URLSearchParams(location.search).get("read");
+  if (!live && Object.hasOwn(guides, id)) {
+    const selected = (await catalog()).find((p) => p.id === id);
+    if (selected) {
+      teacher = false;
+      const session = { doc: { id, title: selected.title } };
+      save("solo", [session, ...read("solo").filter((g) => g.doc.id !== id)]);
+      return work(session, true);
+    }
+  }
+  actions.home();
+}
+launch().catch((e) => {
+  actions.home();
+  notice(e.message);
+});

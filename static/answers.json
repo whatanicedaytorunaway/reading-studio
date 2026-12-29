@@ -1,0 +1,440 @@
+{
+  "study-strategies": [
+    {
+      "kind": "概览",
+      "question": "干预改变了学习习惯，还是提高了成绩？",
+      "tags": "研究目的 核心结论 主要发现 研究问题 总结 干预效果 贡献 overview",
+      "answer": "这篇论文追问了两件事。学生听过学习策略建议后，会不会在问卷里报告使用这些策略？使用策略的学生，课程成绩是否也更好？[E1]\n\n两者的结果不能合并成“讲一次课就能提分”。例如，第二学年持续自测与成绩正相关，但只在课末报告新采用策略的学生，没有表现出同样的成绩优势。[E2]",
+      "think": "如果你要向老师汇报，能否分别用一句话描述行为结果和成绩结果？",
+      "next": 4,
+      "refs": [
+        {
+          "page": 4,
+          "text": "Does self-reported utilization of spacing and self-testing correlate with course performance?"
+        },
+        {
+          "page": 14,
+          "text": "For self-testing, main- taining this strategy was positively correlated with course grade in Year 2. Interestingly, adop- tion of spacing or self-testing (students who reported doing so only in the post-survey) did not correlate with an increased final grade."
+        }
+      ]
+    },
+    {
+      "kind": "概念",
+      "question": "间隔学习和自我测试有什么区别？",
+      "tags": "spacing self-testing self testing 间隔复习 集中学习 自测 术语",
+      "answer": "间隔学习问的是**什么时候学**，例如把三次练习分到不同天。自我测试问的是**怎样练**，例如合上书回答一道题，再核对答案。论文用问卷区分了分散和集中学习，也介绍了用简答题练习的研究。[E1][E2]\n\n一个人可以每天重读课本，却从不自测。也可以考前一晚刷完所有练习题，做了自测却没有分散时间。",
+      "think": "请设计一个既包含间隔学习又包含自测的三天计划。",
+      "next": 3,
+      "refs": [
+        {
+          "page": 5,
+          "text": "their general study patterns (spacing vs. cramming)"
+        },
+        {
+          "page": 3,
+          "text": "short answer practice questions"
+        }
+      ]
+    },
+    {
+      "kind": "方法",
+      "question": "实验班与对照班究竟差在哪？",
+      "tags": "实验设计 研究方法 样本 课程 对照 干预措施 实验组 procedure methods",
+      "answer": "研究跟踪了 2016 和 2017 两个春季学期。每个学年都有三个分班，干预班由一名研究作者授课，两个对照班由其他教师授课。[E1]\n\n干预还包括每周提醒。对照班没有讨论这些推荐习惯。[E2] 因此，若要单独估计“一次讲解”的作用，现有比较不足以区分讲解、提醒和任课教师的影响。",
+      "think": "如果只能增加一个对照条件，你会让哪组学生收到每周提醒？",
+      "next": 5,
+      "refs": [
+        {
+          "page": 4,
+          "text": "We studied these three course sections in two different years—Spring 2016 (Year 1) and Spring 2017 (Year 2). For both years, students in the intervention section were taught by one of the study authors (BKS), while students in the two control sections (C1 and C2) were taught by two distinct pairs of instructors."
+        },
+        {
+          "page": 5,
+          "text": "the instruc- tor reminded students every week of the quarter that they should be using these behaviors. Instructors in the control sections did not discuss the recommended study habits."
+        }
+      ]
+    },
+    {
+      "kind": "读图",
+      "question": "图 2 和图 3 都显示干预有效吗？",
+      "tags": "图2 图3 fig 2 fig 3 年度差异 统计显著 结果",
+      "answer": "先看指标。图 2 讨论间隔学习，课末各班之间的差异在第一学年显著，第二学年没有达到显著水平。[E1]\n\n图 3A 看的是自测。第二学年干预班自测比例略降，两个对照班降幅更大。[E2] 所以“相对对照班保持得更好”和“比自己的起点更高”是两个判断。还要注意，未达显著不能证明各班完全相同。",
+      "think": "若只展示干预班自己的前后变化，你会漏掉哪一条信息？",
+      "next": 4,
+      "refs": [
+        {
+          "page": 9,
+          "text": "there were significant differences in self-reported spacing by section for Year 1 [ X 2 (2, N = 544) = 13.03, p < .01] but not for Year 2 [ X 2 (2, N = 782) = 3.54, p = .17]."
+        },
+        {
+          "page": 11,
+          "text": "In Year 2, the intervention section had virtually no change (1.5% decrease) while control sections C1 and C2 had sharp decreases (20.1% and 23.8%, respectively) (Fig 3A)."
+        }
+      ]
+    },
+    {
+      "kind": "精读",
+      "question": "开始自测就能提高成绩吗？",
+      "tags": "自我测试和成绩 成绩关联 分数 提分 grade performance 新采用 维持",
+      "answer": "作者把持续使用和新采用策略分开了。第二学年，持续使用自测与更高的课程成绩相关。[E1] 新采用则指只有课末问卷报告使用，论文没有发现这一类学生的间隔学习或自测与更高成绩相关。[E2]\n\n这不等于证明新策略无效。问卷无法告诉我们学生具体从哪天开始、练了多少次、练习质量如何。",
+      "think": "你能提出一个能区分练习时长与练习质量的测量方法吗？",
+      "next": 6,
+      "refs": [
+        {
+          "page": 14,
+          "text": "For self-testing, main- taining this strategy was positively correlated with course grade in Year 2."
+        },
+        {
+          "page": 14,
+          "text": "adop- tion of spacing or self-testing (students who reported doing so only in the post-survey) did not correlate with an increased final grade."
+        }
+      ]
+    },
+    {
+      "kind": "质疑",
+      "question": "研究是否随机分组？能推断因果吗？",
+      "tags": "随机分组 研究局限 因果推断 混杂因素 局限性 随机分配 random causality limitations",
+      "answer": "没有。作者明确写道，学生没有被随机分到各班。[E1] 还有一个更具体的替代解释，干预班有三次期中考试，对照班只有一次。[E2]\n\n考试密度本身就可能迫使学生分散复习。即使问卷完全准确，也很难把间隔学习的变化单独归因于学习策略指导。这个解释对间隔学习尤其直接，对自测还需另外找证据。",
+      "think": "如果各班考试安排一致，还有什么差异需要控制？",
+      "next": 2,
+      "refs": [
+        {
+          "page": 16,
+          "text": "the study did not randomly assign students to particular sections."
+        },
+        {
+          "page": 16,
+          "text": "the intervention course contained more midterm exams (3) versus the control sections (1)."
+        }
+      ]
+    },
+    {
+      "kind": "证据",
+      "question": "学生自报的学习行为可信吗？",
+      "tags": "self-report 问卷 偏差 社会期许 自我报告 可靠性 LMS",
+      "answer": "教师明确推荐了一种做法，学生可能为了迎合教师而高报使用频率。作者也承认学生未必准确了解自己的习惯。[E1]\n\n但论文还提到，自报间隔学习与集中突击的两组学生，在学习平台点击记录上也有差异。[E2] 这给时间安排提供了间接佐证，仍不能证明每次点击都在认真学习，或学生确实完成了自测。",
+      "think": "如果能增加一种学习记录，你会选择时间戳、练习答案还是访谈？为什么？",
+      "next": 7,
+      "refs": [
+        {
+          "page": 16,
+          "text": "students may be inaccurately reporting their study practices, either due to social desirability bias or lack of self-insight."
+        },
+        {
+          "page": 16,
+          "text": "The differences observed in LMS clickstream activity between students who self-reported spacing and cramming also provides some evidence that student self-reports were accurate."
+        }
+      ]
+    },
+    {
+      "kind": "讨论",
+      "question": "要把这个干预带进自己的课堂，先改什么？",
+      "tags": "实践 教学 应用 推广 复现 改进 讨论",
+      "answer": "我的建议是先固定教师和考试安排，比较“讲解一次”和“讲解加每周提醒”。依据是原研究中干预班同时收到了持续提醒，[E1] 教师和课程形式的影响也无法完全分开。[E2]\n\n把结果分成两层记录，先看自测行为能否维持，再看相同考核中的表现。这样即使成绩没有变化，也能判断干预在哪一步遇到了困难。这是后续研究建议。",
+      "think": "你愿意把什么结果当作保留这项课堂活动的最低依据？",
+      "next": 0,
+      "refs": [
+        {
+          "page": 5,
+          "text": "reminded students every week of the quarter"
+        },
+        {
+          "page": 16,
+          "text": "the impact of the intervention cannot be separated from instructor and course format effects."
+        }
+      ]
+    }
+  ],
+  "intentionality": [
+    {
+      "kind": "概览",
+      "question": "同一件事，为什么换个说法就改变了“故意”的判断？",
+      "tags": "研究问题 研究目的 核心 总结 结论 主要发现 意图 intentionality",
+      "answer": "“他故意签了支票吗？”和“他故意帮助了孩子吗？”可以描述同一次捐款。前者指向能观察的具体动作，后者把动作解释为某种目标。[E1]\n\n作者用五项研究考察这种区分。人们往往容易把具体动作看作有意，而判断抽象目标时，更依赖行为者的动机和所处情境。[E2] 研究测量的是旁观者的判断。",
+      "think": "把“他关上窗户”和“他想帮同学保暖”放进同一情境，你还缺什么信息？",
+      "next": 1,
+      "refs": [
+        {
+          "page": 5,
+          "text": "write a $10 million check"
+        },
+        {
+          "page": 1,
+          "text": "judgments about the intentionality of high-level behaviors varied depending on so- cial context and mental states"
+        }
+      ]
+    },
+    {
+      "kind": "概念",
+      "question": "低层与高层行为描述怎样区分？",
+      "tags": "action identification low-level high-level concrete abstract 抽象 具体 层级 行动识别",
+      "answer": "可以用两个问题来区分。低层描述回答“做了哪个动作”，高层描述回答“这个动作实现了什么”。作者举过拿起笔和帮助有需要的孩子这类例子。[E1]\n\n第 14 页的例子更容易排除道德色彩的干扰。拉动操纵杆是具体动作，改变物件颜色是较高层的结果。[E2] 两个层级都可以是道德中性的。",
+      "think": "当你把“按下发送键”改为“向同学道歉”时，增加了什么假设？",
+      "next": 5,
+      "refs": [
+        {
+          "page": 10,
+          "text": "low-level behaviors (e.g., picking up a pen)"
+        },
+        {
+          "page": 14,
+          "text": "pulling a lever) and morally neutral, high-level behavior descriptions (e.g., changing the color of a widget)"
+        }
+      ]
+    },
+    {
+      "kind": "方法",
+      "question": "捐款实验怎样让情境和措辞分开变化？",
+      "tags": "实验设计 研究方法 捐款 商人 受迫 强迫 study 1 coercion 量表",
+      "answer": "研究者改变故事中商人受到的压力，同时让读者分别评价具体动作和较抽象的助人行为。[E1] 在不同问卷版本里，两组问题的先后顺序也作了平衡。[E2]\n\n关键比较是，压力改变时，两类描述的评分是否下降得一样多。只比较“受迫”和“自愿”两组的平均值，会看不到描述层级带来的差别。",
+      "think": "在这个实验里，哪个变化来自故事，哪个变化来自研究者的提问？",
+      "next": 3,
+      "refs": [
+        {
+          "page": 5,
+          "text": "the intentionality of three low-level behavior de- scriptions"
+        },
+        {
+          "page": 6,
+          "text": "the order of the low-level and high-level behavior questions was counterbalanced across forms."
+        }
+      ]
+    },
+    {
+      "kind": "读数",
+      "question": "能说具体动作完全不受情境影响吗？",
+      "tags": "交互作用 图1 fig 1 显著 低层 情境 评分 差异",
+      "answer": "不能。第一项研究中，压力从低到高时，高层描述的平均评分从 5.68 降到 2.44，下降 3.24 分。[E1] 低层描述从 6.18 降到 4.76，也下降了 1.42 分，而且这一下降达到统计显著。[E2]\n\n因此更稳妥的表述是，两种描述对情境的敏感程度不同。只看摘要，容易漏掉这个例外。",
+      "think": "试着把“完全不受影响”改成一句同时容纳两组数值的结论。",
+      "next": 4,
+      "refs": [
+        {
+          "page": 7,
+          "text": "High-level behaviors produced under low coercion were seen as intentional (M = 5.68 SD = .92), whereas high-level behaviors produced under high coercion were perceived as unin- tentional (M = 2.44 SD = 1.38)"
+        },
+        {
+          "page": 7,
+          "text": "low coercion (M = 6.18 SD = 1.07) and high coercion (M = 4.76 SD = 2.16)"
+        }
+      ]
+    },
+    {
+      "kind": "对照",
+      "question": "第二项研究为何换成一次日常冲突？",
+      "tags": "study 2 研究二 报复 动机 motive revenge 图2 重复 实验",
+      "answer": "作者担心第一项研究的强迫情节过于极端，也想知道结果能否从亲社会行为延伸到攻击行为。第二项研究用一次请求被拒来改变情境。[E1]\n\n当情境暗示报复动机时，高层行为的故意评分更高。低层动作在两种情境下均接近 6 分，没有检测到显著差异。[E2] 对照第一项研究，稳定的是相对敏感度，具体差值并不固定。",
+      "think": "两项研究同时换了行为和情境强度，能否确定哪项变化造成差异？",
+      "next": 3,
+      "refs": [
+        {
+          "page": 8,
+          "text": "we used an everyday scenario (a refused request for a favor) as our manipulation of social context"
+        },
+        {
+          "page": 10,
+          "text": "judgments of in- tentionality did not differ between the revenge ( M = 6.18 SD = 1.10) and positive motive ( M = 6.26 SD = 1.10) conditions"
+        }
+      ]
+    },
+    {
+      "kind": "质疑",
+      "question": "高层判断更复杂，会不会只是因为涉及道德评价？",
+      "tags": "道德 表扬 责备 中性 study 4 研究四 局限 替代解释",
+      "answer": "这是作者认真考虑过的替代解释。若只有涉及赞扬或责备时人们才更仔细推断动机，那么把两层描述都换成道德中性的事件，差异应该消失。[E1]\n\n补充研究用拉杆与改变物件颜色做检验，仍观察到高层判断更多使用情境和动机信息。[E2] 这一结果削弱了单靠道德性解释差异的说法，不能据此断言道德因素在所有场景都无关。",
+      "think": "即使两种描述都很中性，它们的熟悉程度和可预测性相同吗？",
+      "next": 6,
+      "refs": [
+        {
+          "page": 14,
+          "text": "it is possible that our results will not replicate in scenarios where both high and low-level behavior descriptions lack moral relevance."
+        },
+        {
+          "page": 14,
+          "text": "our earlier results replicated. Participants used information about social context and motive to guide their judgments about high-level behavior descrip- tions"
+        }
+      ]
+    },
+    {
+      "kind": "证据",
+      "question": "结果离动作越远，就越不像故意的吗？",
+      "tags": "因果链 causal chain study 3 第三项研究 结果 距离",
+      "answer": "第三项研究把两件事分开操纵，动作到结果之间的因果链长短，以及行为者出于帮助还是伤害的动机。[E1]\n\n研究观察到动机与描述层级的交互，高层判断对动机更敏感。作者没有检测到因果链操纵对意向判断的显著影响。[E2] 因此，这组数据很难仅用“中间多了几步”来解释。",
+      "think": "没有检出差异，和已经证明两个条件等效，需要怎样不同的证据？",
+      "next": 7,
+      "refs": [
+        {
+          "page": 11,
+          "text": "manipulated the length of the causal chain (short or long)"
+        },
+        {
+          "page": 11,
+          "text": "the causal chain manipulation did not significantly affect"
+        }
+      ]
+    },
+    {
+      "kind": "讨论",
+      "question": "“意向性偏差”和“理性推断”矛盾吗？",
+      "tags": "intentionality bias 偏差 偏见 系统推理 讨论 理论 贡献",
+      "answer": "两种观点可能在解释不同层级的问题。看到熟悉的动作，观察者可以很快推断这是有意的。判断更远的目标时，同一个动作可能服务于不同目的，需要更多动机信息。[E1][E2]\n\n讨论时可以把一句话拆成两句。比如“他故意把门关上”与“他故意让别人进不来”。同意第一句并不要求同意第二句。这个例子是帮助理解的类比。",
+      "think": "如果实验只问第二句，会怎样改变你对两种理论的判断？",
+      "next": 2,
+      "refs": [
+        {
+          "page": 12,
+          "text": "people are biased toward labeling behaviors as intentional"
+        },
+        {
+          "page": 12,
+          "text": "judgments of intentionality are systematic, building on perceptions of others"
+        }
+      ]
+    }
+  ],
+  "proxy-learning": [
+    {
+      "kind": "概览",
+      "question": "为什么学得越来越准，推荐却可能越来越差？",
+      "tags": "研究问题 核心 主要发现 贡献 结论 总结 代理学习 为什么随机",
+      "answer": "推荐系统能看到点击，却未必知道用户为什么点击。作者构造了两种错位，一种遗漏用户的行为方式，另一种遗漏真正影响选择的物品类别。[E1]\n\n在这些模型的特定条件下，算法可能只达到随机推荐的表现，甚至更差。尤其棘手的是，系统自己记录的指标仍可能看起来很好。[E2] 读这篇文章时，先分清谁在评价“好”。",
+      "think": "如果点击记录完全准确，推荐系统还可能从哪里得到错误结论？",
+      "next": 1,
+      "refs": [
+        {
+          "page": 29,
+          "text": "a user with unanticipated behaviour and the presence of unannotated categories"
+        },
+        {
+          "page": 29,
+          "text": "the metrics may well report that it is performing well."
+        }
+      ]
+    },
+    {
+      "kind": "概念",
+      "question": "代理指标和用户真正想要的东西差在哪？",
+      "tags": "proxy 目标函数 代理变量 满意度 点击率 metric satisfaction",
+      "answer": "用户想找到满意的答案，系统却需要一个可计算的量。文章举的例子是，用户点击搜索结果第一项的比例。[E1]\n\n假设你点开第一条就解决了问题，我点开后立刻发现它不相关。只记录“是否点击第一项”会让我们留下相同的数据。这是一个说明指标局限的例子。即使记录没有错误，两个体验仍无法区分。[E2]",
+      "think": "多记录停留时间能消除歧义吗？试举一个停留很久但并不满意的场景。",
+      "next": 2,
+      "refs": [
+        {
+          "page": 2,
+          "text": "a simple proxy for satisfaction might be ‘the pro- portion of times that the user clicks on the first item in the results list’"
+        },
+        {
+          "page": 2,
+          "text": "a proxy for such applications will not be perfectly aligned with human goals."
+        }
+      ]
+    },
+    {
+      "kind": "机制",
+      "question": "用户一路点击到喜欢的项目，算法会学错什么？",
+      "tags": "顺序 点击 click 停止 搜索 第一个 position 3.2",
+      "answer": "在这个模型里，用户从头逐项点击，找到喜欢的项目才停止。如果一直找不到，就一直点到列表末尾。[E1]\n\n设列表是 A、B、C，用户只喜欢 C。系统仍会看到三次点击。A 和 B 得到的正反馈可能只来自排列位置。若模型不能表示顺序的重要性，就很难从这些点击中区分“经过”和“喜欢”。[E2]",
+      "think": "把 C 移到第一位，点击总量与用户体验可能朝什么方向变化？",
+      "next": 3,
+      "refs": [
+        {
+          "page": 12,
+          "text": "this user will click all items in order until either reaching an item"
+        },
+        {
+          "page": 17,
+          "text": "there is no mechanism for the server to learn that the order of the items served is important for this user."
+        }
+      ]
+    },
+    {
+      "kind": "机制",
+      "question": "什么是隐藏类别？为什么越推荐越容易耗尽它？",
+      "tags": "hidden silent category 隐藏分类 电影 alpha α 表征不完整 类别耗尽 3.3",
+      "answer": "设平台按电影类型分类，用户却只喜欢某位配乐师的作品。这是一个类比。文中把跨越平台分类、决定用户点击的隐藏属性记为 α。[E1]\n\n某个类型里受欢迎的作品多，系统会增加曝光。随着这些作品被消耗，该类型剩余作品中符合偏好的比例下降，系统的估计却可能继续升高。[E2] 过去的点击记录因此会误导未来分配。",
+      "think": "如果喜欢的作品能够持续补充，这个机制还会同样强吗？",
+      "next": 4,
+      "refs": [
+        {
+          "page": 21,
+          "text": "the user clicks on all of the items that belong to hidden category α"
+        },
+        {
+          "page": 22,
+          "text": "the higher the chance of showing items in category a , which exhausts the remaining α -movies"
+        }
+      ]
+    },
+    {
+      "kind": "读图",
+      "question": "图 8 的随机基线怎么读？换了条件还成立吗？",
+      "tags": "figure 8 fig 8 图8 图10 UCB 随机推荐 累积奖励 补充 simulation 模拟",
+      "answer": "图 8 的随机基线在选择类别时忽略点击反馈。左图看累计回报，右图看两种策略的累计回报差。先核对差值方向，再判断谁领先。[E1]\n\n再看第 28 页的完全补充情形，作者报告两者表现接近。[E2] 这说明比较结论依赖资源是否补充，不能把某次模拟的排序直接推广到所有推荐系统。",
+      "think": "如果只能展示一张图说明模型的适用边界，你会把哪两种条件放在一起？",
+      "next": 6,
+      "refs": [
+        {
+          "page": 25,
+          "text": "A random recommender ignores user clicks when recommending categories"
+        },
+        {
+          "page": 28,
+          "text": "Fig 10 shows simulation results for the smart recommender under a UCB policy with full replenishment. The results are comparable to a random recommender."
+        }
+      ]
+    },
+    {
+      "kind": "精读",
+      "question": "表征不完整和数据缺失有什么不同？",
+      "tags": "representation representational incompleteness 表示 数据质量 缺失值 特征 完整性 局限",
+      "answer": "数据缺失可以是本来要记录的评分留空。表征不完整则可能是系统根本没有记录用户在意的属性。原文把可修正的错误、可补回的缺失项，与表征本身的局限区分开来。[E1]\n\n如果推荐模型里没有“顺序影响选择”这一维度，继续收集同一种无顺序信息的数据，未必能消除歧义。[E2] 这也解释了为什么增加样本量和改进表征是两个不同的决策。",
+      "think": "回看你常用的应用，有没有一种对你重要、却从未被询问的偏好？",
+      "next": 2,
+      "refs": [
+        {
+          "page": 29,
+          "text": "Errors in data can in principle be corrected, and missing items replaced; but representations are innately incomplete"
+        },
+        {
+          "page": 17,
+          "text": "the order of the items served is important for this user."
+        }
+      ]
+    },
+    {
+      "kind": "质疑",
+      "question": "论文证明了强化学习不如随机推荐吗？",
+      "tags": "reinforcement learning 强化学习 随机 基准 范围 质疑 方法 证明 研究设计",
+      "answer": "论文通过数学分析和模拟构造了失败案例。[E1] 一个反例足以说明“只要能从反馈中学习，就一定比随机策略好”不总成立，却无法说明所有强化学习方法通常表现更差。\n\n作者明确限定了研究范围，没有逐一考察每种推荐器及其改进方案。[E2] 若想判断现实系统中这类失败有多普遍，还需要来自真实用户和独立结果指标的证据。",
+      "think": "哪种真实用户行为最可能违反文中模型的假设？你会如何测试？",
+      "next": 7,
+      "refs": [
+        {
+          "page": 1,
+          "text": "We use mathematical analysis and simulations of a reinforcement-learning case study"
+        },
+        {
+          "page": 3,
+          "text": "we do not inspect every form of recommender"
+        }
+      ]
+    },
+    {
+      "kind": "迁移",
+      "question": "Reading Studio 自己也会被代理指标误导吗？",
+      "tags": "应用 教育 学习效果 讨论 启示 评价 阅读进度 时间",
+      "answer": "会有这种风险。把翻到最后一页当成读懂论文，可能奖励快速滚动。文章提醒我们，系统内部指标表现好时，真实体验仍可能没有改善。[E1]\n\n我的设计建议是，把进度只当作参与线索，再请学生用原文解释一个结论、回应一个反例，并说明自己改了什么。即使这样，也要抽查答案质量，避免把字数当成理解程度。[E2] 这个教学场景是类比，论文没有测试本网站。",
+      "think": "如果两位学生都提交了三条观点，你会用什么证据区分他们的理解深度？",
+      "next": 0,
+      "refs": [
+        {
+          "page": 29,
+          "text": "the poor behaviour is invisi- ble to the system; the metrics may well report that it is performing well."
+        },
+        {
+          "page": 29,
+          "text": "optimise only against known metrics."
+        }
+      ]
+    }
+  ]
+}

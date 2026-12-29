@@ -857,3 +857,75 @@ aside #answer blockquote {
     break-after: avoid;
   }
 }
+.shelfTitle,
+.sampleSearch,
+.sampleQ {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.shelfTitle {
+  justify-content: space-between;
+  margin: 4px 0 8px;
+}
+.shelfTitle strong {
+  font-size: 20px;
+}
+.origin {
+  display: block;
+  line-height: 1.65;
+}
+.sampleSearch {
+  margin: 16px 0 12px;
+}
+.sampleSearch input[type="search"] {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+}
+.sampleQ {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 2px;
+  font-size: 14px;
+  background: none;
+  line-height: 1.55;
+}
+.sampleQ small {
+  color: #986037;
+  background: #f8efdf;
+  border-radius: 5px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.sampleQ span:last-child {
+  margin-left: auto;
+  color: #487566;
+}
+.openShelf {
+  display: block;
+  margin: 14px 0 6px;
+  width: 100%;
+  background: #e4f2e9;
+  border: 1px solid #c0dbcd;
+  font-size: 14px;
+}
+.think,
+.promptLine {
+  background: #edf4ec;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.think p {
+  color: #24463e;
+  margin-top: 4px;
+}
+.think button {
+  padding-left: 0;
+  margin-right: 10px;
+}
