@@ -37,8 +37,6 @@ let teacher,
   drafts,
   reply,
   timeout,
-  answer = "",
-  answeredQuote,
   busy = false;
 const actions = {};
 function notice(msg) {
@@ -374,7 +372,7 @@ async function work(g) {
     scroll: {},
     guide: guides[g.doc.id],
     pos: read(key() + "/pos", { page: 1 }),
-    toc: [],
+    toc: guides[g.doc.id]?.toc.map(([page, title]) => ({ page, title })) || [],
     pages: [],
     filter: null,
   });
@@ -475,6 +473,7 @@ async function work(g) {
           ? ctx.guide.toc.map(([page, title]) => ({ page, title }))
           : toc;
         ctx.terms = ctx.guide?.terms || terms(pages);
+        if ($("#chapters")) $("#chapters").innerHTML = chapterList();
         if (tab === "导读" && !$("aside textarea:focus")) panel();
       },
     });
@@ -522,9 +521,17 @@ actions.nav = () => {
   el.hidden = !el.hidden;
   if (!el.hidden) outline();
 };
+function chapterList() {
+  return (
+    state.toc.map((o) => linkPage(o.page, o.title)).join("") ||
+    (state.pages.length
+      ? "<p>未识别章节，可按页浏览</p>"
+      : "<p>正在识别章节…</p>")
+  );
+}
 function outline() {
   const el = $("#outline");
-  el.innerHTML = `<nav><b>论文导航</b>${btn("nav", "收起", "link")}</nav><input id="find" type="search" placeholder="搜索原文"><div id="hits"></div><h4>章节</h4>${state.toc.map((o) => linkPage(o.page, o.title)).join("") || "<p>未识别章节，可按页浏览</p>"}<h4>书签与标注</h4>${
+  el.innerHTML = `<nav><b>论文导航</b>${btn("nav", "收起", "link")}</nav><input id="find" type="search" placeholder="搜索原文"><div id="hits"></div><h4>章节</h4><div id="chapters">${chapterList()}</div><h4>书签与标注</h4>${
     data()
       .marks.map((n) => linkPage(n, "★ 书签"))
       .join("") +
@@ -540,7 +547,8 @@ function outline() {
       return;
     }
     const pages = await reader.ready;
-    if (e.target.value.trim().toLowerCase() !== s) return;
+    if (!e.target.isConnected || e.target.value.trim().toLowerCase() !== s)
+      return;
     $("#hits").innerHTML =
       pages
         .flatMap((p, i) => {
