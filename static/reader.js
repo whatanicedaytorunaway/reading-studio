@@ -1,3 +1,4 @@
+import {notebookArt,bindPages} from "./margins.js?v=17";
 import { L, lang, languagePicker } from "./locale.js?v=16";
 import { guides, demo, retrieve, terms } from "./study.js?v=16";
 const $ = (s) => document.querySelector(s),
@@ -163,21 +164,6 @@ async function api(op, data = {}) {
   if (["post", "join", "task", "report"].includes(op)) save("groups", groups);
   return g;
 }
-// The family of curves joins along a common fold. No external artwork.
-function folio() {
-  const paths = Array.from({ length: 76 }, (_, i) => {
-    const t = i / 75,
-      f = Math.sin(t * Math.PI);
-    const x = 380 + 245 * t,
-      y = 560 - 165 * t - 88 * f;
-    return `<path d="M ${104 + 28 * t + 120 * t * t} ${340 + 430 * t}
- C ${290 + 180 * t} ${195 + 450 * t} ${x - 124} ${y - 120 + 25 * t} ${x} ${y}
- C ${x + 85} ${y - 255 + 195 * t} ${604 + 276 * t} ${52 + 403 * t} ${1010 + 140 * t} ${110 + 500 * t}"/>`;
-  }).join("");
-  return `<svg class="folio" aria-hidden="true" viewBox="0 0 960 900" fill="none">
- <defs><linearGradient id="thread" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dfb087"/><stop offset=".33" stop-color="#ad462d"/><stop offset=".72" stop-color="#8c4453"/><stop offset="1" stop-color="#d59362"/></linearGradient></defs>
- <g stroke="url(#thread)" stroke-width="1.08">${paths}</g></svg>`;
-}
 const topics = [
   L("STEM 学生如何备考？"),
   L("行为描述如何改变意图判断？"),
@@ -256,14 +242,15 @@ actions.home = () => {
   document.title = L("Reading Studio · 共读");
   history.replaceState(null, "", location.pathname);
   const arrow = icon("M4 12h16m-7-7 7 7-7 7");
-  main.innerHTML = `<div class="landing">${languagePicker()}${folio()}<div class="intro">
+  main.innerHTML = `<div class="landing">${languagePicker()}<div class="intro">
     ${logo}
     <h1>Reading Studio</h1>
     <p>${L("借助 AI 研读论文，回到原文核对证据，")}${lang === "en" ? " " : "<br>"}${L("在同伴讨论中修正自己的理解。")}</p>
     <div class="roles">
     ${btn("student", L("我是学生") + arrow, "primary")}
     ${btn("teacher", L("我是老师") + arrow)}
-    </div></div></div>`;
+    </div></div>${notebookArt("home")}</div>`;
+  bindPages();
 };
 actions.student = () => {
   teacher = false;
@@ -308,6 +295,19 @@ actions.back = () => {
   reader = null;
   return dashboard();
 };
+function bookmarkCard(){
+ if(!rooms.length)return notebookArt(teacher?"teacher":"student");
+ const last=read(teacher?"lastGroup":"lastPaper","");
+ const ix=Math.max(0,rooms.findIndex(g=>(g.code||g.doc.id)===last));
+ const g=rooms[ix],k=[teacher?"teacher":"student",g.code||g.doc.id].join("/");
+ const page=read(k+"/pos",{page:1}).page||1;
+ const chapter=guides[g.doc.id]?.toc.filter(([n])=>n<=page).at(-1)?.[1];
+ const goal=read(k+"/work",{}).goal;
+ const heading=teacher?L("阅读任务"):L("继续阅读");
+ const meta=teacher?g.name:labelPage(page)+(chapter?"  ·  "+chapter:"");
+ return btn("open:"+ix,`<span class="slipHead">${glyph(teacher?"小组":"mark")}${heading}${glyph("arrow")}</span>
+ <strong>${esc(meta)}</strong><span class="slipText">${esc(g.task||goal||g.doc.title)}</span>`,"bookmarkSlip")
+}
 async function dashboard() {
   document.title = heading() + " · Reading Studio";
   const controls =
@@ -325,10 +325,11 @@ async function dashboard() {
   main.innerHTML =
     header("") +
     `<section class="desk ${rooms.length ? "" : "empty"}">
- <div class="deskHero">${folio()}<div><h1>${heading()}</h1>
+ <div class="deskHero"><div class="deskCopy"><h1>${heading()}</h1>
  <p>${rooms.length ? (teacher ? L("查看各组进度，跟进学生的观点与修订。") : L("打开一篇论文，继续上次的阅读。")) : teacher ? (live ? L("选择论文，布置阅读任务，邀请学生一起讨论。") : L("选择论文、设置任务，在当前浏览器体验师生共读。")) : L("上传 PDF 开始研读，或加入老师的阅读小组。")}</p>
- <div class="deskActions">${controls}</div></div></div>
+ <div class="deskActions">${controls}</div></div>${bookmarkCard()}</div>
  ${rooms.length ? `<div class="collection"><div class="collectionBar"><h2>${teacher ? L("阅读小组") : L("阅读记录")} <small>${rooms.length}</small></h2><label>${glyph("查原文")}<input type="search" id="libraryQuery" aria-label="${L("搜索阅读记录")}" placeholder="${teacher ? L("搜索小组或论文") : L("搜索论文或小组")}"></label></div><div id="records"></div></div>` : ""}</section>`;
+  bindPages();
   if (rooms.length) {
     const filter = () => {
       const term = $("#libraryQuery").value.trim().toLowerCase();
@@ -529,6 +530,7 @@ function linkPage(n, title) {
 }
 async function work(g, startWithQA = false) {
   item = g;
+  save(teacher?"lastGroup":"lastPaper",g.code||g.doc.id);
   document.title = g.doc.title + " · Reading Studio";
   reader = null;
   quote = reply = null;

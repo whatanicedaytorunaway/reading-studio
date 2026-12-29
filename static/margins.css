@@ -1,0 +1,182 @@
+/* Three paper dividers and a pressed sprig. Size type against the sheet. */
+.notebookArt {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(34vw, 560px);
+  flex: none;
+  margin: 54px 0 0 2vw;
+  touch-action: pan-y pinch-zoom;
+}
+.leafStack {position:relative; transform:rotate(2deg)}
+.leafStack::before,.leafStack::after,.leafSheet {
+  border: 1px solid #855b3226;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px #60411c0c,0 12px 26px #60411c10;
+}
+.leafStack::before,.leafStack::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  transform:translate(-2%,3%) rotate(-7deg);
+  background:#dfc3a0;
+  box-shadow:0 18px 40px #5435101a;
+}
+.leafStack::after {background:#f6ebd6;transform:translate(2%,2%) rotate(2deg)}
+.leafTabs {
+  position:absolute;
+  bottom:calc(100% - 7px);
+  left:4%;
+  right:4%;
+  display:flex;
+  gap:1.2%;
+}
+.leafTabs label {margin:0;position:relative;flex:1;cursor:pointer}
+.leafTabs input[type=radio] {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+  z-index:1;
+  margin:0;
+  opacity:0;
+}
+.leafTabs span {
+  display:block;
+  text-align:center;
+  border-radius:7px 7px 0 0;
+  padding:10px 0 16px;
+  background:#e5d5b6;
+  color:#493a2b;
+  font-size:clamp(13px,3.4cqw,17px);
+  font-weight:550;
+  transition:transform .24s,background-color .24s;
+}
+.leafTabs label:last-child span {background:#d4d6bf}
+.leafTabs label:first-child span {background:#eed1bd}
+.leafTabs input:checked+span {background:#974330;color:white;transform:translateY(-5px)}
+.leafTabs input:focus-visible+span {outline:3px solid #37251c;outline-offset:2px}
+.leafSheet {
+  position:relative;
+  background:linear-gradient(114deg,#fffef8,#fffaf0 89%,#fbf2e1);
+  padding:7% 9% 8%;
+  min-height:max(307px,76cqw);
+}
+.leafContent {display:grid}
+.leafText {grid-area:1/1;min-width:0}
+.leafText[aria-hidden=true] {visibility:hidden}
+.leafTop {
+  display:flex;
+  justify-content:space-between;
+  color:#8e402a;
+  font-size:clamp(12px,2.9cqw,16px);
+  font-weight:550;
+  letter-spacing:.09em;
+  padding-bottom:3%;
+  border-bottom:1px solid #dacbb6;
+}
+.leafQuestion {
+  margin:6% 0 9%;
+  position:relative;
+  font:600 clamp(20px,6cqw,34px)/1.42 Georgia,"Songti SC","Songti TC",serif;
+  color:#402e24;
+  text-wrap:balance;
+}
+.leafQuestion svg {position:absolute;top:104%;width:46%;left:0;color:#b55530}
+.leafSheet q,.leafIdea {
+  display:block;
+  width:93%;
+  font:normal clamp(16px,4.1cqw,23px)/1.45 Georgia,serif;
+  color:#554737;
+}
+.leafSheet mark {
+  color:inherit;
+  background:linear-gradient(transparent 44%,#f4d491 44% 96%,transparent 96%) no-repeat;
+}
+.leafSheet cite {display:block;font-size:clamp(12px,2.9cqw,16px);margin-top:6%;color:#76604a}
+.leafIdea {font-family:inherit;font-size:clamp(15px,3.8cqw,20px);line-height:1.85}
+.sprig {
+  position:absolute;
+  bottom:-8%;
+  right:-11%;
+  width:29%;
+  pointer-events:none;
+  transform-origin:30% 95%;
+  transform:rotate(10deg);
+  filter:drop-shadow(2px 4px 2px #49311629);
+  transition:transform .7s;
+}
+.tape {
+  position:absolute;
+  right:-4%;
+  bottom:4%;
+  width:20%;
+  height:6%;
+  background:#d6b77980;
+  transform:rotate(-18deg);
+  pointer-events:none;
+}
+@media (hover:hover) {
+  .leafTabs label:hover input:not(:checked)+span {transform:translateY(-4px)}
+  .leafStack:hover .sprig {transform:rotate(14deg)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .leafText[aria-hidden=false] {animation:turnIn .32s ease-out}
+  .leafText[aria-hidden=false] mark {animation:ink .6s ease-out}
+  .leafText[aria-hidden=false] .leafQuestion path {stroke-dasharray:300;animation:underline .55s ease-out}
+}
+@media (prefers-reduced-motion:reduce) {
+  .sprig,.leafTabs span {transition:none}
+}
+@keyframes turnIn {from {opacity:0;transform:translateY(5px)}}
+@keyframes ink {from {background-size:0% 100%}to {background-size:100% 100%}}
+@keyframes underline {from {stroke-dashoffset:300}to {stroke-dashoffset:0}}
+.deskHero {display:flex;align-items:center;justify-content:space-between}
+.deskCopy {width:52%}
+.deskHero .notebookArt {margin-right:4%}
+button.bookmarkSlip {
+  display:grid;
+  width:min(36vw,440px);
+  text-align:left;
+  gap:8px;
+  position:relative;
+  background:#fffcf5;
+  padding:20px 24px 20px 48px;
+  border-radius:3px;
+  box-shadow:0 6px 18px #55371909;
+  white-space:normal;
+}
+.bookmarkSlip::before {
+  content:"";
+  position:absolute;
+  left:18px;
+  top:-1px;
+  width:15px;
+  height:41px;
+  background:#a34a37;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+}
+.slipHead {display:flex;gap:6px;align-items:center;color:#8d402c;font-size:14px}
+.slipHead svg {width:17px;height:17px}
+.slipHead svg:last-child {margin-left:auto}
+.bookmarkSlip strong,.slipText {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.slipText {font-size:14px;font-weight:400;color:#67594c;line-height:1.6}
+@media (max-width:1000px) {
+  .notebookArt {width:36vw}
+  .leafTabs span {font-size:12px}
+}
+@media (max-width:740px) {
+  .landing,.deskHero,.empty .deskHero {flex-direction:column;align-items:stretch}
+  .deskHero,.empty .deskHero {min-height:0;padding:44px 0 30px}
+  .empty .deskHero {padding-bottom:68px}
+  .deskCopy,button.bookmarkSlip {width:100%}
+  button.bookmarkSlip {margin-top:26px}
+  .landing {padding-bottom:60px}
+  .notebookArt,.deskHero .notebookArt {width:min(79vw,425px);margin:84px auto 0}
+  .leafSheet {padding:7% 7% 8%}
+  .leafTabs {left:1%;right:1%}
+  .leafTabs span {font-size:clamp(11px,4cqw,15px)}
+  .sprig {right:-7%;width:25%}
+}

@@ -1282,15 +1282,6 @@ aside .sampleQ {
   align-items: center;
   padding: 64px 0 10vh 9vw;
 }
-.folio {
-  position: absolute;
-  z-index: -1;
-  width: 64vw;
-  right: -7vw;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
 .intro {
   width: 44vw;
 }
@@ -1396,13 +1387,6 @@ aside .sampleQ {
     padding: 12px 14px;
     font-size: 15px;
   }
-  .folio {
-    width: 123vw;
-    top: auto;
-    bottom: clamp(-42vw, calc(29svh - 82vw), -6vw);
-    right: -16vw;
-    transform: none;
-  }
   .brand {
     font-size: 18px;
     gap: 7px;
@@ -1425,26 +1409,9 @@ aside .sampleQ {
     flex-direction: column;
     padding-bottom: 0;
   }
-  .folio {
-    order: 1;
-    position: relative;
-    inset: auto;
-    transform: none;
-    margin: auto 0 -34vw -8vw;
-    flex-shrink: 0;
-  }
 }
-@media (max-width: 490px) and (min-aspect-ratio: 1/2) {
-  .folio {
-    margin-bottom: -24vw;
-  }
-}
-@media (max-width: 490px) and (max-aspect-ratio: 1/2) {
-  .folio {
-    margin-bottom: -9vw;
-    width: 135vw;
-  }
-}
+
+
 @media (max-height: 500px) and (orientation: landscape) {
   .landing {
     padding-top: 28px;
@@ -1464,13 +1431,5 @@ aside .sampleQ {
   }
   .roles button {
     width: 135px;
-  }
-  .folio {
-    position: absolute;
-    top: 50%;
-    right: -15vw;
-    margin: 0;
-    width: 65vw;
-    transform: translateY(-50%);
   }
 }

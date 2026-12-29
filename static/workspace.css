@@ -60,19 +60,10 @@ main:has(.desk) {
   overflow: hidden;
   padding: 60px 0 54px;
 }
-.deskHero .folio {
-  width: 55%;
-  right: -10%;
-  opacity: 0.88;
-}
 .empty .deskHero {
   display: flex;
   align-items: center;
   min-height: calc(95dvh - 120px);
-}
-.empty .folio {
-  width: 65%;
-  right: -9%;
 }
 .desk h1 {
   font-size: clamp(36px, 3.4vw, 60px);
@@ -725,26 +716,9 @@ header.readerHead:has(+ .work) {
     min-height: 0;
     display: block;
   }
-  .deskHero .folio {
-    position: absolute;
-    top: -16vw;
-    right: -37vw;
-    width: 95vw;
-    margin: 0;
-    transform: none;
-    opacity: 0.45;
-  }
-  .empty .deskHero .folio {
-    top: 280px;
-    width: 100vw;
-    right: -10vw;
-    opacity: 0.74;
-  }
+
   .empty .deskHero {
     padding: 12vh 0 47vw;
-  }
-  .empty .deskHero .folio {
-    top: calc(12vh + 235px);
   }
   .deskHero p {
     max-width: 70%;
@@ -850,29 +824,11 @@ header.readerHead:has(+ .work) {
 .desk.empty {
   max-width: 1160px;
 }
-.deskHero .folio {
-  mask-image: linear-gradient(90deg, #000 52%, transparent 84%);
-}
 .deskHero {
   overflow: visible;
 }
-.deskHero .folio {
-  right: -11%;
-  width: 52%;
-  max-height: 105%;
-  object-fit: contain;
-}
 main:has(.desk) {
   overflow: hidden;
-}
-.empty .deskHero .folio {
-  width: 68%;
-  max-height: none;
-  right: -20%;
-  mask-image: none;
-}
-.deskHero .folio {
-  z-index: 0;
 }
 .deskHero > div {
   position: relative;
@@ -902,20 +858,7 @@ main:has(.desk) {
     height: 22px;
     color: #3c342d;
   }
-  .deskHero .folio {
-    width: 70vw;
-    right: -36vw;
-    top: 0;
-    max-height: 100%;
-    opacity: 0.38;
-    mask-image: linear-gradient(90deg, transparent, #000);
-  }
-  .empty .deskHero .folio {
-    width: 116vw;
-    right: -24vw;
-    top: calc(12vh + 186px);
-    max-height: none;
-  }
+
   .empty .deskHero {
     min-height: calc(100svh - 54px);
   }
