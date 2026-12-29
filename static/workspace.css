@@ -259,10 +259,9 @@ header.readerHead:has(+ .work) {
   --side: clamp(350px, 31.5vw, 540px);
   height: calc(100dvh - 60px);
   background: #eef1f7;
-  grid-template-columns: minmax(0, 1fr) 10px minmax(
-      0,
-      min(var(--side), 46vw)
-    ) 76px;
+  grid-template-columns:
+    minmax(0, 1fr) 10px minmax(0, min(var(--side), 46vw))
+    76px;
   grid-template-rows: minmax(0, 1fr);
 }
 .work #pdf {
@@ -970,4 +969,179 @@ main:has(.desk) {
 }
 .panelBody article[hidden] {
   display: none;
+}
+/* Quiet utility buttons and one starting point for guided reading. */
+button.symbol,
+.panelHead button.symbol,
+.headActions button.symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: #505b70;
+  vertical-align: middle;
+}
+button.symbol:hover,
+.panelHead button.symbol:hover,
+.headActions button.symbol:hover {
+  color: #1f46ce;
+  background: #edf2ff;
+}
+button.symbol svg,
+.headActions button.symbol svg,
+.panelHead button.symbol svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.headActions {
+  gap: 6px;
+}
+.panelHead {
+  padding: 12px 16px 12px 22px;
+}
+.panelHead button.symbol svg {
+  width: 17px;
+  height: 17px;
+}
+.panelBody .firstRead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 22px;
+  border-radius: 16px;
+  background: linear-gradient(126deg, #f1f4ff, #e9efff 89%);
+  margin: 0 0 22px;
+}
+.firstRead:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -113px;
+  right: -108px;
+  width: 259px;
+  height: 224px;
+  transform: rotate(-27deg);
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    ellipse closest-side,
+    #829bfa70 0 0.75px,
+    transparent 1px 6px
+  );
+  mask-image: linear-gradient(10deg, transparent 6%, #000 75%);
+}
+.firstRead small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #2248c0;
+  font-weight: 560;
+}
+.firstRead small:before {
+  content: "";
+  width: 4px;
+  height: 13px;
+  border-radius: 3px;
+  background: #4162e1;
+}
+.panelBody .firstRead h3 {
+  margin: 16px 0 10px;
+  font-size: clamp(20px, 1.55vw, 27px);
+  font-weight: 610;
+  line-height: 1.48;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  white-space: pre-wrap;
+}
+.panelBody .firstRead p {
+  font-size: 14px;
+  color: #45516c;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.panelBody .firstRead button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 540;
+}
+.firstRead svg,
+.guideFold svg {
+  width: 18px;
+  height: 18px;
+}
+.panelBody .guideFold {
+  padding: 0;
+  border-bottom: 1px solid #e8ebf0;
+}
+.guideFold summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 2px;
+  font-size: 15px;
+  color: #283144;
+  font-weight: 510;
+  list-style: none;
+}
+.guideFold summary::-webkit-details-marker {
+  display: none;
+}
+.guideFold summary svg {
+  color: #596880;
+}
+.guideFold summary svg:last-child {
+  margin-left: auto;
+}
+.guideFold[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.guideFold summary:hover,
+.guideFold summary:hover svg {
+  color: var(--blue);
+}
+.guideFold > div {
+  padding: 0 0 16px;
+}
+.goalFold {
+  margin-top: 12px;
+}
+.goalFold summary {
+  color: #404b61;
+}
+.goalFold[open] ~ #goalPreview {
+  display: none;
+}
+#goalPreview {
+  white-space: pre-wrap;
+}
+@media (max-width: 740px) {
+  .panelHead {
+    padding: 5px 10px 5px 14px;
+  }
+  .panelBody .firstRead {
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .panelBody .firstRead h3 {
+    font-size: 19px;
+    margin: 9px 0 6px;
+  }
+  .panelBody .firstRead button {
+    margin-top: 14px;
+    padding: 8px 12px;
+  }
+  .guideFold summary {
+    padding: 13px 2px;
+  }
 }

@@ -66,7 +66,7 @@ document.addEventListener("click", async (ev) => {
 });
 function modal(title, body) {
   dialog.setAttribute("aria-labelledby", "dialogTitle");
-  dialog.innerHTML = `<nav><h2 id="dialogTitle" tabindex="-1">${title}</h2>${btn("close", "关闭", "link")}</nav>${body}<p class="error" role="alert"></p>`;
+  dialog.innerHTML = `<nav><h2 id="dialogTitle" tabindex="-1">${title}</h2>${toolButton("close", "关闭")}</nav>${body}<p class="error" role="alert"></p>`;
   dialog.onkeydown = (e) => {
     if (
       e.key === "Enter" &&
@@ -168,7 +168,7 @@ const topics = [
   "行为描述如何改变意图判断？",
   "代理指标何时失效？",
 ];
-const logo = `<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="currentColor"><path d="M1 9 10 5V31L1 35ZM13 6 22 2V28L13 32ZM25 9 34 5V31L25 35Z"/></svg>`;
+const logo = `<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><path fill="currentColor" d="M2 5.6C2 4.6 2.8 4 3.8 4.1 9 4.4 13.2 6 16.7 8.6V33C13 30.3 9.2 29 3.7 28.5 2.7 28.4 2 27.7 2 26.7Z"/><path fill="currentColor" d="M19 8.6C22.7 5.8 27.6 4.3 32 4.1 33.2 4 34 4.7 34 5.8V23C34 24.6 33.2 25.5 31.8 25.8L26.8 27 19 33Z"/><path d="M7 12 12 13.7M7 17 12 18.7" stroke="white" stroke-width="2" stroke-linecap="round"/><path fill="white" d="M22 12.5Q22 11 23.5 10.7L29.5 9.2Q31 8.9 31 10.4V16.2Q31 17.7 29.5 18L26 18.9 22 22.5Z"/></svg>`;
 function recordCard(g, i) {
   const k = [teacher ? "teacher" : "student", g.code || g.doc.id].join("/");
   const pos = read(k + "/pos", {}),
@@ -222,7 +222,14 @@ const glyph = (k) =>
       nav: "M4 5h16M4 12h16M4 19h16",
       mark: "M6 3H18V21L12 17 6 21Z",
       settings:
-        "M3 7h9m4 0h5M3 17h4m4 0h10M16 7a2 2 0 11-4 0 2 2 0 114 0M11 17a2 2 0 11-4 0 2 2 0 114 0",
+        "M19.53 8.88 19.94 10.16 22.04 10.49 22.04 13.51 19.94 13.84 19.53 15.12 18.92 16.31 20.16 18.03 18.03 20.16 16.31 18.92 15.12 19.53 13.84 19.94 13.51 22.04 10.49 22.04 10.16 19.94 8.88 19.53 7.69 18.92 5.97 20.16 3.84 18.03 5.08 16.31 4.47 15.12 4.06 13.84 1.96 13.51 1.96 10.49 4.06 10.16 4.47 8.88 5.08 7.69 3.84 5.97 5.97 3.84 7.69 5.08 8.88 4.47 10.16 4.06 10.49 1.96 13.51 1.96 13.84 4.06 15.12 4.47 16.31 5.08 18.03 3.84 20.16 5.97 18.92 7.69ZM15.4 12a3.4 3.4 0 11-6.8 0 3.4 3.4 0 116.8 0",
+      home: "M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z",
+      refresh: "M20 10a8 8 0 10-2 7M20 4v6h-6",
+      copy: "M9 9h12v12H9zM5 15H3V3H15V5",
+      down: "M6 9l6 6 6-6",
+      route:
+        "M5 4h11a4 4 0 010 8H8a4 4 0 000 8h11m-3-3 3 3-3 3M6 4a2 2 0 11-4 0 2 2 0 014 0",
+      concepts: "M4 4h7l10 10-7 7L4 11ZM8 8h.1",
     }[k],
   );
 const icon = (d) =>
@@ -249,8 +256,11 @@ actions.teacher = () => {
   return dashboard();
 };
 const heading = () => (teacher ? "我的小组" : "我的阅读");
+function toolButton(action, name, symbol = action) {
+  return `<button class="link symbol" data-act="${action}" title="${name}" aria-label="${name}">${glyph(symbol)}</button>`;
+}
 const header = (title) =>
-  `<header class="${title ? "readerHead" : "deskHead"}">${title ? `<button data-act="back" class="link crumb" aria-label="返回${heading()}">${logo}${icon("M20 12H4m7-7-7 7 7 7").replace("<svg", '<svg class="backArrow"')}<span>${heading()}</span></button>` + `<button class="paperName" data-act="paperInfo" title="${esc(title)}">${esc(title)}</button>` : '<div class="brand">' + logo + 'Reading Studio</div><span class="roleName">' + (teacher ? "教师端" : "学生端") + "</span>"}<div class="headActions">${btn("settings", glyph("settings") + "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</div></header>`;
+  `<header class="${title ? "readerHead" : "deskHead"}">${title ? `<button data-act="back" class="link crumb" aria-label="返回${heading()}">${logo}${icon("M20 12H4m7-7-7 7 7 7").replace("<svg", '<svg class="backArrow"')}<span>${heading()}</span></button>` + `<button class="paperName" data-act="paperInfo" title="${esc(title)}">${esc(title)}</button>` : '<div class="brand">' + logo + 'Reading Studio</div><span class="roleName">' + (teacher ? "教师端" : "学生端") + "</span>"}<div class="headActions">${toolButton("settings", "设置")}${title ? "" : toolButton("home", "返回首页")}</div></header>`;
 actions.paperInfo = async () => {
   const ctx = state,
     info = ctx.guide
@@ -705,7 +715,10 @@ function expand(on) {
   $(".work").classList.toggle("expanded", on);
   const b = $("[data-act=expand]");
   b.setAttribute("aria-expanded", String(on));
-  b.innerHTML = glyph(on ? "close" : "expand") + (on ? "返回原文" : "展开");
+  b.innerHTML = glyph(on ? "close" : "expand");
+  b.classList.add("symbol");
+  b.title = on ? "返回原文" : "展开面板";
+  b.setAttribute("aria-label", b.title);
 }
 actions.expand = () => expand(!$(".work.expanded"));
 actions.jump = (n, b) => {
@@ -761,6 +774,7 @@ document.addEventListener("pointerdown", (e) => {
     $("#outline").hidden = true;
 });
 actions.nav = () => {
+  if ($(".work.expanded")) expand(false);
   const el = $("#outline");
   el.hidden = !el.hidden;
   if (!el.hidden) {
@@ -901,6 +915,26 @@ function keep(body, q, reflect = false) {
   panel();
   notice("已保存" + (reflect ? "反思" : body === "高亮" ? "高亮" : "笔记"));
 }
+const startingPoints = {
+  "study-strategies": [
+    "学习习惯改变了，成绩就会提高吗？",
+    "先看作者提出的研究问题，找出他们用什么衡量学习习惯。",
+    4,
+    "Does self-reported utilization of spacing and self-testing correlate with course performance?",
+  ],
+  intentionality: [
+    "换个说法，会改变我们对意图的判断吗？",
+    "先看支票实验。留意作者如何用不同措辞描述同一个动作。",
+    5,
+    "write a $10 million check",
+  ],
+  "proxy-learning": [
+    "点击更多，真的代表更满意吗？",
+    "先看作者用什么衡量满意度，再想想这个指标遗漏了什么。",
+    2,
+    "a simple proxy for satisfaction might be ‘the pro- portion of times that the user clicks on the first item in the results list’",
+  ],
+};
 function guide() {
   const g = state.guide,
     pages = state.pages;
@@ -916,18 +950,38 @@ function guide() {
         state.toc.map((x) => x.page).reverse(),
       ];
   const idx = state.route || 0;
-  const txt = pages[0] || "",
-    start = txt.search(/abstract|摘要/i);
-  return (
-    taskLine() +
-    `<div class="brief"><small>${g ? "研究问题" : "首页原文节选"}</small><p>${esc(g?.brief || (!pages.length ? "正在提取文本…" : txt ? txt.slice(Math.max(0, start), Math.max(0, start) + 340) : "没有可提取的文字，可用书签和笔记阅读。"))}</p></div>
- ${hasShelf() ? btn("tab:问 AI", "查看 8 个论文问答 →", "openShelf") : ""}<h4>阅读路线</h4><div class="chips routes">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
- <div class="stops">${[...new Set(routes[idx].filter(Boolean))].map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}</div>
- <h4>${g ? "核心概念" : "文中高频词"}</h4>${(state.terms || g?.terms || []).map((t, i) => btn("term:" + i, esc(t), "term")).join("")}
- <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${!live ? "" : btn("overview", "AI 梳理全文", "link")}`
-  );
+  const point = startingPoints[item.doc.id];
+  const [question, hint, page, text] = point || [
+    "作者想回答什么问题？",
+    "从摘要或引言中选一句关键原文，记下你的理解。",
+    1,
+    "",
+  ];
+  const lines = [
+    ...new Set(routes[idx].filter((n) => n && (g || n <= pages.length))),
+  ];
+  const words = state.terms || g?.terms || [];
+  const section = (key, name, body) =>
+    `<details class="guideFold" name="guide" data-part="${key}" ${state.fold === key ? "open" : ""}><summary>${glyph(key)}${name}${glyph("down")}</summary><div>${body}</div></details>`;
+  const action = point
+    ? `<button class="primary" data-act="jump:${page}" data-text="${esc(text)}">查看第 ${page} 页原文 ${glyph("arrow")}</button>`
+    : live
+      ? btn("overview", "用 AI 梳理全文 " + glyph("arrow"), "primary")
+      : btn("nav", "在原文中查找 " + glyph("查原文"), "primary");
+  return `<div class="firstRead"><small>${item.code ? "小组任务" : "从这里开始"}</small><h3>${esc(item.code ? item.task : question)}</h3>
+  ${item.code ? "" : `<p>${hint}</p>`}
+  ${item.code ? btn("tab:讨论", "参与讨论 " + glyph("arrow"), "primary") : action}</div>
+  ${section(
+    "route",
+    "阅读路线",
+    `<div class="chips routes">${["速读", "精读", "逆序阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
+ <div class="stops">${lines.map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}</div>`,
+  )}
+  ${words.length ? section("concepts", g ? "核心概念" : "文中高频词", words.map((t, i) => btn("term:" + i, esc(t), "term")).join("")) : ""}
+  ${live && (point || item.code) ? btn("overview", "AI 梳理全文", "link") : ""}`;
 }
 actions.route = (i) => {
+  state.fold = "route";
   state.route = +i;
   panel();
 };
@@ -997,6 +1051,13 @@ function panel() {
   side.setAttribute("aria-label", title);
   side.innerHTML = `<div class="panelHead"><h2>${title}</h2>${btn("expand", "", "link")}</div><div class="panelBody">${render[tab]()}</div>`;
   expand(!!$(".work.expanded"));
+  side.querySelectorAll(".guideFold").forEach(
+    (d) =>
+      (d.ontoggle = () => {
+        if (d.isConnected)
+          state.fold = side.querySelector(".guideFold[open]")?.dataset.part;
+      }),
+  );
   if (data().prompts?.[tab] && $("#draft") && quote)
     $("#draft").insertAdjacentHTML(
       "beforebegin",
@@ -1020,6 +1081,8 @@ function panel() {
     if ($("#" + k))
       $("#" + k).oninput = (e) => {
         data()[k] = e.target.value;
+        if (k === "goal" && $("#goalPreview"))
+          $("#goalPreview").textContent = e.target.value;
         storeState();
       };
 }
@@ -1454,7 +1517,7 @@ function discussion() {
  ${quote ? excerpt(quote) + btn("clear", "移除选文", "link") : ""}
  ${reply ? `<p>${state.revise ? "修订" : "回复"} #${reply} · ${esc(all[reply - 1].author)} ${btn("reply:0", "取消", "link")}</p>` : ""}
  ${box("draft", teacher ? "提出一个值得讨论的问题…" : reply ? "回应同伴，或解释你为何改变看法…" : "拖选一句原文，再写下你的判断…", drafts[tab])}
- ${btn("submit", label, "primary")}${btn("refresh", "刷新", "link")}${btn("compare", "对比观点", "link")}
+ ${btn("submit", label, "primary")}${toolButton("refresh", "刷新")}${btn("compare", "对比观点", "link")}
  <div id="stream">${ids ? (state.queue ? "<b>待审阅 · " + ids.length + "</b>" : "") + btn("all", "查看全部讨论", "link") : ""}${empty ? "<p>还没有同伴提交</p>" : ""}
  ${all
    .map((p, i) =>
@@ -1599,10 +1662,10 @@ async function publish(kind, body) {
 function groupInfo() {
   const count = new Set(views().map((p) => p.author)).size;
   const queue = pending(item);
-  return `<div class="groupTitle"><h3>${esc(item.name)}</h3>${btn("refresh", "刷新进度", "link")}</div>
+  return `<div class="groupTitle"><h3>${esc(item.name)}</h3>${toolButton("refresh", "刷新进度")}</div>
   <div class="stats"><div><b>${item.members.length}</b>组员</div><div><b>${count}</b>已提交</div><div><b>${queue.length}</b>待审阅</div></div>
   ${queue.length ? btn("pending", "审阅待处理观点 →", "openShelf") : ""}
-  <div class="invite"><span>小组码</span><strong id="invite">${item.code}</strong>${btn("copy", "复制", "link")}</div>
+  <div class="invite"><span>小组码</span><strong id="invite">${item.code}</strong>${toolButton("copy", "复制小组码")}</div>
   <small>${live ? scope : "仅限当前浏览器。复制小组码，从首页进入学生端，在「加入小组」中替换体验码。"}</small>
   <div class="groupTitle"><h4>阅读任务</h4>${btn("task", "编辑任务", "link")}</div><p>${esc(item.task)}</p>
   <h4>提交进度${item.members.length ? ` · ${count} / ${item.members.length} 人提交观点` : ""}</h4>
@@ -1829,7 +1892,7 @@ function results() {
       : "") +
     (shared
       ? `<h3>小组共同报告</h3><p>每次提交保存一个版本，组员可以接续编辑。私人笔记不会自动分享。</p>
- ${btn("refresh", "刷新", "link")}${btn("synthesize", "整理小组提交", "link")}
+ ${toolButton("refresh", "刷新")}${btn("synthesize", "整理小组提交", "link")}
  ${box("summary", "记录共同发现、分歧和待验证的问题…", data().summary ?? v.at(-1)?.body, 15000)}
  ${btn("commit", "提交新版本", "primary")}${btn("downloadGroup", "导出报告", "link")}${btn("printGroup", "打印 / PDF", "link")}
  ${v
@@ -1846,7 +1909,7 @@ function results() {
    )
    .join("")}`
       : `${item.code ? `<div class="steps">${steps.map(([k, b]) => `<span>${b ? "✓" : "○"} ${k}</span>`).join("")}</div>` : ""}
- <h3>回顾我的判断</h3><p>${esc(data().goal || "可在导读中写下阅读目标。")}</p>
+ <details class="goalFold"><summary>我的阅读目标</summary>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存</small></details><h3>回顾我的判断</h3><p id="goalPreview">${esc(data().goal)}</p>
  ${a.length ? `<details><summary>回看我的 ${a.length} 条提交</summary>${a.map((p) => `<article>${esc(p.body)}${excerpt(p)}</article>`).join("")}</details>` : ""}
  ${box("reflection", "我原来怎样理解？哪条证据或哪位同伴让我修正或坚持了判断？", data().reflection)}
  ${btn("reflect", "保存私人反思", "primary")}${item.code ? btn("share", "提交到小组", "link") : ""}
