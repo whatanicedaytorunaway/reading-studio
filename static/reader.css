@@ -119,7 +119,7 @@
   background: #ffc92c88;
 }
 .pdf-mark.mint {
-  background: #56cba48a;
+  background: #80abff80;
 }
 .pdf-mark.lavender {
   background: #ad87de8a;
@@ -167,11 +167,11 @@
   background: transparent;
 }
 :root {
-  --ink: #193e36;
-  --muted: #66746f;
-  --sub: #53645e;
-  --line: #d9dfd8;
-  --green: #155848;
+  --ink: #19243b;
+  --muted: #526078;
+  --sub: #44536a;
+  --line: #dce2ed;
+  --blue: #2853d6;
   --accent: #bb542c;
   color: var(--ink);
   font:
@@ -179,7 +179,7 @@
     BlinkMacSystemFont,
     "PingFang SC",
     sans-serif;
-  background: #f8f8f3;
+  background: #f7f8fb;
 }
 * {
   box-sizing: border-box;
@@ -218,23 +218,23 @@ summary,
 a {
   cursor: pointer;
   font-weight: 550;
-  color: var(--green);
+  color: var(--blue);
 }
 button:hover {
-  background: #edf4ed;
-  border-color: #94b5a8;
+  background: #eff4ff;
+  border-color: #b0c1fa;
 }
 button:disabled {
   opacity: 0.5;
   cursor: wait;
 }
 .primary {
-  background: var(--green);
+  background: var(--blue);
   color: white;
   border-color: transparent;
 }
 .primary:hover {
-  background: #0f4639;
+  background: #1a40b5;
 }
 .link {
   border: 0;
@@ -255,7 +255,7 @@ button:disabled {
   text-align: center;
   padding: 36px 20px 10vh;
   background:
-    radial-gradient(ellipse at 50% 42%, #fffef8, transparent 67%), #f6f6ef;
+    radial-gradient(ellipse at 50% 42%, #ffffff, transparent 67%), #f5f7fc;
 }
 .landing h1,
 .brand {
@@ -277,7 +277,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 14px;
-  box-shadow: 0 4px 10px #21342108;
+  box-shadow: 0 4px 10px #23294308;
 }
 .landing button span {
   margin-left: auto;
@@ -299,7 +299,7 @@ nav,
   justify-content: center;
 }
 header {
-  background: #fffefa;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
   padding: 0 4vw;
   height: 68px;
@@ -327,7 +327,7 @@ section nav {
 .empty {
   text-align: center;
   padding: 9vh 18px;
-  background: #fffefa;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 20px;
 }
@@ -363,10 +363,10 @@ dialog {
   border-radius: 18px;
   width: min(510px, 94%);
   padding: 28px;
-  box-shadow: 0 20px 100px #142d2633;
+  box-shadow: 0 20px 100px #17223c33;
 }
 dialog::backdrop {
-  background: #142d2659;
+  background: #17223c59;
   backdrop-filter: blur(4px);
 }
 dialog nav {
@@ -393,14 +393,14 @@ textarea {
 .upload {
   cursor: pointer;
   text-align: center;
-  background: #f2f7f3;
+  background: #f5f8ff;
   padding: 25px 10px;
-  border: 1px dashed #84a89a;
+  border: 1px dashed #91a7ed;
   border-radius: 12px;
   font-size: 17px;
 }
 .upload:focus-within {
-  outline: 2px solid teal;
+  outline: 2px solid var(--blue);
 }
 dialog .primary {
   width: 100%;
@@ -409,7 +409,7 @@ dialog .primary {
 #chosen,
 .task {
   padding: 12px 14px;
-  background: #eaf2ea;
+  background: #f0f4ff;
   border-radius: 10px;
   margin: 12px 0;
   overflow-wrap: anywhere;
@@ -443,7 +443,7 @@ dialog .primary {
   flex: 1;
   max-height: none;
   min-height: 0;
-  background: #e5e9e6;
+  background: #e9edf4;
   padding: 16px;
 }
 .pdf-controls {
@@ -455,7 +455,7 @@ dialog .primary {
   padding: 2px 9px;
 }
 aside {
-  background: #fdfdf9;
+  background: #ffffff;
   border-left: 1px solid var(--line);
   overflow: auto;
   padding: 0 20px 48px;
@@ -464,7 +464,7 @@ aside {
 aside nav {
   position: sticky;
   top: 0;
-  background: #fdfdf9;
+  background: #ffffff;
   gap: 4px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
@@ -479,7 +479,7 @@ aside nav button {
   font-size: 14px;
 }
 .active {
-  background: #deeee5;
+  background: #e8eeff;
 }
 blockquote {
   margin: 12px 0;
@@ -573,10 +573,10 @@ dialog h3 {
 #split {
   cursor: col-resize;
   touch-action: none;
-  background: #e5e9e6;
+  background: #e9edf4;
 }
 #split:hover {
-  background: #709185;
+  background: #7792e9;
 }
 .work.focus {
   grid-template-columns: 1fr;
@@ -590,7 +590,7 @@ dialog h3 {
   position: relative;
   overflow-anchor: none;
   overscroll-behavior: contain;
-  background: #e6ebe7;
+  background: #e9edf4;
 }
 .pdf-sheet {
   margin: 0 auto 16px;
@@ -601,7 +601,7 @@ dialog h3 {
   position: absolute;
   inset: 40px;
   text-align: center;
-  color: #b5bcb6;
+  color: #afb8ca;
 }
 #meter {
   background: #b88036;
@@ -623,11 +623,11 @@ dialog h3 {
   max-height: 75dvh;
   overflow: auto;
   z-index: 5;
-  background: #fffefa;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 15px;
   padding: 17px;
-  box-shadow: 0 12px 55px #183c3425;
+  box-shadow: 0 12px 55px #17214025;
 }
 #outline nav {
   justify-content: space-between;
@@ -636,9 +636,9 @@ dialog h3 {
   position: fixed;
   z-index: 7;
   padding: 5px;
-  background: #153f38;
+  background: #202b45;
   border-radius: 12px;
-  box-shadow: 0 4px 16px #142d2644;
+  box-shadow: 0 4px 16px #17223c44;
   max-width: 98vw;
 }
 #tools button {
@@ -649,20 +649,20 @@ dialog h3 {
   border: none;
 }
 #tools button:hover {
-  background: #38635a;
+  background: #445273;
 }
 .flag {
   position: absolute;
   right: 0;
   z-index: 2;
-  background: #216456;
+  background: #355ac7;
   color: white;
   padding: 3px 6px;
   font-size: 11px;
   border-radius: 7px 0 0 7px;
 }
 .flag:hover {
-  background: #173b31;
+  background: #183694;
 }
 .pdf-mark.peer {
   background: #81b9dd44;
@@ -694,7 +694,7 @@ aside p {
   line-height: 1.8;
 }
 aside nav {
-  background: #fdfdf9;
+  background: #ffffff;
   padding: 12px 0;
 }
 aside nav button {
@@ -706,7 +706,7 @@ aside textarea {
 }
 aside textarea:focus,
 input:focus {
-  outline: 2px solid #4f9384;
+  outline: 2px solid #365fea;
   outline-offset: 1px;
 }
 aside details,
@@ -745,12 +745,12 @@ article {
   font-size: 13px;
 }
 .steps span {
-  background: #edf2ec;
+  background: #eff3fb;
   border-radius: 5px;
 }
 .cite {
-  background: #e9f3ec;
-  color: #1d594b;
+  background: #eaf0ff;
+  color: #2349bb;
   padding: 1px 6px;
   margin: 2px;
 }
@@ -896,7 +896,7 @@ aside #answer blockquote {
   line-height: 1.55;
 }
 .sampleQ small {
-  color: #986037;
+  color: #834719;
   background: #f8efdf;
   border-radius: 5px;
   padding: 2px 6px;
@@ -904,28 +904,393 @@ aside #answer blockquote {
 }
 .sampleQ span:last-child {
   margin-left: auto;
-  color: #487566;
+  color: #4261b1;
 }
 .openShelf {
   display: block;
   margin: 14px 0 6px;
   width: 100%;
-  background: #e4f2e9;
-  border: 1px solid #c0dbcd;
+  background: #edf2ff;
+  border: 1px solid #c9d6ff;
   font-size: 14px;
 }
 .think,
 .promptLine {
-  background: #edf4ec;
+  background: #eff3ff;
   padding: 12px 14px;
   border-radius: 12px;
   font-size: 14px;
 }
 .think p {
-  color: #24463e;
+  color: #293c61;
   margin-top: 4px;
 }
 .think button {
   padding-left: 0;
   margin-right: 10px;
+}
+/* Page hierarchy and keyboard navigation */
+:focus-visible {
+  outline: 3px solid #4166df;
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible),
+#dialogTitle:focus {
+  outline: none;
+}
+.sr {
+  width: 1px !important;
+  height: 1px;
+  padding: 0;
+  margin: 0 !important;
+}
+.landing {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #fff 15%,
+    #fcfcfe 50%,
+    #eff3fc
+  );
+  padding-bottom: 12vh;
+}
+.art {
+  width: clamp(232px, 25vw, 360px);
+}
+.landing h1 {
+  font-size: clamp(44px, 6.5vw, 92px);
+  line-height: 1.15;
+  margin: 12px 0 16px;
+  letter-spacing: -0.055em;
+}
+.landing p {
+  color: #465572;
+  text-wrap: balance;
+  max-width: 34em;
+  margin: 0 0 40px;
+}
+.landing button {
+  min-width: 220px;
+  box-shadow: 0 6px 20px #2c3a650c;
+  border-radius: 14px;
+}
+.landing button span {
+  font-size: 21px;
+  line-height: 1;
+}
+.primary {
+  box-shadow: 0 3px 8px #2047bd1a;
+}
+.brand {
+  font-weight: 600;
+}
+header strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+header [data-act="back"] {
+  color: var(--blue);
+}
+section {
+  max-width: 900px;
+}
+.empty,
+.card {
+  box-shadow: 0 5px 18px #26396505;
+}
+.emptyIcon {
+  margin: 0 auto 28px;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 24px;
+  background: #edf2ff;
+  color: var(--blue);
+}
+.emptyIcon svg {
+  width: 36px;
+  height: 36px;
+}
+.card {
+  color: var(--ink);
+  font-weight: 400;
+}
+.card h3 {
+  font-size: 18px;
+  line-height: 1.55;
+  margin: 7px 0;
+  text-wrap: pretty;
+}
+.card > small {
+  color: var(--blue);
+  font-weight: 600;
+}
+.resume {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  color: var(--blue);
+  font-size: 14px;
+}
+.upload.over,
+.upload:hover {
+  background: #e6edff;
+  border-color: var(--blue);
+}
+.dropHint {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+}
+dialog {
+  max-height: 92dvh;
+}
+dialog nav {
+  position: sticky;
+  top: -28px;
+  padding: 16px 0;
+  margin: -16px 0 8px;
+  background: white;
+  z-index: 1;
+}
+#papers .card {
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+#papers .card span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+#papers .card p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+#chosen,
+.task {
+  border-left: 3px solid #6884ec;
+  border-radius: 4px 10px 10px 4px;
+}
+.task p,
+.promptLine {
+  color: #364763;
+}
+.work {
+  --side: clamp(380px, 32vw, 500px);
+}
+.pdf-controls {
+  padding: 8px 16px;
+  gap: 10px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.pdf-controls button {
+  color: #344463;
+  min-height: 34px;
+  min-width: 32px;
+  border-color: transparent;
+}
+.pdf-controls button:hover {
+  background: #eff3fe;
+  color: var(--blue);
+}
+.pdf-controls input[type="number"] {
+  height: 32px;
+  text-align: center;
+  appearance: textfield;
+}
+.pdf-controls input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.pdf-control-group {
+  gap: 4px;
+}
+#meter {
+  background: #5172e5;
+  flex-shrink: 0;
+}
+#pdf {
+  position: relative;
+}
+#returnPage {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 24px #16244a24;
+  z-index: 4;
+  border-radius: 30px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+aside nav {
+  padding: 0;
+  gap: 0;
+  margin-bottom: 20px;
+}
+aside nav button {
+  padding: 14px 0;
+  border-radius: 0;
+  color: #536078;
+  border-bottom: 3px solid transparent;
+}
+aside nav .active {
+  background: #fff;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+aside article h4 {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 10px 0;
+}
+.prose {
+  font-size: 15px;
+  line-height: 1.85;
+}
+aside textarea {
+  line-height: 1.7;
+}
+aside .primary {
+  font-size: 14px;
+}
+.cite,
+blockquote button {
+  min-height: 28px;
+  margin: 0 2px;
+}
+article blockquote,
+.think {
+  line-height: 1.75;
+}
+article .link,
+.think .link,
+.openShelf {
+  color: var(--blue);
+}
+.openShelf {
+  padding: 12px;
+}
+aside .sampleQ {
+  padding: 16px 4px;
+  color: var(--ink);
+}
+aside .sampleQ:hover {
+  color: var(--blue);
+}
+aside .sampleQ small {
+  font-size: 12px;
+}
+@media (max-width: 740px) {
+  .landing p {
+    font-size: 15px;
+    max-width: 19em;
+    margin-bottom: 32px;
+  }
+  .landing button {
+    width: min(78vw, 340px);
+  }
+  .landing .art {
+    width: min(64vw, 285px);
+  }
+  .dropHint {
+    display: none;
+  }
+  header .link {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 21px;
+  }
+  section {
+    margin: 28px auto;
+    width: 92%;
+  }
+  section h1 {
+    font-size: 26px;
+  }
+  section nav .row {
+    gap: 6px;
+  }
+  section nav button {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .empty {
+    padding: 54px 16px;
+  }
+  .empty p {
+    text-wrap: balance;
+  }
+  .empty button {
+    width: 100%;
+  }
+  .work {
+    height: calc(100dvh - 58px);
+  }
+  .work #pdf {
+    height: 48%;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .work.focus #pdf {
+    height: 100%;
+  }
+  .work aside {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .pdf-controls {
+    gap: 2px;
+    padding: 4px 5px;
+  }
+  .pdf-controls button {
+    min-width: 26px;
+    padding: 3px;
+  }
+  .pdf-control-group {
+    gap: 2px;
+  }
+  .pdf-zoom {
+    padding-left: 2px;
+  }
+  aside nav {
+    margin-bottom: 10px;
+  }
+  aside nav button {
+    padding: 10px 0;
+  }
+  dialog {
+    padding: 18px;
+  }
+  dialog nav {
+    top: -18px;
+  }
+  aside textarea,
+  input:not([type="number"]) {
+    font-size: 16px;
+  }
+  #returnPage {
+    padding: 5px 12px;
+    bottom: 8px;
+  }
+}
+@media (max-height: 520px) and (max-width: 740px) {
+  .work:has(aside textarea:focus) #pdf {
+    height: 0;
+  }
 }

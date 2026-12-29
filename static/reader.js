@@ -23,7 +23,7 @@ const check = (v, msg) => {
 };
 const scope = live
   ? "请在同一服务地址的独立浏览器中输入小组码。持码即可加入，请妥善分享。"
-  : "公开版仅在同一浏览器资料中保存和加入小组。跨设备共读需部署服务端。";
+  : "公开版小组只保存在当前浏览器。跨设备共读需要部署服务端。";
 let teacher,
   reader,
   rooms = [],
@@ -53,19 +53,33 @@ document.addEventListener("click", async (ev) => {
   const b = ev.target.closest("[data-act]");
   if (!b || b.disabled) return;
   const [act, arg] = b.dataset.act.split(":");
-  b.disabled = true;
+  if (b.dataset.pending) return;
+  b.dataset.pending = "1";
   try {
     await actions[act](arg, b);
   } catch (e) {
     notice(e.message);
   } finally {
-    b.disabled = false;
+    delete b.dataset.pending;
+    if (act === "tab" && ev.detail === 0) $("aside nav .active")?.focus();
   }
 });
 function modal(title, body) {
-  dialog.innerHTML = `<nav><h2>${title}</h2>${btn("close", "关闭", "link")}</nav>${body}<p class="error" role="alert"></p>`;
+  dialog.setAttribute("aria-labelledby", "dialogTitle");
+  dialog.innerHTML = `<nav><h2 id="dialogTitle" tabindex="-1">${title}</h2>${btn("close", "关闭", "link")}</nav>${body}<p class="error" role="alert"></p>`;
+  dialog.onkeydown = (e) => {
+    if (
+      e.key === "Enter" &&
+      !e.isComposing &&
+      e.target.matches("#code,#name")
+    ) {
+      e.preventDefault();
+      dialog.querySelector("[data-act=preview],[data-act^=confirm]")?.click();
+    }
+  };
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  $("#dialogTitle").focus();
 }
 actions.close = () => dialog.close();
 async function api(op, data = {}) {
@@ -134,21 +148,52 @@ async function api(op, data = {}) {
   if (["post", "join", "task", "report"].includes(op)) save("groups", groups);
   return g;
 }
-const art = `<svg class="art" viewBox="0 0 320 162" fill="none" aria-hidden="true">
-<circle cx="161" cy="78" r="65" fill="#f8e8c8"/>
-<g stroke="#bf6238" stroke-width="2" stroke-linecap="round"><path d="M158 25v15m-21-9 5 12m-27 0 10 9m53-20-5 12m25-1-9 9"/></g>
-<ellipse cx="161" cy="141" rx="137" ry="9" fill="#dbe1d5"/>
-<g stroke="#1c5043" stroke-width="2" stroke-linejoin="round">
-<path fill="#226554" d="M43 63l-16 65 124 13q9 9 19 0l122-13-15-65-117 16z"/>
-<path fill="#fffdf6" d="M48 56l-13 66q77-2 125 17 55-20 124-17l-13-66-111 24z"/>
-<path fill="#fffdf6" d="M160 135Q119 105 45 114l13-66q62-5 102 30 40-35 102-30l13 66q-74-9-115 21z"/>
-<path d="M160 78v57"/><path stroke="#abbeb1" d="M70 64q44 0 73 21m-75-9q44 0 74 21m-76-9q45 0 75 21m38-24q30-21 70-21m-70 33q30-21 72-21m-72 33q30-21 74-21"/>
-</g><path d="M80 77q23 1 43 10m63 7 32-14" stroke="#edb845" stroke-width="7" opacity=".65"/><path d="M218 111l4 38 10-9 11 6-5-38" fill="#c65a33"/></svg>`;
+const art = `<svg class="art" viewBox="0 0 340 178" aria-hidden="true" fill="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbe7ff"/><stop offset="1" stop-color="#f5f8ff"/></linearGradient></defs>
+<circle cx="170" cy="95" r="87" fill="url(#sky)"/>
+<circle cx="228" cy="46" r="20" fill="#ffc474"/>
+<ellipse cx="170" cy="155" rx="141" ry="7" fill="#dce4f8"/>
+<path d="M43 95 Q121 75 170 107 Q222 76 297 95 L311 145 Q237 132 179 155 H161 Q103 134 29 145Z" fill="#315ce6" stroke="#254abe" stroke-width="3"/>
+<g stroke="#294581" stroke-width="2" stroke-linejoin="round">
+${[false, true]
+  .map(
+    (f) => `<g transform="${f ? "translate(340) scale(-1 1)" : ""}">
+<path fill="#ecf3ff" d="M57 83L39 139Q106 127 170 151V99Z"/>
+<path fill="white" d="M69 53L50 130Q116 118 170 150V82Q131 48 69 53Z"/>
+<path stroke="#a2b6e9" d="M73 74Q117 71 154 94 M71 85Q114 82 154 104 M68 96Q114 93 154 114 M66 107Q105 104 128 114"/>
+</g>`,
+  )
+  .join("")}</g>
+<path stroke="#ffc474" stroke-width="7" d="M187 104Q220 86 251 88"/>
+<path d="M123 59Q133 61 141 65V113L131 100L121 105Z" fill="#3964e5"/>
+<path stroke="#5276dc" stroke-width="2.4" stroke-linecap="round" d="M54 34v16m-8-8h16M286 56v11m-5-6h10M169 53V36m-10 23-10-10m30 10 10-10"/>
+</svg>`;
+const topics = [
+  "STEM 学生如何备考？",
+  "行为描述如何改变意图判断？",
+  "代理指标何时失效？",
+];
+const logo =
+  '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><path fill="#3059df" d="M1 5Q9 4 14 9V26Q9 21 1 22ZM29 5Q21 4 16 9V26Q21 21 29 22Z"/><path fill="#ffaa40" d="M21 3h5v12l-2-2-3 2Z"/></svg>';
+function recordCard(g, i) {
+  const k = [teacher ? "teacher" : "student", g.code || g.doc.id].join("/");
+  const pos = read(k + "/pos", {}),
+    count = read(k).length;
+  const draft = Object.values(read(k + "/work", {}).drafts || {}).some((x) =>
+    x?.trim(),
+  );
+  return btn(
+    "open:" + i,
+    `<small>${g.code ? esc(g.name) : "个人阅读"}</small><h3>${esc(g.doc.title)}</h3>${g.code ? `<p>${esc(g.task)}</p>` : ""}<div class="resume"><small>${[pos.page ? "上次读到第 " + pos.page + " 页" : "尚未翻页", count + " 条记录", draft ? "有草稿" : ""].filter(Boolean).join("　·　")}</small><span>${teacher ? "管理小组" : "继续阅读"} →</span></div>`,
+    "card",
+  );
+}
 const icon = (d) =>
   `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="${d}"/></svg>`;
 actions.home = () => {
+  document.title = "Reading Studio · 共读";
   history.replaceState(null, "", location.pathname);
-  main.innerHTML = `<div class="landing">${art}<h1>Reading Studio</h1><p>从原文出发，在 AI 追问和同伴讨论中修正自己的理解。</p><div class="row">${btn("student", icon("M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7") + "我是学生<span>→</span>", "primary")}${btn("teacher", icon("M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14") + "我是老师<span>→</span>")}</div></div>`;
+  main.innerHTML = `<div class="landing">${art}<h1>Reading Studio</h1><p>读论文，和 AI 一起核对证据，在讨论中修正自己的理解。</p><div class="row">${btn("student", icon("M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7") + "我是学生<span>→</span>", "primary")}${btn("teacher", icon("M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14") + "我是老师<span>→</span>")}</div></div>`;
 };
 actions.student = () => {
   teacher = false;
@@ -160,12 +205,12 @@ actions.teacher = () => {
 };
 const heading = () => (teacher ? "我的小组" : "我的阅读");
 const header = (title) =>
-  `<header>${title ? btn("back", "‹ " + heading(), "link") : '<div class="brand">Reading Studio</div>'}<strong>${esc(title)}</strong>${btn("settings", "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</header>`;
+  `<header>${title ? btn("back", "‹ " + heading(), "link") : '<div class="brand">' + logo + "Reading Studio</div>"}<strong>${esc(title)}</strong>${btn("settings", "设置", "link")}${title ? "" : btn("home", "返回首页", "link")}</header>`;
 actions.settings = async () => {
   const s = live ? await api("settings") : {};
   modal(
     "设置",
-    `<h3>模型连接</h3><p>${live ? `服务端模型 · ${esc(s.model) || "未配置"}。管理员在 .env 设置 OPENAI_BASE_URL、OPENAI_MODEL 和可选的 OPENAI_API_KEY 后重启。仅本机地址可用 HTTP。` : "公开版三篇测试论文有预生成问答。自由提问需在本地部署版配置模型。"}</p><br><h3>数据保存</h3><p>个人 PDF、笔记和私人反思留在此浏览器。请求 AI 时会发送相关原文、问题及近期对话，观点检查和小组分析会发送相应笔记或提交。${scope}</p>`,
+    `<h3>模型连接</h3><p>${live ? `服务端模型 · ${esc(s.model) || "未配置"}。管理员在 .env 设置 OPENAI_BASE_URL、OPENAI_MODEL 和可选的 OPENAI_API_KEY 后重启。仅本机地址可用 HTTP。` : "公开版三篇测试论文有预生成问答。自由提问需在本地部署版配置模型。"}</p><br><h3>数据保存</h3><p>个人 PDF、笔记和私人反思留在此浏览器。${live ? "请求 AI 时会发送相关原文、问题及近期对话，观点检查和小组分析会发送相应笔记或提交。" : "查找预生成问答时，问题不会发送给模型。清除网站数据会删除本机记录，请先导出成果。"}${scope}</p>`,
   );
 };
 actions.back = () => {
@@ -180,6 +225,7 @@ actions.back = () => {
   return dashboard();
 };
 async function dashboard() {
+  document.title = heading() + " · Reading Studio";
   const controls =
     btn("choose", teacher ? "创建阅读小组" : "开始个人阅读", "primary") +
     (teacher ? "" : btn("join", "加入小组"));
@@ -191,7 +237,7 @@ async function dashboard() {
   rooms = teacher ? list : [...read("solo"), ...list];
   main.innerHTML =
     header("") +
-    `<section><nav><h1>${heading()}</h1>${rooms.length ? '<div class="row">' + controls + "</div>" : ""}</nav>${rooms.length ? rooms.map((g, i) => btn("open:" + i, `<small>${g.code ? esc(g.name) : "个人阅读"}</small><h3>${esc(g.doc.title)}</h3>${g.code ? `<p>${esc(g.task)}</p>` : ""}`, "card")).join("") : `<div class="empty">${art}<h2>${teacher ? "还没有阅读小组" : "还没有阅读记录"}</h2><p>${teacher ? "选一份材料，写下任务，再邀请学生共读。" : "上传 PDF 自己读，或用老师发来的小组码加入共读。"}</p><div class="row">${controls}</div></div>`}</section>`;
+    `<section><nav><h1>${heading()}</h1>${rooms.length ? '<div class="row">' + controls + "</div>" : ""}</nav>${rooms.length ? rooms.map(recordCard).join("") : `<div class="empty"><div class="emptyIcon">${icon(teacher ? "M2 21v-2a6 6 0 0112 0v2M4 7a4 4 0 108 0 4 4 0 10-8 0M18 7v8m-4-4h8" : "M4 2h12l4 4v16H4ZM8 9h8m-8 4h8m-8 4h5")}</div><h2>${teacher ? "还没有阅读小组" : "还没有阅读记录"}</h2><p>${teacher ? (live ? "选一份材料，写下任务，再邀请学生共读。" : "选一份材料，写下任务，在这台设备上试用师生共读。") : "上传 PDF 自己读，或用老师发来的小组码加入共读。"}</p><div class="row">${controls}</div></div>`}</section>`;
 }
 actions.open = (i) => work(rooms[i]);
 actions.choose = () => {
@@ -199,11 +245,25 @@ actions.choose = () => {
   modal(
     teacher ? "创建阅读小组" : "开始个人阅读",
     `${teacher ? '<label>小组名称<input id="name" maxlength="80" placeholder="例如，教育研究共读组"></label>' : ""}
- <label class="upload">↑　上传 PDF<input class="sr" type="file" id="file" accept=".pdf,application/pdf"><br><small>最多 30 MB · ${teacher && live ? "上传至小组服务器" : "保存在此浏览器"}</small></label>
+ <label class="upload">↑　上传 PDF<span class="dropHint"> 或拖到这里</span><input class="sr" type="file" id="file" accept=".pdf,application/pdf"><br><small>最多 30 MB · ${teacher && live ? "上传至小组服务器" : "保存在此浏览器"}</small></label>
  ${btn("samples", "用测试论文试试", "link")}<div id="papers"></div><div id="chosen" hidden></div>
  ${teacher ? `<label>阅读任务<textarea id="task" maxlength="2000" placeholder="请引用一句结论，解释研究设计能支持什么判断。"></textarea></label>${btn("suggest", "根据材料拟定任务", "link")}<p id="suggestion"></p><small>${scope}</small>` : ""}
- ${btn("start", teacher ? "创建并邀请" : "确认并阅读", "primary")}`,
+ ${btn("start", teacher ? (live ? "创建并邀请" : "创建并查看小组码") : "确认并阅读", "primary")}`,
   );
+  const zone = $(".upload");
+  zone.ondragover = (e) => {
+    e.preventDefault();
+    zone.classList.add("over");
+  };
+  zone.ondragleave = () => zone.classList.remove("over");
+  zone.ondrop = (e) => {
+    e.preventDefault();
+    zone.classList.remove("over");
+    if (e.dataTransfer.files.length !== 1)
+      return notice("请一次只放入一份 PDF。");
+    $("#file").files = e.dataTransfer.files;
+    $("#file").dispatchEvent(new Event("change"));
+  };
   $("#file").onchange = async (e) => {
     const f = e.target.files[0];
     if (!f) return;
@@ -234,14 +294,20 @@ function chosen(meta) {
   $("#chosen").textContent = meta.title + " · " + meta.pages + " 页";
   $("#papers").innerHTML = "";
   $(".error").textContent = "";
+  $("#chosen").scrollIntoView({ block: "nearest" });
 }
 actions.samples = async () => {
+  if ($("#papers").children.length) {
+    $("#papers").replaceChildren();
+    return;
+  }
   library ??= await (await fetch("./static/library.json")).json();
+  if (!$("#papers")) return;
   $("#papers").innerHTML = library
     .map((d, i) =>
       btn(
         "paper:" + i,
-        `${esc(d.title)}<p>${esc(d.journal)} · ${d.year} · ${d.pages} 页</p>`,
+        `<strong>${topics[i]}</strong><p>${esc(d.journal)} · ${d.year} · ${d.pages} 页</p><span>${esc(d.title)}</span>`,
         "card",
       ),
     )
@@ -347,7 +413,7 @@ const taskLine = () =>
     ? `<div class="task"><b>${esc(item.name)}</b><p>${esc(item.task)}</p></div>`
     : "";
 const box = (id, placeholder, body = "", max = 2000) =>
-  `<textarea id="${id}" maxlength="${max}" placeholder="${esc(placeholder)}">${esc(body)}</textarea>`;
+  `<textarea aria-label="${esc(placeholder)}" id="${id}" maxlength="${max}" placeholder="${esc(placeholder)}">${esc(body)}</textarea>`;
 function linkPage(n, title) {
   return btn(
     "jump:" + n,
@@ -357,6 +423,7 @@ function linkPage(n, title) {
 }
 async function work(g, startWithQA = false) {
   item = g;
+  document.title = g.doc.title + " · Reading Studio";
   reader = null;
   quote = reply = null;
   busy = false;
@@ -378,7 +445,12 @@ async function work(g, startWithQA = false) {
     filter: null,
   });
   drafts = data().drafts;
+  data().contexts ??= {};
+  ctx.edit = data().contexts["笔记"]?.edit ?? null;
+  reply = data().contexts["讨论"]?.reply || null;
+  ctx.revise = !!data().contexts["讨论"]?.revise;
   tab = teacher ? "小组" : g.code ? "讨论" : startWithQA ? "问 AI" : "导读";
+  quote = data().contexts[tab]?.quote || null;
   main.innerHTML =
     header(g.doc.title) +
     `<div class="work"><div id="pdf">正在打开材料…</div><div id="split" title="拖动调整侧栏"></div><aside></aside><div id="outline" hidden></div><div id="tools" hidden></div></div>`;
@@ -406,7 +478,7 @@ async function work(g, startWithQA = false) {
         if (state === ctx && tab === "问 AI") panel();
       });
   }
-  const { openFlow } = await import("./flow.js?v=8");
+  const { openFlow } = await import("./flow.js?v=12");
   if (ctx !== state) return;
   try {
     const flow = await openFlow($("#pdf"), g.doc.id, {
@@ -415,10 +487,20 @@ async function work(g, startWithQA = false) {
       warn: notice,
       select(q, b) {
         if (ctx !== state) return;
-        if (ctx.edit != null && notes[ctx.edit]?.text !== q.text)
-          ctx.edit = null;
+        if (
+          ["笔记", "讨论"].includes(tab) &&
+          drafts[tab]?.trim() &&
+          quote &&
+          quote.text !== q.text
+        ) {
+          if (!confirm("要用这段原文替换当前草稿的引文吗？")) {
+            getSelection().removeAllRanges();
+            return;
+          }
+        }
         ctx.found = null;
         ctx.error = "";
+        if (data().prompts) delete data().prompts[tab];
         quote = q;
         ctx.scope = "选文";
         if (hasShelf() && tab === "问 AI") {
@@ -428,7 +510,7 @@ async function work(g, startWithQA = false) {
         }
         const bar = $("#tools");
         bar.innerHTML = [
-          ...(hasShelf() ? ["相关问答"] : ["翻译", "解释", "分析"]),
+          ...(hasShelf() ? ["相关问答"] : live ? ["翻译", "解释", "分析"] : []),
           "高亮",
           "笔记",
           ...(g.code ? ["讨论"] : []),
@@ -534,13 +616,55 @@ actions.jump = (n, b) => {
   }
   if (dialog.open) dialog.close();
   $("#outline").hidden = true;
-  reader?.show(+n, b?.dataset.text);
+  if (b?.dataset.text) {
+    state.lastEvidence = { page: +n, text: b.dataset.text };
+    if (!$("#returnPage")) {
+      state.returnPos = { ...state.pos };
+      $("#pdf").insertAdjacentHTML(
+        "beforeend",
+        `<button id="returnPage" data-act="resume">↩ 返回第 ${state.pos.page} 页</button>`,
+      );
+    }
+  }
+  reader.show(+n, b?.dataset.text);
   if (innerWidth <= 740) $("#pdf").scrollIntoView();
 };
+actions.resume = () => {
+  const { page, offset } = state.returnPos;
+  $("#returnPage")?.remove();
+  reader.show(page, "", offset);
+};
+document.addEventListener("keydown", (e) => {
+  if (!state || dialog.open) return;
+  if (e.key === "Escape") {
+    hideTools();
+    if (!$("#outline").hidden) {
+      $("#outline").hidden = true;
+      $(".pdf-controls [data-act=nav]")?.focus();
+    } else if ($(".work.focus")) actions.focus();
+  }
+  if (
+    (e.metaKey || e.ctrlKey) &&
+    e.key.toLowerCase() === "f" &&
+    reader &&
+    !e.target.closest("textarea,input,aside")
+  ) {
+    e.preventDefault();
+    if ($("#outline").hidden) actions.nav();
+    $("#find").select();
+  }
+});
+document.addEventListener("pointerdown", (e) => {
+  if (state && !dialog.open && !e.target.closest("#outline,[data-act=nav]"))
+    $("#outline").hidden = true;
+});
 actions.nav = () => {
   const el = $("#outline");
   el.hidden = !el.hidden;
-  if (!el.hidden) outline();
+  if (!el.hidden) {
+    outline();
+    $("#find").focus();
+  }
 };
 function chapterList() {
   return (
@@ -552,7 +676,7 @@ function chapterList() {
 }
 function outline() {
   const el = $("#outline");
-  el.innerHTML = `<nav><b>论文导航</b>${btn("nav", "收起", "link")}</nav><input id="find" type="search" placeholder="搜索原文"><div id="hits"></div><h4>章节</h4><div id="chapters">${chapterList()}</div><h4>书签与标注</h4>${
+  el.innerHTML = `<nav><b>论文导航</b>${btn("nav", "收起", "link")}</nav><input id="find" aria-label="搜索原文" type="search" placeholder="搜索原文"><div id="hits"></div><h4>章节</h4><div id="chapters">${chapterList()}</div><h4>书签与标注</h4>${
     data()
       .marks.map((n) => linkPage(n, "★ 书签"))
       .join("") +
@@ -587,7 +711,44 @@ actions.hidePeers = () => {
   reader.refreshMarks();
   outline();
 };
-function switchTo(t) {
+function persistComposer() {
+  if (!["讨论", "笔记", "问 AI"].includes(tab)) return;
+  const c = data().contexts;
+  if (!quote && data().prompts) delete data().prompts[tab];
+  if (
+    !drafts[tab]?.trim() &&
+    !quote &&
+    !(tab === "讨论" && reply) &&
+    !(tab === "笔记" && state.edit != null)
+  ) {
+    delete c[tab];
+    storeState();
+    return;
+  }
+  const q = quote
+    ? {
+        text: quote.text,
+        page: quote.page,
+        rects: quote.rects,
+        document: quote.document,
+      }
+    : null;
+  c[tab] = {
+    quote: q,
+    ...(tab === "笔记"
+      ? { edit: state.edit }
+      : tab === "讨论"
+        ? { reply, revise: state.revise }
+        : {}),
+  };
+  storeState();
+}
+function switchTo(t, explicit = false) {
+  if (!explicit && t !== tab)
+    quote =
+      data().contexts[t]?.quote ||
+      (!drafts[t] && tab === "问 AI" && t === "笔记" ? quote : null);
+
   state.scroll[tab] = $("aside").scrollTop;
   tab = t;
   hideTools();
@@ -596,7 +757,7 @@ function switchTo(t) {
   $("aside").scrollTop = state.scroll[t] || 0;
   if (innerWidth <= 740) $("aside").scrollIntoView();
 }
-actions.tab = switchTo;
+actions.tab = (t) => switchTo(t);
 actions.clear = () => {
   quote = null;
   state.scope = "全文";
@@ -610,25 +771,30 @@ actions.tool = (t) => {
     state.active = null;
     state.related = quote;
     state.ranked = null;
-    switchTo("问 AI");
+    switchTo("问 AI", true);
     $("aside").scrollTop = 0;
     return;
   }
   if (t === "高亮") return keep("高亮", quote);
   if (["笔记", "讨论"].includes(t)) {
-    switchTo(t);
+    switchTo(t, true);
     $("#draft").focus();
     return;
   }
-  switchTo("问 AI");
+  switchTo("问 AI", true);
   return ask(t, t + "这段选文");
 };
 function keep(body, q, reflect = false) {
   const note = { ...q, body, reflect, kind: "note" };
   save(key(), [note, ...notes]);
   notes.unshift(note);
+  if (state.edit != null) {
+    state.edit++;
+    if (data().contexts.笔记) data().contexts.笔记.edit=state.edit;
+    storeState();
+  }
   reader?.refreshMarks();
-  quote = null;
+  quote = body === "高亮" && drafts[tab] ? data().contexts[tab]?.quote : null;
   state.scope = "全文";
   panel();
   notice("已保存" + (reflect ? "反思" : body === "高亮" ? "高亮" : "笔记"));
@@ -656,7 +822,7 @@ function guide() {
  ${hasShelf() ? btn("tab:问 AI", "体验 AI 论文问答 →", "openShelf") : ""}<h4>阅读路线</h4><div class="chips">${["快速了解", "深入理解", "批判性阅读"].map((x, i) => btn("route:" + i, x, i === idx ? "active" : "")).join("")}</div>
  ${[...new Set(routes[idx].filter(Boolean))].map((n) => linkPage(n, state.toc.find((t) => t.page === n)?.title || labelPage(n))).join("") || btn("nav", "打开目录", "link")}
  <h4>${g ? "核心概念" : "文中高频词"}</h4>${(state.terms || g?.terms || []).map((t, i) => btn("term:" + i, esc(t), "term")).join("")}
- <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${hasShelf() ? "" : btn("overview", "AI 梳理全文", "link")}`
+ <h4>我的阅读目标</h4>${box("goal", "读完后，你想回答什么问题？", data().goal)}<small>自动保存到个人成果</small><br>${!live ? "" : btn("overview", "AI 梳理全文", "link")}`
   );
 }
 actions.route = (i) => {
@@ -669,18 +835,24 @@ actions.term = (i) => {
   state.scope = "全文";
   if (hasShelf() && shelf().length) {
     const idx = matches(term)[0];
-    return actions.prepared(idx ?? 0);
+    if (idx != null) return actions.prepared(idx);
+  }
+  if (!live) {
+    drafts["问 AI"] = term;
+    switchTo("问 AI", true);
+    return hasShelf() ? searchShelf(term) : actions.localFind();
   }
   drafts["问 AI"] = "文中如何使用 " + term + " 这个概念？";
-  switchTo("问 AI");
+  switchTo("问 AI", true);
 };
 actions.overview = () => {
   quote = null;
   state.scope = "全文";
-  switchTo("问 AI");
+  switchTo("问 AI", true);
   return ask("概览", "梳理研究问题、方法、结论和局限。");
 };
 function panel() {
+  persistComposer();
   const tabs = [
     "导读",
     "问 AI",
@@ -700,15 +872,25 @@ function panel() {
     成果: results,
   };
   side.innerHTML =
-    `<nav>${tabs.map((t) => btn("tab:" + t, t, t === tab ? "active" : "")).join("")}</nav>` +
+    `<nav>${tabs.map((t) => btn("tab:" + t, t === "问 AI" && !live && !hasShelf() ? "查原文" : t, t === tab ? "active" : "")).join("")}</nav>` +
     render[tab]();
+  side
+    .querySelectorAll("nav button")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", b.classList.contains("active")),
+    );
+  if (data().prompts?.[tab] && $("#draft") && quote)
+    $("#draft").insertAdjacentHTML(
+      "beforebegin",
+      `<p class="promptLine">${esc(data().prompts[tab])}</p>`,
+    );
   side.scrollTop = scroll;
   if ($("#draft"))
     $("#draft").oninput = (e) => {
       drafts[tab] = e.target.value;
-      storeState();
+      persistComposer();
     };
-  if (hasShelf() && tab === "问 AI" && $("#draft"))
+  if (!live && tab === "问 AI" && $("#draft"))
     $("#draft").onkeydown = (e) => {
       if (e.key === "Enter" && !e.isComposing) {
         e.preventDefault();
@@ -810,6 +992,7 @@ actions.prepared = (i) => {
   i = Number(i);
   const a = shelf()[i];
   if (!a) return;
+  state.lastEvidence = null;
   state.active = i;
   state.related = null;
   state.ranked = null;
@@ -826,21 +1009,31 @@ actions.prepared = (i) => {
     });
     storeState();
   }
-  switchTo("问 AI");
+  switchTo("问 AI", true);
   $("aside").scrollTop = 0;
 };
 function respondSample(t) {
+  if (drafts[t]?.trim()) {
+    switchTo(t);
+    notice("已恢复草稿。请先保存，再带入新证据。");
+    return;
+  }
   const a = shelf()[state.active];
-  quote = a.refs[0];
-  state.edit = null;
-  state.revise = false;
-  reply = null;
-  switchTo(t);
+  quote =
+    a.refs.find(
+      (r) =>
+        r.page === state.lastEvidence?.page &&
+        r.text === state.lastEvidence.text,
+    ) || a.refs[0];
+  if (t === "笔记") state.edit = null;
+  else {
+    state.revise = false;
+    reply = null;
+  }
+  data().prompts ??= {};
+  data().prompts[t] = a.think;
+  switchTo(t, true);
   const field = $("#draft");
-  field.insertAdjacentHTML(
-    "beforebegin",
-    `<p class="promptLine">${esc(a.think)}</p>`,
-  );
   field.placeholder = "我的判断是……因为原文中……";
   field.focus();
 }
@@ -861,7 +1054,9 @@ async function searchShelf(question) {
   if (!reader) return;
   const pages = await reader.ready;
   if (state !== ctx || ctx.ranked !== ranked) return;
-  ctx.found = retrieve(pages, question, "全文", null, ctx.pos.page);
+  ctx.found = ranked.length
+    ? retrieve(pages, question, "全文", null, ctx.pos.page)
+    : literalMatches(pages, question).slice(0, 6);
   if (tab === "问 AI" && !$("#draft")?.matches(":focus")) panel();
 }
 
@@ -878,7 +1073,31 @@ function qaCard(x, i) {
       "",
     )}</div><details><summary>核对原文 · ${x.refs.length} 段</summary>${x.refs.map((r, j) => `<small>E${j + 1}</small>` + excerpt(r)).join("")}</details>${btn("toNote:" + i, "带入笔记", "link")}</article>`;
 }
+function literalMatches(pages, query) {
+  return pages.flatMap((p, i) => {
+    const j = p.toLowerCase().indexOf(query.toLowerCase());
+    return j < 0
+      ? []
+      : [
+          {
+            page: i + 1,
+            text: p.slice(Math.max(0, j - 70), j + query.length + 100),
+          },
+        ];
+  });
+}
+actions.localFind = async () => {
+  const ctx = state,
+    query = check(val("draft"), "请填写原文关键词。");
+  check(reader, "正在打开 PDF，请稍后重试。");
+  const pages = await reader.ready;
+  if (ctx !== state) return;
+  ctx.found = literalMatches(pages, query);
+  if (tab === "问 AI") panel();
+};
 function chat() {
+  if (!live && (!hasShelf() || state.loadError))
+    return `<h3>查找原文</h3><p>${state.loadError ? "论文问答暂时无法加载。" : "公开版的 AI 问答仅适用于三篇测试论文。"}输入论文中的词句，点击页码回到原文。</p><div class="sampleSearch"><input id="draft" type="search" aria-label="原文关键词" placeholder="输入原文关键词" value="${esc(drafts[tab])}">${btn("submit", "查找", "primary")}</div>${state.found ? `<small>找到 ${state.found.length} 页</small>` + state.found.map(excerpt).join("") : ""}`;
   if (hasShelf() && !state.loadError) return readingShelf();
   const scope =
     state.scope === "选文" && !quote
@@ -905,6 +1124,11 @@ actions.scope = (s) => {
 };
 actions.toNote = (i) => {
   const a = data().chat[i];
+  if (state.edit != null || drafts["笔记"]?.trim()) {
+    switchTo("笔记");
+    notice("请先保存当前笔记，再带入回答。");
+    return;
+  }
   state.edit = null;
   drafts["笔记"] = [
     drafts["笔记"],
@@ -917,9 +1141,14 @@ actions.toNote = (i) => {
   ]
     .filter(Boolean)
     .join("\n");
-  quote = a.refs[0];
+  quote =
+    a.refs.find(
+      (r) =>
+        r.page === state.lastEvidence?.page &&
+        r.text === state.lastEvidence.text,
+    ) || a.refs[0];
   storeState();
-  switchTo("笔记");
+  switchTo("笔记", true);
 };
 function pack(refs) {
   return refs
@@ -1013,13 +1242,20 @@ function notebook() {
           n,
           i,
         ) => `<article>${n.reflect ? "<b>反思</b>" : ""}${excerpt(n)}<div class="prose">${esc(n.body)}</div>
- ${btn("check:" + i, hasShelf() ? "对照问答" : "检查观点", "link")}${btn("edit:" + i, "修订", "link")}${item.code && n.text ? btn("discuss:" + i, "带到讨论", "link") : ""}
+ ${!live && !hasShelf() ? "" : btn("check:" + i, hasShelf() ? "对照问答" : "检查观点", "link")}${btn("edit:" + i, "修订", "link")}${item.code && n.text ? btn("discuss:" + i, "带到讨论", "link") : ""}
  ${n.history?.length ? `<details><summary>之前的版本</summary>${n.history.map((v) => excerpt(v) + esc(v.body)).join("<hr>")}</details>` : ""}</article>`,
       )
       .join("")
   );
 }
+function canReplace(t) {
+  return (
+    !drafts[t]?.trim() ||
+    confirm("「" + t + "」里有未保存的草稿。确定替换这份草稿吗？")
+  );
+}
 actions.edit = (i) => {
+  if (!canReplace("笔记")) return;
   state.edit = +i;
   quote = notes[i].text ? notes[i] : null;
   drafts[tab] = notes[i].body;
@@ -1033,18 +1269,19 @@ actions.cancelEdit = () => {
   panel();
 };
 actions.discuss = (i) => {
+  if (!canReplace("讨论")) return;
   const n = notes[i];
   drafts["讨论"] = n.body;
   quote = n;
   reply = null;
   state.revise = false;
-  switchTo("讨论");
+  switchTo("讨论", true);
 };
 actions.check = (i) => {
   const n = notes[i];
   quote = n.text ? n : null;
   state.scope = quote ? "选文" : "全文";
-  switchTo("问 AI");
+  switchTo("问 AI", true);
   return ask("检查", "检查我的观点，找出证据不足之处并追问：" + n.body);
 };
 function discussion() {
@@ -1072,7 +1309,7 @@ function discussion() {
    .map((p, i) =>
      ids && !ids.includes(i + 1) && !ids.includes(p.ref)
        ? ""
-       : `<article><b>#${i + 1}　${esc(p.author)}</b> <small>${p.sample ? "模拟 · " : ""}${p.kind} ${p.ref ? "#" + p.ref : ""}</small>${excerpt(p)}<div class="prose">${esc(p.body)}</div>${btn("reply:" + (i + 1), teacher ? "审阅" : "回应", "link")}${mine(p) && ["观点", "修订"].includes(p.kind) ? btn("revise:" + (i + 1), "修订观点", "link") + btn("critique:" + (i + 1), hasShelf() ? "对照问答" : "检查观点", "link") : ""}</article>`,
+       : `<article><b>#${i + 1}　${esc(p.author)}</b> <small>${p.sample ? "模拟 · " : ""}${p.kind} ${p.ref ? "#" + p.ref : ""}</small>${excerpt(p)}<div class="prose">${esc(p.body)}</div>${btn("reply:" + (i + 1), teacher ? "审阅" : "回应", "link")}${mine(p) && ["观点", "修订"].includes(p.kind) ? btn("revise:" + (i + 1), "修订观点", "link") + (!live && !hasShelf() ? "" : btn("critique:" + (i + 1), hasShelf() ? "对照问答" : "检查观点", "link")) : ""}</article>`,
    )
    .reverse()
    .join("")}</div>`
@@ -1081,11 +1318,12 @@ function discussion() {
 actions.critique = (i) => {
   const p = postList()[i - 1];
   quote = { text: p.quote, page: p.page };
-  switchTo("问 AI");
+  switchTo("问 AI", true);
   return ask("检查", "检查我的观点并提出反例或追问：" + p.body);
 };
 actions.reply = (i) => {
   if (state.revise) {
+    if (!canReplace("讨论")) return;
     drafts["讨论"] = "";
     quote = null;
   }
@@ -1095,6 +1333,7 @@ actions.reply = (i) => {
   $("#draft").focus();
 };
 actions.revise = (i) => {
+  if (!canReplace("讨论")) return;
   const p = postList()[i - 1];
   state.revise = true;
   reply = +i;
@@ -1136,7 +1375,10 @@ actions.refresh = async () => {
 };
 actions.submit = async () => {
   const body = check(val("draft"), "请填写内容。");
-  if (tab === "问 AI") return ask(null, body);
+  if (tab === "问 AI")
+    return !live && (!hasShelf() || state.loadError)
+      ? actions.localFind()
+      : ask(null, body);
   if (tab === "笔记") {
     if (state.edit != null) {
       const n = notes[state.edit],
@@ -1187,9 +1429,12 @@ async function publish(kind, body) {
   item = g;
   if (kind === "反思") data().reflection = "";
   else drafts["讨论"] = "";
-  state.revise = false;
   state.filter = null;
-  reply = quote = null;
+  if (kind !== "反思") {
+    state.revise = false;
+    reply = quote = null;
+    delete data().contexts["讨论"];
+  } else quote = data().contexts["讨论"]?.quote || null;
   storeState();
   reader?.refreshMarks();
   tab = "讨论";
@@ -1199,9 +1444,9 @@ async function publish(kind, body) {
 }
 function groupInfo() {
   const count = new Set(views().map((p) => p.author)).size;
-  return `<h3>邀请学生</h3><div class="task">小组码　<strong id="invite">${item.code}</strong> ${btn("copy", "复制", "link")}</div><small>${scope}</small>
+  return `<h3>${live ? "邀请学生" : "在本机体验加入"}</h3><div class="task">小组码　<strong id="invite">${item.code}</strong> ${btn("copy", "复制", "link")}</div><small>${live ? scope : "复制小组码，在同一浏览器返回首页，选择「我是学生」→「加入小组」，用这个码替换体验码。其他设备无法加入。"}</small>
  ${taskLine()}${btn("task", "设计任务", "link")}${btn("refresh", "刷新进度", "link")}
- <h3>进度 · ${count} / ${item.members.length} 人提交观点</h3>
+ <h3>提交进度${item.members.length ? ` · ${count} / ${item.members.length} 人提交观点` : ""}</h3>
  ${
    item.members
      .map((n) => {

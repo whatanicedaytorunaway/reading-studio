@@ -28,8 +28,8 @@ export async function openFlow(root, id, h) {
   root.innerHTML = `<div class="pdf-controls">
  <button data-act="nav" title="目录、书签与搜索">☰ 目录</button>
  <div class="pdf-control-group"><button data-act="prev" aria-label="上一页">‹</button><input id="pdf-page-input" aria-label="页码" type="number" min="1" max="${count}" value="${current}"> / ${count} <button data-act="next" aria-label="下一页">›</button></div>
- <div class="pdf-control-group pdf-zoom"><button data-act="less">−</button><span id="scale"></span><button data-act="more">＋</button></div>
- <button data-act="bookmark" id="star" title="收藏本页">☆</button><button data-act="focus" id="focus">专注</button></div><div id="meter"></div><div class="pdf-scroll"></div>`;
+ <div class="pdf-control-group pdf-zoom"><button data-act="less" aria-label="缩小" aria-label="缩小">−</button><span id="scale"></span><button data-act="more" aria-label="放大" aria-label="放大">＋</button></div>
+ <button data-act="bookmark" id="star" title="收藏本页">☆</button><button data-act="focus" id="focus">专注</button></div><div id="meter"></div><div class="pdf-scroll" tabindex="0" role="region" aria-label="PDF 原文" tabindex="0" role="region" aria-label="PDF 原文"></div>`;
   const sc = root.querySelector(".pdf-scroll"),
     input = root.querySelector("input");
   for (let n = 1; n <= count; n++) {
@@ -348,7 +348,11 @@ export async function openFlow(root, id, h) {
     show,
     zoom(d) {
       zoom = Math.max(0.6, Math.min(2.4, zoom + d));
-      layout(current);
+      layout(
+        current,
+        (sc.scrollTop - sheets[current].offsetTop) /
+          sheets[current].offsetHeight,
+      );
     },
     refreshMarks() {
       for (const el of painted.keys()) marks(+el.dataset.page);
